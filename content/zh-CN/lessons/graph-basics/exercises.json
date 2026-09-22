@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "graph-basics-01",
+    "revision": 1,
+    "prompt": "无向简单图没有自环或重复边，邻接项总数为8，不重复无向边有几条？",
+    "hint": "画一条 A—B，看看它分别会出现在几个节点的邻居列表中。",
+    "explanation": "有 4 条不重复无向边。每条边在两个端点的邻接列表里各记一次，因此边数为 8÷2=4。\n若答 8，就把两端对同一条边的记录分别计成两条了。这个除以 2 的规则建立在本题无向、无自环、无重复边且记录对称的前提下。",
+    "knowledgePoint": "undirected-edge-count",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 4
+  },
+  {
+    "exerciseId": "graph-basics-02",
+    "revision": 1,
+    "prompt": "邻接表中存在 E 这个键，其邻居列表为空，这意味着什么？",
+    "hint": "把“有没有这个字典键”和“这个键对应几个邻居”分开判断。",
+    "explanation": "E 是存在的孤立点。E 作为字典键说明图中有这个节点，邻居列表 [] 说明它没有连接到其他节点的边。\n这不表示 E 不存在，也不表示整张图无环。主例中 E 虽然孤立，A—B—D—C—A 仍然构成一个环。",
+    "knowledgePoint": "isolated-vertex",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "E 不存在"
+      },
+      {
+        "id": "b",
+        "text": "E 是存在的孤立点"
+      },
+      {
+        "id": "c",
+        "text": "图一定无环"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "exerciseId": "graph-basics-03",
+    "revision": 1,
+    "prompt": "搜索 A-B-D-C-A 这样的环，为什么需要已发现记录？",
+    "hint": "从 A 沿着环走一圈，看看下一次遇见 A 时需要依据什么决定是否再次进入。",
+    "explanation": "已发现记录用于避免反复进入同一节点。例如从 A 到 B 后，B 的邻居中又有 A；发现 A 已记录，就跳过再次进入。\n集合只回答“见过没有”，不会把访问顺序自动按字母排列，也不会计算边的权重或保证加权最短路。具体搜索顺序仍由队列或递归和邻居顺序决定。",
+    "knowledgePoint": "visited-set",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "避免反复回到同一节点"
+      },
+      {
+        "id": "b",
+        "text": "使所有节点按字母排序"
+      },
+      {
+        "id": "c",
+        "text": "自动找到加权最短路"
+      }
+    ],
+    "answer": "a"
+  }
+]

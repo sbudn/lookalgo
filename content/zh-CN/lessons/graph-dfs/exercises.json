@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "graph-dfs-01",
+    "revision": 1,
+    "prompt": "邻接表为 A:[B,C]、B:[A,D]、C:[A,D]、D:[B,C]、E:[]。从 A 出发，按列表顺序递归，DFS 首次进入节点的顺序是什么？",
+    "hint": "先走完 B 的递归分支；在 D 检查邻居时，哪些节点已发现，哪些还没进入？",
+    "explanation": "顺序是 A,B,D,C。A 先进入 B；B 跳过已发现的 A 后进入 D；D 跳过已发现的 B 后进入 C，随后才逐层返回。\nA,B,C,D 是主例的 BFS 顺序。以 A,C 开始不符合指定的邻居顺序；E 又与起点不连通，不能出现在本次访问结果中。",
+    "knowledgePoint": "dfs-order",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A,B,C,D"
+      },
+      {
+        "id": "b",
+        "text": "A,B,D,C"
+      },
+      {
+        "id": "c",
+        "text": "A,C,D,B,E"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "exerciseId": "graph-dfs-02",
+    "revision": 1,
+    "prompt": "无向图边为 A-B、A-C、B-D、C-D。DFS 首次到 C 走 A-B-D-C，为什么不能说这是最短路？",
+    "hint": "比较首次调用路径的边数与起点邻接表中的其他连接；首次发现是否必然代表距离最短？",
+    "explanation": "因为还存在直接连接 A—C，只需 1 条边，而 DFS 首次进入 C 的路径 A—B—D—C 有 3 条边。\nDFS 能访问 C，只是优先完成 B 分支，没有按距离逐层搜索。因此它首次找到的路径不保证最短；加入一个不相关节点也不能缩短这条路径。",
+    "knowledgePoint": "dfs-no-shortest-guarantee",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "DFS 不允许访问 C"
+      },
+      {
+        "id": "b",
+        "text": "A-C 还有一条更短的边"
+      },
+      {
+        "id": "c",
+        "text": "必须把 E 也经过一次"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "exerciseId": "graph-dfs-03",
+    "revision": 1,
+    "prompt": "无向图边为 A-B、A-C、B-D、C-D，E孤立。从A出发搜索结束，共访问几个不同节点？",
+    "hint": "从 A 沿连接圈出所有能到达的节点，只数首次进入，不重复计算返回或遇到旧节点。",
+    "explanation": "共访问 4 个不同节点：A、B、C、D。它们都与 A 有路径相连，发现集合又保证每个节点只进入一次。\nE 是图中的第 5 个节点，但它孤立，从 A 无法到达。要遍历整张非连通图，需要从尚未访问的节点另启一次搜索，本题没有要求这样做。",
+    "knowledgePoint": "reachable-component",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 4
+  }
+]

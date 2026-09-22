@@ -1,0 +1,37 @@
+[
+  {
+    "exerciseId": "python-functions-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "本课 sum_values([]) 返回什么数值？",
+    "answer": 0,
+    "hint": "空列表会执行几轮循环？",
+    "explanation": "循环执行 0 次，total 保持初始值 0，最后返回 0。",
+    "knowledgePoint": "function-empty"
+  },
+  {
+    "exerciseId": "python-functions-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "把 return total 缩进到循环内部，每轮累计后就返回。输入 [3, 1, 4] 时会返回什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      }
+    ],
+    "answer": "a",
+    "hint": "return 会立即结束当前调用。",
+    "explanation": "第一轮加上 3 后就返回，后面的 1 和 4 不会再处理。",
+    "knowledgePoint": "return-control"
+  }
+]

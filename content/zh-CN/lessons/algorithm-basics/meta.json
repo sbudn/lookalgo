@@ -1,0 +1,16 @@
+{
+  "lessonId": "algorithm-basics",
+  "locale": "zh-CN",
+  "title": "什么是算法",
+  "summary": "明确输入与目标，把解决问题的思路写成有限步骤。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "用输入、输出和步骤描述算法",
+    "用反例检查一个看似正确的方案"
+  ],
+  "codeLanguage": "python",
+  "codeId": "algorithm-basics",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-09-19"
+}

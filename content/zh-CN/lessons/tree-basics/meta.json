@@ -1,0 +1,19 @@
+{
+  "lessonId": "tree-basics",
+  "locale": "zh-CN",
+  "title": "树：层次结构与两种遍历",
+  "summary": "用父子关系表达层次，比较递归前序与队列层序两种访问方式。",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "识别根、父节点、孩子和叶子",
+    "读懂字典表示的孩子列表",
+    "推演前序与层序顺序"
+  ],
+  "codeLanguage": "python",
+  "codeId": "tree-basics",
+  "demoIds": [
+    "tree-basics"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

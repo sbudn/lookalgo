@@ -1,0 +1,19 @@
+{
+  "lessonId": "graph-bfs",
+  "locale": "zh-CN",
+  "title": "BFS：按层探索与最少步数",
+  "summary": "用队列按距离逐层探索无权图，在首次发现节点时记录最少边数。",
+  "estimatedMinutes": 36,
+  "objectives": [
+    "手推队列与发现记录",
+    "解释为何在入队时去重",
+    "计算起点到可达节点的最短边数"
+  ],
+  "codeLanguage": "python",
+  "codeId": "graph-bfs",
+  "demoIds": [
+    "graph-bfs"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

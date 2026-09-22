@@ -1,0 +1,16 @@
+{
+  "lessonId": "python-functions",
+  "locale": "zh-CN",
+  "title": "函数、参数与返回值",
+  "summary": "把一组步骤组织起来，分清“显示”与“返回”。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "读懂函数定义、调用和参数",
+    "解释 return 的位置为什么影响结果"
+  ],
+  "codeLanguage": "python",
+  "codeId": "python-functions",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-09-19"
+}

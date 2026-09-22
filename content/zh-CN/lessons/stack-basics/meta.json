@@ -1,0 +1,19 @@
+{
+  "lessonId": "stack-basics",
+  "locale": "zh-CN",
+  "title": "栈：后进先出的规则",
+  "summary": "用列表末尾作为栈顶，逐步观察后进入的数据怎样先被取出。",
+  "estimatedMinutes": 24,
+  "objectives": [
+    "解释 LIFO",
+    "用 `append`、`pop`、`[-1]` 表示栈操作",
+    "在弹出前判断空栈"
+  ],
+  "codeLanguage": "python",
+  "codeId": "stack-basics",
+  "demoIds": [
+    "stack-basics"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

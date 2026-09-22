@@ -1,0 +1,53 @@
+[
+  {
+    "exerciseId": "insertion-sort-01",
+    "revision": 1,
+    "prompt": "对 [5,2,4,1] 做插入排序，只完成 i=1 这一轮后，整个列表是什么？",
+    "hint": "先保存第二个元素，把有序前缀中比它大的元素右移，再填回空位。",
+    "explanation": "结果为 [2,5,4,1]。先保存 current=2，把索引 0 的 5 右移到索引 1，再把 2 写入索引 0。\n本轮结束后只有前缀 [2,5] 已排好，后面的 4、1 仍未处理。若填写整个排序结果，就多执行了题目没有要求的两轮。",
+    "knowledgePoint": "sorted-prefix",
+    "type": "value",
+    "valueKind": "integer-array",
+    "answer": [
+      2,
+      5,
+      4,
+      1
+    ]
+  },
+  {
+    "exerciseId": "insertion-sort-02",
+    "revision": 1,
+    "prompt": "右移前为什么保存 current？",
+    "hint": "以 [5,2,4,1] 为例，第一次把 5 写到右边时，会覆盖原来哪个值的位置？",
+    "explanation": "保存 current 是为了避免待插入值被覆盖。例如先保存 2，再执行 values[1]=values[0]，数组暂时变成 [5,5,4,1]；2 仍在 current 中，随后才能写回索引 0。\ncurrent 只保存一个值，没有复制全部数组，也不会让寻找位置和右移的循环消失。",
+    "knowledgePoint": "save-current",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "避免待插入值被覆盖"
+      },
+      {
+        "id": "b",
+        "text": "复制全部数组"
+      },
+      {
+        "id": "c",
+        "text": "避免所有循环"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "exerciseId": "insertion-sort-03",
+    "revision": 1,
+    "prompt": "右移结束时 j=−1，应把 current 写入哪个索引？",
+    "hint": "j 指向最后检查的位置；写回表达式使用它右边的位置。把边界值代入表达式。",
+    "explanation": "应写入索引 0，因为写回位置是 j+1，代入 j=−1 得到 0。\n这说明左侧原有元素都比 current 大，已经向右让位。不能写入索引 −1：Python 会把它解释为列表最后一项，而不是最前面的空位。",
+    "knowledgePoint": "insertion-boundary",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 0
+  }
+]

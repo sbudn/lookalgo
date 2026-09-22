@@ -1,0 +1,19 @@
+{
+  "lessonId": "array-string",
+  "locale": "zh-CN",
+  "title": "数组与字符串：索引、遍历与边界",
+  "summary": "从位置和边界出发，遍历列表与字符串，并用两个索引检查回文。",
+  "estimatedMinutes": 27,
+  "objectives": [
+    "区分索引和值",
+    "说明列表与字符串的可修改性差异",
+    "追踪逐步缩小的索引范围并处理空输入"
+  ],
+  "codeLanguage": "python",
+  "codeId": "array-string",
+  "demoIds": [
+    "array-string"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "exerciseId": "recursion-basics-01",
+    "revision": 1,
+    "prompt": "sum_to(0) 返回什么？",
+    "hint": "找到不再调用自身的分支，读取这个分支的 return；不要把参数和调用次数混在一起。",
+    "explanation": "返回 0。n=0 命中基本情况，直接执行 return 0，不再调用 sum_to(−1)。\n它仍然是一次真实的函数调用，只是没有产生子调用或加法。出口返回的 0 随后可作为上一层求和的起点。",
+    "knowledgePoint": "base-case",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 0
+  },
+  {
+    "exerciseId": "recursion-basics-02",
+    "revision": 1,
+    "prompt": "从 sum_to(3) 开始，包含最初调用和出口调用，共进入函数几次？",
+    "hint": "从最初参数开始，每次减 1，列到命中基本情况为止；把出口那一次也计入。",
+    "explanation": "共进入 4 次，参数依次是 3、2、1、0。前三次各等待一个更小调用，第 4 次命中出口。\n加法只有 3 次：1+0、2+1、3+3。若答 3，就把加法次数当成了调用次数，或漏掉了 n=0 的出口调用。",
+    "knowledgePoint": "call-count",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 4
+  },
+  {
+    "exerciseId": "recursion-basics-03",
+    "revision": 1,
+    "prompt": "把 sum_to(n-1) 改为 sum_to(n)，输入 3 会怎样？",
+    "hint": "沿修改后的调用写出前几次 n 的值，再判断有没有机会满足 n==0。",
+    "explanation": "会持续重复调用 sum_to(3)，最终触发 RecursionError（递归深度错误）。参数始终为 3，每一层都在等待下一层，无法进入 n=0 的分支。\n代码虽然写了基本情况，但这个输入到不了它；所以不会正常返回 6，也不会立即返回 0。递归既需要出口，也需要让参数朝出口前进。",
+    "knowledgePoint": "recursive-progress",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "正常得到 6"
+      },
+      {
+        "id": "b",
+        "text": "持续重复调用，最终发生递归深度错误"
+      },
+      {
+        "id": "c",
+        "text": "立即返回 0"
+      }
+    ],
+    "answer": "b"
+  }
+]

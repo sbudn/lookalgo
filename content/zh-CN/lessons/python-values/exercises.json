@@ -1,0 +1,41 @@
+[
+  {
+    "exerciseId": "python-values-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "列表 [60, 80, 90] 的第二个元素应使用哪个索引？",
+    "options": [
+      {
+        "id": "a",
+        "text": "0"
+      },
+      {
+        "id": "b",
+        "text": "1"
+      },
+      {
+        "id": "c",
+        "text": "2"
+      }
+    ],
+    "answer": "b",
+    "hint": "索引从 0 开始。",
+    "explanation": "第一个位置是索引 0，所以第二个位置是索引 1。索引 2 对应第三个元素 90。",
+    "knowledgePoint": "zero-based-index"
+  },
+  {
+    "exerciseId": "python-values-02",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "integer-array",
+    "prompt": "scores = [60, 80, 90]；执行 scores[1] = 85 后，列表是什么？",
+    "answer": [
+      60,
+      85,
+      90
+    ],
+    "hint": "只改索引为 1 的那个位置。",
+    "explanation": "只有第二个元素被修改，索引 0 和 2 保持不变，因此结果为 [60, 85, 90]。",
+    "knowledgePoint": "list-assignment"
+  }
+]

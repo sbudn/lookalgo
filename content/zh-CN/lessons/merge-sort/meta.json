@@ -1,0 +1,19 @@
+{
+  "lessonId": "merge-sort",
+  "locale": "zh-CN",
+  "title": "归并排序：分治与合并",
+  "summary": "先把两个有序列表合并，再把完整排序拆成递归求解与合并结果。",
+  "estimatedMinutes": 36,
+  "objectives": [
+    "用两个索引完成有序合并",
+    "解释拆分、解决子问题、合并三个阶段",
+    "比较 O(n log n) 时间与额外内存"
+  ],
+  "codeLanguage": "python",
+  "codeId": "merge-sort",
+  "demoIds": [
+    "merge-sort"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

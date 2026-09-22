@@ -1,0 +1,21 @@
+{
+  "python-values": "python_values.py",
+  "python-control-flow": "python_control_flow.py",
+  "python-functions": "python_functions.py",
+  "algorithm-basics": "algorithm_basics.py",
+  "complexity-basics": "complexity_basics.py",
+  "array-string": "array_string.py",
+  "linked-list": "linked_list.py",
+  "stack-queue": "stack_queue.py",
+  "bubble-sort-python": "bubble_sort.py",
+  "sort-insertion": "insertion_sort.py",
+  "binary-search": "binary_search.py",
+  "recursion-basics": "recursion_basics.py",
+  "tree-basics": "tree_basics.py",
+  "graph-basics": "graph_basics.py",
+  "graph-bfs": "graph_bfs.py",
+  "graph-dfs": "graph_dfs.py",
+  "stack-basics": "stack_basics.py",
+  "queue-basics": "queue_basics.py",
+  "merge-sort": "merge_sort.py"
+}

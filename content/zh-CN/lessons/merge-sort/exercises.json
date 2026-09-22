@@ -1,0 +1,66 @@
+[
+  {
+    "exerciseId": "merge-sort-01",
+    "revision": 1,
+    "prompt": "merge([1,4],[2,3]) 返回什么？",
+    "hint": "分别标出两侧尚未使用的第一项；每次只推进取值那一侧的索引。",
+    "explanation": "返回新列表 [1,2,3,4]。先在 1 和 2 中取 1，再在 4 和 2 中取 2，再在 4 和 3 中取 3；右侧耗尽后追加左侧剩余的 4。\n直接拼接会得到 [1,4,2,3]，两份输入虽然各自有序，拼接处的 4 和 2 却仍逆序。合并过程中两份原输入都保持不变。",
+    "knowledgePoint": "merge-two-lists",
+    "type": "value",
+    "valueKind": "integer-array",
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "exerciseId": "merge-sort-02",
+    "revision": 1,
+    "prompt": "merge_sort 什么时候直接返回一份副本？",
+    "hint": "想一想，至少要有多少个元素，才可能出现前一项比后一项大的情况？",
+    "explanation": "长度≤1 时直接返回副本。空列表和单元素列表没有相邻逆序，不需要拆分，values[:] 同时保证结果是新对象。\n长度为 2 时可能是 [2,1]，仍需排序；第一个数最小也不够，例如 [1,3,2] 的后半段仍无序。",
+    "knowledgePoint": "merge-base-case",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "长度≤1"
+      },
+      {
+        "id": "b",
+        "text": "长度为 2"
+      },
+      {
+        "id": "c",
+        "text": "第一个数最小"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "exerciseId": "merge-sort-03",
+    "revision": 1,
+    "prompt": "比较本课的三个具体实现，归并排序相对冒泡、插入排序的区别是哪项？",
+    "hint": "同时检查输入是否改变、合并结果存在哪里，以及每层处理多少元素。",
+    "explanation": "应选“返回新列表、使用 O(n) 额外存储，时间 O(n log n)”。本课归并排序通过切片和合并结果创建新列表；约 log n 层中，每层处理总计 O(n) 个元素。\n本课冒泡和插入排序都原地修改输入，辅助空间为 O(1)，最坏时间为 O(n²)。归并允许重复值，相等时先取左侧；它并不要求所有值不同。",
+    "knowledgePoint": "merge-space-tradeoff",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "原地且 O(1) 空间"
+      },
+      {
+        "id": "b",
+        "text": "返回新列表、使用 O(n) 额外存储，时间 O(n log n)"
+      },
+      {
+        "id": "c",
+        "text": "只适合没有重复值的输入"
+      }
+    ],
+    "answer": "b"
+  }
+]

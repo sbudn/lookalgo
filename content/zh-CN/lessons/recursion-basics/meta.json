@@ -1,0 +1,19 @@
+{
+  "lessonId": "recursion-basics",
+  "locale": "zh-CN",
+  "title": "递归：调用、出口与返回",
+  "summary": "把一次函数调用拆成更小的同类问题，跟踪何时继续调用、何时返回。",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "识别基本情况与递归情况",
+    "解释规模如何变小",
+    "画出调用栈并分析额外空间"
+  ],
+  "codeLanguage": "python",
+  "codeId": "recursion-basics",
+  "demoIds": [
+    "recursion-basics"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

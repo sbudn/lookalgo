@@ -1,0 +1,208 @@
+{
+  "totalLessons": 18,
+  "modules": [
+    {
+      "moduleId": "python-prep",
+      "order": 1,
+      "title": "Python 准备",
+      "summary": "先读懂代码，再理解算法。",
+      "lessonCount": 3
+    },
+    {
+      "moduleId": "algorithm-complexity",
+      "order": 2,
+      "title": "算法与复杂度",
+      "summary": "把问题变成清晰、可检查的步骤。",
+      "lessonCount": 2
+    },
+    {
+      "moduleId": "arrays-strings",
+      "order": 3,
+      "title": "数组与字符串",
+      "summary": "从索引、遍历和边界建立直觉。",
+      "lessonCount": 1
+    },
+    {
+      "moduleId": "linked-stack-queue",
+      "order": 4,
+      "title": "链表、栈与队列",
+      "summary": "理解节点连接和不同的存取顺序。",
+      "lessonCount": 3
+    },
+    {
+      "moduleId": "sorting-search",
+      "order": 5,
+      "title": "排序与查找",
+      "summary": "在比较、交换和缩小范围中发现规律。",
+      "lessonCount": 3
+    },
+    {
+      "moduleId": "recursion-divide-conquer",
+      "order": 6,
+      "title": "递归与分治",
+      "summary": "把大问题拆成有出口的小问题。",
+      "lessonCount": 2
+    },
+    {
+      "moduleId": "trees-graphs",
+      "order": 7,
+      "title": "树与图",
+      "summary": "顺着连接探索数据之间的关系。",
+      "lessonCount": 4
+    }
+  ],
+  "lessons": [
+    {
+      "lessonId": "python-values",
+      "moduleId": "python-prep",
+      "order": 1,
+      "prerequisites": []
+    },
+    {
+      "lessonId": "python-control-flow",
+      "moduleId": "python-prep",
+      "order": 2,
+      "prerequisites": [
+        "python-values"
+      ]
+    },
+    {
+      "lessonId": "python-functions",
+      "moduleId": "python-prep",
+      "order": 3,
+      "prerequisites": [
+        "python-control-flow"
+      ]
+    },
+    {
+      "lessonId": "algorithm-basics",
+      "moduleId": "algorithm-complexity",
+      "order": 4,
+      "prerequisites": [
+        "python-functions"
+      ]
+    },
+    {
+      "lessonId": "complexity-basics",
+      "moduleId": "algorithm-complexity",
+      "order": 5,
+      "prerequisites": [
+        "algorithm-basics"
+      ]
+    },
+    {
+      "lessonId": "array-string",
+      "moduleId": "arrays-strings",
+      "order": 6,
+      "prerequisites": [
+        "complexity-basics"
+      ]
+    },
+    {
+      "lessonId": "linked-list",
+      "moduleId": "linked-stack-queue",
+      "order": 7,
+      "prerequisites": [
+        "array-string"
+      ]
+    },
+    {
+      "lessonId": "stack-basics",
+      "moduleId": "linked-stack-queue",
+      "order": 8,
+      "prerequisites": [
+        "array-string"
+      ]
+    },
+    {
+      "lessonId": "queue-basics",
+      "moduleId": "linked-stack-queue",
+      "order": 9,
+      "prerequisites": [
+        "stack-basics"
+      ]
+    },
+    {
+      "lessonId": "bubble-sort",
+      "moduleId": "sorting-search",
+      "order": 10,
+      "prerequisites": [
+        "complexity-basics",
+        "array-string"
+      ]
+    },
+    {
+      "lessonId": "insertion-sort",
+      "moduleId": "sorting-search",
+      "order": 11,
+      "prerequisites": [
+        "bubble-sort"
+      ]
+    },
+    {
+      "lessonId": "binary-search",
+      "moduleId": "sorting-search",
+      "order": 12,
+      "prerequisites": [
+        "array-string",
+        "complexity-basics"
+      ]
+    },
+    {
+      "lessonId": "recursion-basics",
+      "moduleId": "recursion-divide-conquer",
+      "order": 13,
+      "prerequisites": [
+        "python-functions",
+        "stack-basics",
+        "complexity-basics"
+      ]
+    },
+    {
+      "lessonId": "merge-sort",
+      "moduleId": "recursion-divide-conquer",
+      "order": 14,
+      "prerequisites": [
+        "recursion-basics",
+        "insertion-sort"
+      ]
+    },
+    {
+      "lessonId": "tree-basics",
+      "moduleId": "trees-graphs",
+      "order": 15,
+      "prerequisites": [
+        "recursion-basics",
+        "queue-basics"
+      ]
+    },
+    {
+      "lessonId": "graph-basics",
+      "moduleId": "trees-graphs",
+      "order": 16,
+      "prerequisites": [
+        "tree-basics"
+      ]
+    },
+    {
+      "lessonId": "graph-bfs",
+      "moduleId": "trees-graphs",
+      "order": 17,
+      "prerequisites": [
+        "graph-basics",
+        "queue-basics"
+      ]
+    },
+    {
+      "lessonId": "graph-dfs",
+      "moduleId": "trees-graphs",
+      "order": 18,
+      "prerequisites": [
+        "graph-basics",
+        "recursion-basics",
+        "stack-basics",
+        "graph-bfs"
+      ]
+    }
+  ]
+}

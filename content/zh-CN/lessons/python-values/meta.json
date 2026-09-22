@@ -1,0 +1,16 @@
+{
+  "lessonId": "python-values",
+  "locale": "zh-CN",
+  "title": "变量、数字与列表",
+  "summary": "从给数据起名字开始，读懂第一段 Python 代码。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "读懂变量赋值和列表字面量",
+    "用从 0 开始的索引读取、修改元素"
+  ],
+  "codeLanguage": "python",
+  "codeId": "python-values",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-09-19"
+}

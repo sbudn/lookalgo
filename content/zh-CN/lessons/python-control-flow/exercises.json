@@ -1,0 +1,37 @@
+[
+  {
+    "exerciseId": "python-control-flow-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "total 初始为 0，依次加上 [3, 1, 4]。第二轮结束时 total 是多少？",
+    "answer": 4,
+    "hint": "第二轮只处理到 1，还没处理 4。",
+    "explanation": "第一轮得到 3，第二轮再加 1 得到 4。8 是第三轮结束的结果。",
+    "knowledgePoint": "loop-state"
+  },
+  {
+    "exerciseId": "python-control-flow-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "for i in range(3) 的循环体会执行多少次？",
+    "options": [
+      {
+        "id": "a",
+        "text": "2 次"
+      },
+      {
+        "id": "b",
+        "text": "3 次"
+      },
+      {
+        "id": "c",
+        "text": "4 次"
+      }
+    ],
+    "answer": "b",
+    "hint": "先列出 i 依次取到的值。",
+    "explanation": "i 依次为 0、1、2，共 3 次；上界 3 不包含在 range(3) 中。",
+    "knowledgePoint": "range-boundary"
+  }
+]

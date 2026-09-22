@@ -1,0 +1,48 @@
+[
+  {
+    "exerciseId": "complexity-basics-01",
+    "revision": 1,
+    "prompt": "count_visits 的输入列表长度为 5，函数返回的访问次数是多少？",
+    "hint": "从 visits=0 开始，每个元素增加一次；先确认循环会经过几个位置。",
+    "explanation": "返回 5。计数器从 0 开始，经过五个位置后依次变为 1、2、3、4、5。\n函数没有把元素值累加起来。即使输入是 [100,100,100,100,100]，长度仍是 5，访问次数也仍是 5。",
+    "knowledgePoint": "loop-count",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 5
+  },
+  {
+    "exerciseId": "complexity-basics-02",
+    "revision": 1,
+    "prompt": "count_pairs 的两层循环都完整遍历长度为 3 的列表，内层每执行一次就加 1。最终计数是多少？",
+    "hint": "先数外层运行几轮，再数每轮内层运行几次。内层会在新一轮重新开始。",
+    "explanation": "返回 9。外层第 1、2、3 轮各执行 3 次内层，合计 3+3+3=3×3=9 次。\n这里数的是有序位置对，包含 (0,0) 这样的同位置配对，也分别计算 (0,1) 和 (1,0)。答 6 通常是把嵌套循环当成两段连续循环相加了。",
+    "knowledgePoint": "nested-loop-count",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 9
+  },
+  {
+    "exerciseId": "complexity-basics-03",
+    "revision": 1,
+    "prompt": "哪个实现创建了长度随 n 增长的额外列表？",
+    "hint": "比较三个实现：哪一个只是记住值或位置，哪一个需要分配新的列表来存放一段元素？",
+    "explanation": "应选“先做 values[1:]”。当输入长度为 n 时，这个切片新建含 n−1 个元素引用的列表，额外空间随 n 增长，为 O(n)。\n只保留索引和 largest，或只读取 values[0]，都不会创建随 n 增长的额外列表。切片复制的是引用，不是把每个元素对象都深复制一遍。",
+    "knowledgePoint": "slice-space",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "只用索引和 largest"
+      },
+      {
+        "id": "b",
+        "text": "先做 values[1:]"
+      },
+      {
+        "id": "c",
+        "text": "只比较 values[0]"
+      }
+    ],
+    "answer": "b"
+  }
+]

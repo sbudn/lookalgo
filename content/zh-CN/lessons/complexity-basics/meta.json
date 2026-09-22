@@ -1,0 +1,19 @@
+{
+  "lessonId": "complexity-basics",
+  "locale": "zh-CN",
+  "title": "算法复杂度：数清工作量",
+  "summary": "从循环次数出发，比较数据变多时算法的工作量和额外空间。",
+  "estimatedMinutes": 24,
+  "objectives": [
+    "数出单层与双层循环的基本操作次数",
+    "区分 O(1)、O(n)、O(n²) 的增长",
+    "说明切片为何带来额外空间"
+  ],
+  "codeLanguage": "python",
+  "codeId": "complexity-basics",
+  "demoIds": [
+    "complexity-basics"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

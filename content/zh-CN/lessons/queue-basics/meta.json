@@ -1,0 +1,19 @@
+{
+  "lessonId": "queue-basics",
+  "locale": "zh-CN",
+  "title": "队列：先进先出的规则",
+  "summary": "从排队取号出发，用 deque 实现先进先出的处理顺序。",
+  "estimatedMinutes": 24,
+  "objectives": [
+    "区分 FIFO 与 LIFO",
+    "用 deque 从队尾加入、队首取出",
+    "解释为什么不把列表头部删除当作常数时间"
+  ],
+  "codeLanguage": "python",
+  "codeId": "queue-basics",
+  "demoIds": [
+    "queue-basics"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

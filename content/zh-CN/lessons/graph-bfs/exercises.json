@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "graph-bfs-01",
+    "revision": 1,
+    "prompt": "邻接表为 A:[B,C]、B:[A,D]、C:[A,D]、D:[B,C]、E:[]。从 A 出发，按列表顺序检查邻居，BFS 的出队访问顺序是什么？",
+    "hint": "B 扩展时 C 已排在队列里；新发现的 D 应排到已有等待者后面。",
+    "explanation": "顺序是 A,B,C,D。A 处理完后队列为 [B,C]；B 发现 D 后队列为 [C,D]，所以先出队 C，再出队 D。\nA,B,D,C 把刚发现的 D 提到了 C 前面，违背先进先出。E 与 A 不连通，不能追加到这次从 A 出发的结果中。",
+    "knowledgePoint": "bfs-order",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A,B,C,D"
+      },
+      {
+        "id": "b",
+        "text": "A,B,D,C"
+      },
+      {
+        "id": "c",
+        "text": "A,B,C,D,E"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "exerciseId": "graph-bfs-02",
+    "revision": 1,
+    "prompt": "无向图边为 A-B、A-C、B-D、C-D，E孤立。从A到D的最短边数是多少？",
+    "hint": "先尝试是否能用一条边直接到达，再画出一条经过中间节点的路线。数连接，不数地点。",
+    "explanation": "最短距离为 2 条边。A—B—D 和 A—C—D 都各有两段连接；图中没有 A—D 这条直接边，因此不可能只走一步。\n起点 A 的距离为 0，B、C 为 1，D 首次发现时为 2。沿路共经过三个节点，不等于经过三条边。",
+    "knowledgePoint": "unweighted-distance",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 2
+  },
+  {
+    "exerciseId": "graph-bfs-03",
+    "revision": 1,
+    "prompt": "为保证本课每个节点只入队一次，什么时候记为已发现？",
+    "hint": "假设两个节点都连接 D：第一个把 D 加入队列后，第二个需要怎样知道它已经在等待？",
+    "explanation": "应在入队前设置距离，把节点记为已发现。B 首次发现 D 时先写 distance[D]=2，再把 D 入队；C 随后看到 D 已在距离表中，就不会重复加入。\n若等到 D 出队时才标记，在此之前 C 仍可能把等待中的 D 再入队。等到全部遍历结束才标记更无法阻止过程中的重复。",
+    "knowledgePoint": "discover-on-enqueue",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "入队前设置距离"
+      },
+      {
+        "id": "b",
+        "text": "出队后第一次打印时"
+      },
+      {
+        "id": "c",
+        "text": "全部遍历完成后"
+      }
+    ],
+    "answer": "a"
+  }
+]

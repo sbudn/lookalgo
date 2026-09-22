@@ -1,0 +1,56 @@
+[
+  {
+    "exerciseId": "linked-list-01",
+    "revision": 1,
+    "prompt": "链表原为 10→20→30→None，在节点 10 后插入 15。请用整数数组填写插入后的遍历值。",
+    "hint": "先画出新节点的 next 指向谁，再修改节点 10 的 next；从 head 沿箭头读一遍。",
+    "explanation": "结果是 [10,15,20,30]。先让新节点 15 指向原后继 20，再把 10 的 next 改为指向 15，得到 10→15→20→30。\n插入改变连接，不覆盖 20 的值，也不丢掉 20 后面的链条。如果写成 [10,15,30]，就把“插入”误当成了替换原节点。",
+    "knowledgePoint": "insert-after",
+    "type": "value",
+    "valueKind": "integer-array",
+    "answer": [
+      10,
+      15,
+      20,
+      30
+    ]
+  },
+  {
+    "exerciseId": "linked-list-02",
+    "revision": 1,
+    "prompt": "已有非空链表，insert_head(head,5) 返回新头节点。哪个调用能正确更新调用者的 head？",
+    "hint": "函数里的局部变量和调用者的变量是两处绑定；检查返回的新入口被赋给了谁。",
+    "explanation": "应写 head=insert_head(head,5)。新节点指向旧头，返回的新节点必须成为调用者下一次遍历的入口。\n只调用 insert_head(head,5) 会丢掉返回值，调用者仍从旧头出发。写成 head.next=insert_head(head,5) 则改错了位置：旧头指向新头、新头又指回旧头，会形成环。",
+    "knowledgePoint": "head-reference",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "insert_head(head,5)"
+      },
+      {
+        "id": "b",
+        "text": "head=insert_head(head,5)"
+      },
+      {
+        "id": "c",
+        "text": "head.next=insert_head(head,5)"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "exerciseId": "linked-list-03",
+    "revision": 1,
+    "prompt": "从独立的链表 10→20→30→None 开始，执行 head=delete_node(head,None)。请用整数数组填写操作后的遍历值。",
+    "hint": "第二个参数表示前驱。删除头节点时没有前驱，新的入口应移到哪里？",
+    "explanation": "结果是 [20,30]。本接口用 previous=None 表示删除头节点，目标是原头 10，新 head 接收 target.next，也就是节点 20。\n节点 20 仍然连着 30，所以从新入口遍历得到 20、30。这里的 None 是参数约定，不是要求删除一个值为 None 的节点。",
+    "knowledgePoint": "delete-head",
+    "type": "value",
+    "valueKind": "integer-array",
+    "answer": [
+      20,
+      30
+    ]
+  }
+]

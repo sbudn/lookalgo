@@ -1,0 +1,19 @@
+{
+  "lessonId": "linked-list",
+  "locale": "zh-CN",
+  "title": "链表：节点与连接",
+  "summary": "沿着 next 找到下一个节点，理解插入、删除和头节点变化。",
+  "estimatedMinutes": 34,
+  "objectives": [
+    "解释节点、next 和 head",
+    "正确安排插入/删除时的连接修改",
+    "区分已知前驱的修改代价与查找代价"
+  ],
+  "codeLanguage": "python",
+  "codeId": "linked-list",
+  "demoIds": [
+    "linked-list"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

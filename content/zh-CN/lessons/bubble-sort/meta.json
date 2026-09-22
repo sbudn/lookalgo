@@ -1,0 +1,19 @@
+{
+  "lessonId": "bubble-sort",
+  "locale": "zh-CN",
+  "title": "冒泡排序：相邻比较与交换",
+  "summary": "通过相邻元素的比较与交换，让较大的元素逐轮移动到右侧。",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "手推一轮冒泡",
+    "解释已确定后缀和提前结束",
+    "区分原地排序、比较次数与交换次数"
+  ],
+  "codeLanguage": "python",
+  "codeId": "bubble-sort-python",
+  "demoIds": [
+    "bubble-sort"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

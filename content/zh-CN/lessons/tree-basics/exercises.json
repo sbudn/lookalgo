@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "tree-basics-01",
+    "revision": 1,
+    "prompt": "以 A 为根，孩子表为 A:[B,C]、B:[D]、C:[]、D:[]。按孩子列表顺序做前序遍历，结果是什么？",
+    "hint": "记录当前节点后，要完成第一个孩子的整棵子树，才轮到下一个孩子。",
+    "explanation": "前序结果是 A,B,D,C。先记录 A，进入第一个孩子 B，再访问 B 的孩子 D；D 和 B 的调用返回后，才轮到 A 的第二个孩子 C。\nA,B,C,D 是本例的层序结果，把同层的 C 放在了 D 前面。以 D 开头则不符合前序“先记录当前根”的规则。",
+    "knowledgePoint": "tree-preorder",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A,B,D,C"
+      },
+      {
+        "id": "b",
+        "text": "A,B,C,D"
+      },
+      {
+        "id": "c",
+        "text": "D,B,C,A"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "exerciseId": "tree-basics-02",
+    "revision": 1,
+    "prompt": "以 A 为根，孩子表为 A:[B,C]、B:[D]、C:[]、D:[]。按孩子列表顺序做层序遍历，结果是什么？",
+    "hint": "A 出队后，先把两个孩子依次排好；B 出队时，D 应插到队首还是队尾？",
+    "explanation": "层序结果是 A,B,C,D。A 出队后队列是 [B,C]；B 出队并加入 D 后，队列变成 [C,D]，所以接下来先处理 C，再处理 D。\nA,B,D,C 是前序结果，没有遵守这里的先进先出。以 B 开头也不对，因为最初只有根 A 在队列中。",
+    "knowledgePoint": "tree-level-order",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A,B,D,C"
+      },
+      {
+        "id": "b",
+        "text": "A,B,C,D"
+      },
+      {
+        "id": "c",
+        "text": "B,D,A,C"
+      }
+    ],
+    "answer": "b"
+  },
+  {
+    "exerciseId": "tree-basics-03",
+    "revision": 1,
+    "prompt": "树 A:[B,C]、B:[D]、C:[]、D:[]有几个叶子节点？",
+    "hint": "逐个检查孩子列表是否为空；离根远近和有没有兄弟节点都不是判断标准。",
+    "explanation": "有 2 个叶子，分别是 C 和 D，因为它们的孩子列表都是 []。\nA 有 B、C 两个孩子，B 有 D 一个孩子，所以都不是叶子。叶子可以处于不同深度：本例 C 在深度 1，D 在深度 2。",
+    "knowledgePoint": "tree-leaf",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 2
+  }
+]

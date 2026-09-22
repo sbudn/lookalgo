@@ -1,0 +1,19 @@
+{
+  "lessonId": "insertion-sort",
+  "locale": "zh-CN",
+  "title": "插入排序：维护有序区间",
+  "summary": "把左侧当作已经排好的部分，逐次为新元素找到合适的位置。",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "指出每轮开始时的有序前缀",
+    "解释保存 current 和右移的原因",
+    "比较插入排序与冒泡排序"
+  ],
+  "codeLanguage": "python",
+  "codeId": "sort-insertion",
+  "demoIds": [
+    "insertion-sort"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

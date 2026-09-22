@@ -1,0 +1,19 @@
+{
+  "lessonId": "binary-search",
+  "locale": "zh-CN",
+  "title": "二分查找：每次排除一半",
+  "summary": "在升序列表中比较中点，通过收缩闭区间寻找目标的位置。",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "说明输入必须有序",
+    "正确更新 left、right",
+    "解释找不到与重复值的返回约定"
+  ],
+  "codeLanguage": "python",
+  "codeId": "binary-search",
+  "demoIds": [
+    "binary-search"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

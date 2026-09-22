@@ -1,0 +1,51 @@
+[
+  {
+    "exerciseId": "stack-basics-01",
+    "revision": 1,
+    "prompt": "从空栈开始，依次压入 1、2、3。第一次 pop 返回哪个值？",
+    "hint": "把栈画成左底右顶，标出最近加入的元素，再确定出栈端。",
+    "explanation": "返回 3。三次压入后栈为 [1,2,3]，右端的 3 是栈顶；pop 删除它并把 3 作为结果交出。\n操作后栈里剩 [1,2]。如果先取出 1，使用的就是先进先出的队列规则，而不是栈规则。",
+    "knowledgePoint": "lifo",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 3
+  },
+  {
+    "exerciseId": "stack-basics-02",
+    "revision": 1,
+    "prompt": "从空栈依次压入 1、2、3，弹出两次，再压入 4。请用整数数组填写当前栈，按栈底到栈顶排列。",
+    "hint": "每次弹出都先删掉当前最右一项；把“当前栈”和“取出记录”分开写。",
+    "explanation": "当前栈为 [1,4]。从 [1,2,3] 弹出 3 后是 [1,2]，再弹出 2 后是 [1]，最后在右端压入 4，得到 [1,4]。\n[3,2] 是已经弹出的顺序，不是栈里剩下的内容。题目要求从底到顶，所以也不能把答案倒写成 [4,1]。",
+    "knowledgePoint": "stack-state",
+    "type": "value",
+    "valueKind": "integer-array",
+    "answer": [
+      1,
+      4
+    ]
+  },
+  {
+    "exerciseId": "stack-basics-03",
+    "revision": 1,
+    "prompt": "弹出前怎样防止空栈错误？",
+    "hint": "找一个在空列表上也能安全执行的判断，并把它放在读取或移除元素之前。",
+    "explanation": "应先判断 if stack，再在条件成立时调用 pop。空列表在条件中为假，因此会跳过需要元素的操作。\n直接 pop 和先读 stack[-1] 都会在空栈上触发 IndexError。读取栈顶本身不能充当安全的非空检查，因为执行读取时错误已经发生了。",
+    "knowledgePoint": "empty-stack",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "直接 pop"
+      },
+      {
+        "id": "b",
+        "text": "先判断 if stack"
+      },
+      {
+        "id": "c",
+        "text": "先读 stack[-1]"
+      }
+    ],
+    "answer": "b"
+  }
+]

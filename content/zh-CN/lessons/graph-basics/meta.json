@@ -1,0 +1,19 @@
+{
+  "lessonId": "graph-basics",
+  "locale": "zh-CN",
+  "title": "图：节点、边与邻接表",
+  "summary": "把可以多向连接的关系表示为图，明确邻接表、环和不可达节点。",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "将固定无向图转换为邻接表",
+    "正确计算不重复的边数",
+    "理解 visited 集合和确定遍历顺序的必要性"
+  ],
+  "codeLanguage": "python",
+  "codeId": "graph-basics",
+  "demoIds": [
+    "graph-basics"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}

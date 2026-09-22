@@ -1,0 +1,52 @@
+[
+  {
+    "exerciseId": "queue-basics-01",
+    "revision": 1,
+    "prompt": "从空队列开始，依次加入 1、2、3。第一次 popleft 返回哪个值？",
+    "hint": "标出左侧队首和右侧队尾，找到等待时间最长的元素。",
+    "explanation": "返回 1。队列为 [1,2,3]，左端的 1 最早加入，popleft 从左端移除它；操作后剩 [2,3]。\n3 虽然最后加入，却在队尾等待。先取 3 对应的是栈的后进先出规则。",
+    "knowledgePoint": "fifo",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 1
+  },
+  {
+    "exerciseId": "queue-basics-02",
+    "revision": 1,
+    "prompt": "从空队列依次加入 1、2、3，出队一次，再加入 4。请用整数数组填写当前队列，按队首到队尾排列。",
+    "hint": "先从队首移走一项，再把新元素放到所有等待者后面。",
+    "explanation": "当前队列为 [2,3,4]。[1,2,3] 出队一次移除的是 1，剩下 [2,3]；4 入队时追加到右端，得到 [2,3,4]。\n2、3 的先后顺序没有改变。把 4 放在最前面会让后来者插队，不符合先进先出。",
+    "knowledgePoint": "queue-state",
+    "type": "value",
+    "valueKind": "integer-array",
+    "answer": [
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "exerciseId": "queue-basics-03",
+    "revision": 1,
+    "prompt": "需要按先来先服务的规则大量移除队首元素，应优先选择哪种操作？",
+    "hint": "比较移除一个元素后，容器是否需要把后面的所有元素向前搬动。",
+    "explanation": "应选 deque 的 popleft()。它移除左端元素，一次端点操作为 O(1)，适合反复处理队首。\nlist 的 pop(0) 能得到正确的队首值，但每次需要移动后续元素，单次最坏 O(n)。每轮先排序还会按值改变等待顺序，不再保证先来先服务。",
+    "knowledgePoint": "queue-cost",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "list 的 pop(0)"
+      },
+      {
+        "id": "b",
+        "text": "deque 的 popleft()"
+      },
+      {
+        "id": "c",
+        "text": "每轮先排序"
+      }
+    ],
+    "answer": "b"
+  }
+]

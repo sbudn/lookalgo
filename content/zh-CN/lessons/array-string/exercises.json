@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "array-string-01",
+    "revision": 1,
+    "prompt": "find_first([4, 2, 4], 4) 返回什么？",
+    "hint": "从索引 0 开始逐项检查。一旦满足相等条件，return 会不会继续查后面的重复值？",
+    "explanation": "返回 0。第一次检查 values[0] 就读到 4，与目标相等，因此函数立即返回这个索引。\n4 是元素的值，2 是另一次出现的位置；题目要求的是第一次匹配的位置，所以这两个数都不是返回值。",
+    "knowledgePoint": "index-vs-value",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 0
+  },
+  {
+    "exerciseId": "array-string-02",
+    "revision": 1,
+    "prompt": "本课 is_palindrome(\"\") 的结果？",
+    "hint": "先代入字符串长度，写出 left 和 right，再判断是否会进入 while 的循环体。",
+    "explanation": "返回 True。空串长度为 0，所以 left=0、right=−1，left<right 一开始就不成立。\n循环没有读取任何字符，也没有发现不相等的一对，程序直接走到末尾的 return True。索引错误选项忽略了“先判断条件，再读取字符”的顺序。",
+    "knowledgePoint": "empty-palindrome",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "True"
+      },
+      {
+        "id": "b",
+        "text": "False"
+      },
+      {
+        "id": "c",
+        "text": "索引错误"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "exerciseId": "array-string-03",
+    "revision": 1,
+    "prompt": "word=\"cat\" 后执行 word[0]=\"b\" 会怎样？",
+    "hint": "回忆 list 与 str 的区别：支持按索引读取，是否也一定支持给该位置赋新值？",
+    "explanation": "会发生 TypeError（类型错误）。字符串支持 word[0] 这样的读取，但不支持 word[0]=\"b\" 这样的单个位置赋值。\n若要得到 \"bat\"，可以构造 \"b\"+word[1:] 再赋给 word；这是创建新字符串。原语句既不会修改成 \"bat\"，也不会自动把字符串变成列表。",
+    "knowledgePoint": "string-immutable",
+    "type": "single-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "得到 \"bat\""
+      },
+      {
+        "id": "b",
+        "text": "类型错误"
+      },
+      {
+        "id": "c",
+        "text": "得到列表"
+      }
+    ],
+    "answer": "b"
+  }
+]

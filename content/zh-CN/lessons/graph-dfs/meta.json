@@ -1,0 +1,19 @@
+{
+  "lessonId": "graph-dfs",
+  "locale": "zh-CN",
+  "title": "DFS：深入、回退与综合比较",
+  "summary": "沿一个分支深入，再回到分岔处继续，使用发现集合避免在图中重复访问。",
+  "estimatedMinutes": 36,
+  "objectives": [
+    "追踪递归进入和返回",
+    "解释图中的访问标记",
+    "比较 BFS 与 DFS 并选择适合的策略"
+  ],
+  "codeLanguage": "python",
+  "codeId": "graph-dfs",
+  "demoIds": [
+    "graph-dfs"
+  ],
+  "status": "published",
+  "updatedAt": "2026-09-21"
+}
