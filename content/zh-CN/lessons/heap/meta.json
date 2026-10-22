@@ -1,0 +1,16 @@
+{
+  "lessonId": "heap",
+  "locale": "zh-CN",
+  "title": "堆：完全二叉树上的高效取极值",
+  "summary": "完全二叉树藏在数组里：父 (i−1)//2、子 2i+1 与 2i+2，上滤下滤维持堆序。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用数组下标定位父与子",
+    "跟踪入堆的上滤与出堆的下滤"
+  ],
+  "codeLanguage": "python",
+  "codeId": "heap",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

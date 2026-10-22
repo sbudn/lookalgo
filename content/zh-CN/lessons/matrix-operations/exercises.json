@@ -1,0 +1,52 @@
+[
+  {
+    "exerciseId": "matrix-operations-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "A 是 2×3 矩阵，B 是 3×4 矩阵，A×B 的结果共有多少个元素？",
+    "answer": 8,
+    "valueKind": "number",
+    "hint": "结果的行列分别是 A 的行与 B 的列。",
+    "explanation": "结果是 2×4 矩阵，共 8 个元素。",
+    "knowledgePoint": "matrix-multiply-shape"
+  },
+  {
+    "exerciseId": "matrix-operations-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "转置后，原矩阵第 i 行第 j 列的元素去了哪里？",
+    "options": [
+      {
+        "id": "a",
+        "text": "第 j 行第 i 列"
+      },
+      {
+        "id": "b",
+        "text": "第 i 行第 j 列"
+      },
+      {
+        "id": "c",
+        "text": "第 i+1 行第 j 列"
+      },
+      {
+        "id": "d",
+        "text": "被覆盖删除"
+      }
+    ],
+    "answer": "a",
+    "hint": "行列下标互换。",
+    "explanation": "转置就是行列互换：a[i][j] 变成 a[j][i]。",
+    "knowledgePoint": "transpose"
+  },
+  {
+    "exerciseId": "matrix-operations-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "A = [[1, 2], [3, 4]]，B = [[5, 6], [7, 8]]，A×B 中 C[0][1] 的值是多少？",
+    "answer": 22,
+    "valueKind": "number",
+    "hint": "A 的第 0 行与 B 的第 1 列对应相乘再求和。",
+    "explanation": "C[0][1] = 1×6 + 2×8 = 6 + 16 = 22。\nA 的第 0 行是 [1, 2]，B 的第 1 列是 [6, 8]；行与列配对等长（s = 2），逐项相乘后求和。",
+    "knowledgePoint": "matrix-multiply-cell"
+  }
+]

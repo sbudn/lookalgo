@@ -1,0 +1,141 @@
+## 主输入
+
+输入是上一课的产物：无括号的前序或后序 token 序列；输出是一个数。后序 `3 4 2 * +` 的值是 11，前序 `+ 3 * 4 2` 的值也是 11——同一棵表达式树，两条扫描路径，一个答案。本课用一个栈、一趟扫描把两种表示法都算对，并且看清两个容易翻车的细节：从哪头扫、先弹谁。
+
+这两件事在加法乘法上看不出差别（交换律兜底），一旦碰到减法除法就是 6 与 -6 的差距。所以本课所有关键例子都用减法来讲。
+
+## 静态步骤表
+
+后序求值的核心循环（stack 为操作数栈）：
+
+| 步骤 | 当前 token | 动作 | 栈深度变化 |
+| --- | --- | --- | --- |
+| 1 | 数字 | 转成数值入栈 | +1 |
+| 2 | 运算符 | 连弹两个：先弹**右**操作数 b，再弹**左**操作数 a；把 a op b 压回 | -1 |
+| 3 | 扫描结束 | 栈中仅剩的那个数就是答案 | 恰为 1 |
+
+前序求值复用同一张表，只改两处：从**右**往左扫；先弹出的是**左**操作数。
+
+## 思想讲解
+
+后序的约定是"先算的先写"，换到求值这边就成了"先到的先算"。扫描到某个运算符的那一刻，它的两个操作数必然已经在栈顶紧挨着——运算符排在操作数之后，而更早完成的子表达式早已被压缩成一个数。以 `3 4 2 * +` 为例：三个数字先依次入栈，`*` 到来时栈顶正好是 2 和 4，弹两个、压回 8；`+` 到来时栈顶正好是 8 和 3，弹两个、压回 11。全程没有一个 token 需要回看，如图 5-3。
+
+栈在这里的身份是「还没被消费的部分和」：栈里每个元素都代表某个已经算完的子表达式，静静等待未来的运算符把自己合并进更大的整体。这和上一课"等候区"的栈是同一个道具、两种戏份——上一课压的是还没轮到出场的运算符，这一课压的是还没轮到合并的数值。
+
+<Figure chapter={5} index={3} title="后序 3 4 2 * + 求值：三个时刻的操作数栈" description="数字逐个入栈；运算符弹出栈顶两个、压回计算结果；扫描结束栈中只剩答案 11">
+  <svg viewBox="0 0 680 244" role="img" aria-label="后序表达式求值的三个栈快照">
+    {[
+      { title: "① 扫完三个数字", seq: ["3", "4", "2", "*", "+"], cur: 2, stack: ["3", "4", "2"], hot: ["2"], note: "数字排队入栈，运算符还没到" },
+      { title: "② 遇 *：弹 2、4，压回 8", seq: ["3", "4", "2", "*", "+"], cur: 3, stack: ["3", "8"], hot: ["8"], note: "两个操作数合并成一个，栈浅了一层" },
+      { title: "③ 遇 +：弹 8、3，压回 11", seq: ["3", "4", "2", "*", "+"], cur: 4, stack: ["11"], hot: ["11"], note: "扫描结束，栈里只剩答案" },
+    ].map((snap, idx) => {
+      const cx = 18 + idx * 222;
+      return (
+        <g key={idx}>
+          <text x={cx + 100} y={24} textAnchor="middle" fill="var(--brand)" fontSize={13} fontWeight="bold">{snap.title}</text>
+          <text x={cx + 100} y={44} textAnchor="middle" fill="var(--muted)" fontSize={11}>token 序列（左 → 右）</text>
+          {snap.seq.map((t, i) => {
+            const done = i < snap.cur;
+            const cur = i === snap.cur;
+            return (
+              <g key={i}>
+                <rect x={cx + 12 + i * 38} y={52} width={32} height={24} rx={5}
+                  fill={cur ? "var(--accent-soft)" : done ? "var(--surface)" : "var(--surface-muted)"}
+                  stroke={cur ? "var(--accent)" : "var(--line)"} strokeWidth={cur ? 2 : 1}
+                  strokeDasharray={done || cur ? undefined : "4 3"} />
+                <text x={cx + 28 + i * 38} y={69} textAnchor="middle" fill={done || cur ? "var(--ink)" : "var(--muted)"} fontSize={13} fontWeight={cur ? "bold" : "normal"}>{t}</text>
+              </g>
+            );
+          })}
+          <text x={cx + 100} y={100} textAnchor="middle" fill="var(--muted)" fontSize={11}>操作数栈（顶在上）</text>
+          {snap.stack.slice().reverse().map((v, i) => {
+            const isHot = snap.hot.includes(v);
+            return (
+              <g key={i}>
+                <rect x={cx + 78} y={108 + i * 30} width={44} height={26} rx={5}
+                  fill={isHot ? "var(--accent-soft)" : "var(--surface)"}
+                  stroke={isHot ? "var(--accent)" : "var(--brand)"} strokeWidth={isHot ? 2 : 1.6} />
+                <text x={cx + 100} y={126 + i * 30} textAnchor="middle" fill="var(--ink)" fontSize={14} fontWeight={isHot ? "bold" : "normal"}>{v}</text>
+              </g>
+            );
+          })}
+          <text x={cx + 100} y={222} textAnchor="middle" fill="var(--muted)" fontSize={11}>{snap.note}</text>
+        </g>
+      );
+    })}
+    <text x={340} y={240} textAnchor="middle" fill="var(--muted)" fontSize={12}>每个运算符到来时，它的两个操作数恰好是栈顶紧挨的两个——这就是后序无须括号的原因</text>
+  </svg>
+</Figure>
+
+前序从右往左扫，乍看别扭，其实是对镜像表达式做后序求值。上一课说过：反转 token、交换括号后跑后序转换得到前序——反过来，把前序从右往左扫，遇到的顺序正是"右操作数先到、运算符居中、左操作数最后到"的镜像后序。于是栈顶紧挨的仍然是那两个数，只是**先弹出的是左操作数**，与后序正好对调，如图 5-4 用减法演示的对照。
+
+<Figure chapter={5} index={4} title="减法暴露弹出顺序：6 3 - 与 - 6 3" description="后序从左往右扫、先弹右操作数；前序从右往左扫、先弹左操作数；两者都算 6−3=3，顺序写反则得 -6">
+  <svg viewBox="0 0 680 262" role="img" aria-label="后序与前序求值弹出顺序对照">
+    <g>
+      <text x={18} y={30} fill="var(--brand)" fontSize={13} fontWeight="bold">后序「6 3 -」：从左往右扫</text>
+      <rect x={104} y={46} width={44} height={26} rx={5} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={2} />
+      <text x={126} y={64} textAnchor="middle" fill="var(--ink)" fontSize={14} fontWeight="bold">3</text>
+      <text x={156} y={64} fill="var(--accent)" fontSize={12} fontWeight="bold">← b（右操作数，后到先弹）</text>
+      <rect x={104} y={76} width={44} height={26} rx={5} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.6} />
+      <text x={126} y={94} textAnchor="middle" fill="var(--ink)" fontSize={14}>6</text>
+      <text x={156} y={94} fill="var(--muted)" fontSize={12}>a（左操作数）</text>
+      <line x1={300} y1={70} x2={356} y2={70} stroke="var(--line)" strokeWidth={2} />
+      <text x={328} y={60} textAnchor="middle" fill="var(--muted)" fontSize={11}>先弹 b，再弹 a</text>
+      <circle cx={392} cy={70} r={20} fill="var(--surface)" stroke="var(--brand)" strokeWidth={2} />
+      <text x={392} y={76} textAnchor="middle" fill="var(--ink)" fontSize={16} fontWeight="bold">−</text>
+      <text x={428} y={76} fill="var(--ink)" fontSize={15} fontWeight="bold">a − b = 6 − 3 = 3</text>
+      <text x={18} y={118} fill="var(--muted)" fontSize={11}>后写入的 3 位于栈顶，弹出顺序天然是「先右后左」</text>
+    </g>
+    <g>
+      <text x={18} y={156} fill="var(--brand)" fontSize={13} fontWeight="bold">前序「- 6 3」：从右往左扫</text>
+      <rect x={104} y={172} width={44} height={26} rx={5} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={2} />
+      <text x={126} y={190} textAnchor="middle" fill="var(--ink)" fontSize={14} fontWeight="bold">6</text>
+      <text x={156} y={190} fill="var(--accent)" fontSize={12} fontWeight="bold">← a（左操作数，后到先弹）</text>
+      <rect x={104} y={202} width={44} height={26} rx={5} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.6} />
+      <text x={126} y={220} textAnchor="middle" fill="var(--ink)" fontSize={14}>3</text>
+      <text x={156} y={220} fill="var(--muted)" fontSize={12}>b（右操作数）</text>
+      <line x1={300} y1={196} x2={356} y2={196} stroke="var(--line)" strokeWidth={2} />
+      <text x={328} y={186} textAnchor="middle" fill="var(--muted)" fontSize={11}>先弹 a，再弹 b</text>
+      <circle cx={392} cy={196} r={20} fill="var(--surface)" stroke="var(--brand)" strokeWidth={2} />
+      <text x={392} y={202} textAnchor="middle" fill="var(--ink)" fontSize={16} fontWeight="bold">−</text>
+      <text x={428} y={202} fill="var(--ink)" fontSize={15} fontWeight="bold">a − b = 6 − 3 = 3</text>
+      <text x={18} y={244} fill="var(--muted)" fontSize={11}>扫描方向反转 ⇒ 栈顶身份互换 ⇒ 弹出顺序必须对调，否则 3 − 6 = −3</text>
+    </g>
+  </svg>
+</Figure>
+
+## 正确性
+
+求值的不变式：**任何时刻，栈中每个元素都是某个已完整求值的子表达式的结果**，从底到顶恰好是"接下来等待合并的所有完整值"。数字入栈直接满足；运算符把栈顶两个完整值 a、b 合并成一个完整值 a op b，栈减一增一，不变式保持。扫描结束再无 token，等待合并的完整值只剩一个——它必须就是整棵树的值，因为整棵树是"最外层的那次合并"的结果。
+
+弹出顺序的验证就用图 5-4 的反例：把后序求值写成先弹左操作数，`6 3 -` 立刻算成 3 − 6 = −3。交换律掩盖错误，减法除法暴露错误——这正是"测试用例必须覆盖不可交换运算"的教科书理由。
+
+这条不变式还顺手提供了一套语法检查：运算符到来时栈不足两个，说明这个运算符凑不齐操作数（如 `3 +`）；扫描结束栈深不是 1，说明序列断成了互不相干的好几截（如 `3 4`）。栈深检查就是前序后序的语法检查，代价为零。
+
+## 时间与空间
+
+每个 token 恰好入栈一次：数字直接入栈，运算符的结果入栈；每个运算符额外触发两次弹栈。总操作数与 token 数成正比，O(n)。对比上一课：转换 O(n)、求值 O(n)，整条"中序 → 值"流水线仍是线性。
+
+栈深最坏约 n/2：形如 `1 2 3 4 + + +` 的序列，所有数字先到齐才开始合并，栈深一度达到操作数总数。C 实现的定长数组必须按这个上界预留，或者干脆与 token 数同阶。
+
+## 边界情况
+
+单个数字是合法表达式：入栈即扫描结束，它自己就是答案。除法有两类坑：除零是运行时错误；整除的取整方向不同——Python 的 `//` 向下取整、C 的 `/` 向零截断，负数时 `-7 // 2` 与 `-7 / 2` 结果不同。C 实现还要防中间结果溢出：本课的数都很小，但生产代码里两个 int 相乘可能悄悄越界，应当显式检查或换更宽的类型。负数字面量（如 `-3`）在 token 化时会被拆成 `-` 和 `3` 两个 token，本课假定操作数都是非负整数字面量。
+
+## 对照 Python 代码
+
+`eval_postfix` 是步骤表的直译，关键一行是 `b, a = stack.pop(), stack.pop()`：右侧的 pop 先执行，弹出的第一个是右操作数 b——对照图 5-3 时刻②，`*` 弹出 2 与 4、压回 8。`eval_prefix` 把同一个循环套进 `reversed(tokens)`，弹出顺序对调成 `a, b = stack.pop(), stack.pop()`——对照图 5-4，两个函数的全部差异就在"先弹谁"。C 版本把列表换成数组与 top 下标，弹出顺序同样明明白白写在两行 `--top` 里。
+
+<PythonCode codeId="expression-evaluation" />
+
+对照运行输出：后序与前序都得 11。把 3 4 2 * + 逐 token 在纸上走一遍图 5-3 的三个时刻，再走一遍前序从右往左的栈变化，两趟都能落在 11 上，这课就算真的通了。
+
+## 检查一下理解
+
+先口头推演：`2 5 * 3 +` 的栈依次经历哪几个状态？前序 `+ * 2 5 3` 从右往左扫，哪一刻栈最深？为什么后序求值完全不需要优先级表？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+上一课转换、这一课求值，合起来是一条完整的流水线：中序 token → 无括号的中间表示 → 数值。栈在流水线上演了两个角色：转换时是运算符的等候区，求值时是部分和的工作台。堆栈模块到此收束——下一课换一种秩序：先进先出的队列，先来的先服务，那是任务调度与缓冲的世界。

@@ -1,0 +1,99 @@
+## 主输入
+
+本课不讲新算法，回答的是一个阅读问题：同一课的代码区顶部那一排「Python / C」标签是什么？输入是同一算法的多种语言实现（本书首批为每课提供 Python 与 C 两种），输出是一套对照读法——你能任选一种语言为主读懂思想，再用另一份实现核对理解，而不是被迫先学某一门语言。
+
+先记住标签栏的唯一约定：**只显示已提供的语言**。某一课没写 Go，标签栏就不会出现 Go 标签；补齐语言只需新增一份代码文件并登记，界面无需改动。这个约定让标签栏永远诚实——每个标签背后都有一份真正能运行、能对拍的实现，如图 2-1。
+
+<Figure chapter={2} index={1} title="多语言标签栏：同一份思想，已提供的语言各占一个标签" description="标签只为真实存在的实现渲染，切换标签替换整个代码块">
+  <svg viewBox="0 0 680 190" role="img" aria-label="多语言标签栏示意图">
+    <rect x={60} y={30} width={560} height={140} rx={10} fill="var(--surface)" stroke="var(--line)" strokeWidth={2} />
+    <rect x={60} y={30} width={560} height={36} rx={10} fill="var(--surface-muted)" />
+    <line x1={60} y1={66} x2={620} y2={66} stroke="var(--line)" strokeWidth={1.5} />
+    <rect x={75} y={36} width={80} height={26} rx={6} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={2} />
+    <text x={115} y={54} textAnchor="middle" fill="var(--ink)" fontSize={13} fontWeight="bold">Python</text>
+    <rect x={165} y={36} width={64} height={26} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+    <text x={197} y={54} textAnchor="middle" fill="var(--muted)" fontSize={13}>C</text>
+    <text x={590} y={54} textAnchor="middle" fill="var(--muted)" fontSize={11}>仅此两个标签：本课只提供了这两种</text>
+    {[0, 1, 2].map((i) => (
+      <rect key={i} x={85} y={82 + i * 26} width={[300, 420, 260][i]} height={16} rx={4} fill={i === 0 ? "var(--brand-soft)" : "var(--surface-muted)"} />
+    ))}
+    <text x={340} y={188} textAnchor="middle" fill="var(--muted)" fontSize={12}>切换标签后显示同一算法的 C 版本，输入与输出完全一致</text>
+  </svg>
+</Figure>
+
+## 静态步骤表
+
+对照阅读一份算法代码的建议步骤：
+
+| 步骤 | 动作 | 产出 |
+| --- | --- | --- |
+| 1 选主语言 | 用你最熟悉的语言通读一遍，抓住「做什么、按什么顺序做」 | 算法步骤的心理图像 |
+| 2 找结构对应 | 切到另一语言，逐段找出与主语言版本的结构对应关系 | 两份代码的段落映射 |
+| 3 注意语言特有处理 | 标出只有一种语言才需要的代码：边界检查、类型声明、错误处理 | 语言差异清单 |
+| 4 对拍验证 | 用相同输入在两边运行，核对输出一致 | 实现等价的信心 |
+
+步骤 2 的对应关系通常是「一段对一段」，但不必逐行：Python 的 `counts.get(word, 0)` 一行，在 C 里可能展开成「查找、判断、赋值」三步。对应不上时先怀疑语言差异，再怀疑自己漏读了哪段。
+
+## 思想讲解
+
+这套体系的立足点是**思想与实现分离**。算法思想（不变式、步骤顺序、复杂度）不属于任何语言；语言只是把思想翻译成机器能执行的形状。选 Python 为主实现，是因为它最接近伪代码，读起来干扰最少；提供 C 版本，是因为它逼你看见 Python 替你做掉的每一件事——内存从哪来、下标越界时发生什么、错误如何传递。
+
+两种语言的典型差异可以归成三类，如图 2-2。数据容器：Python 的列表和字典是现成的，C 里要么用数组加长度变量，要么自己动手写链表与哈希表——本书后面几章学的正是这些「自己写」的版本。类型与检查：Python 动态类型、越界立刻抛异常；C 静态类型、越界是未定义行为，必须靠自觉检查。错误传递：Python 用异常（try/except），C 常用返回值或错误码。
+
+<Figure chapter={2} index={2} title="Python 与 C 的写法对应：思想相同，形状不同" description="左边越简洁，右边越能看见机器的真实动作">
+  <svg viewBox="0 0 680 210" role="img" aria-label="Python 与 C 写法对照表">
+    {[
+      { py: "counts.get(w, 0) + 1", c: "先循环查找，命中则 +1，未命中登记新条目", note: "字典查找" },
+      { py: "for row in grid: ...", c: "for (i...) for (j...) 用下标遍历", note: "遍历容器" },
+      { py: "raise ValueError(...)", c: "返回错误码或约定值，由调用方检查", note: "错误传递" },
+      { py: "grid[i][j] 越界即异常", c: "越界是未定义行为，必须自己判断", note: "边界防护" },
+    ].map((row, idx) => (
+      <g key={idx}>
+        <rect x={30} y={20 + idx * 44} width={250} height={36} rx={6} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.5} />
+        <text x={155} y={43 + idx * 44} textAnchor="middle" fill="var(--ink)" fontSize={11.5}>{row.py}</text>
+        <text x={295} y={43 + idx * 44} textAnchor="middle" fill="var(--muted)" fontSize={13}>→</text>
+        <rect x={310} y={20 + idx * 44} width={280} height={36} rx={6} fill="var(--surface)" stroke="var(--accent)" strokeWidth={1.5} />
+        <text x={450} y={43 + idx * 44} textAnchor="middle" fill="var(--ink)" fontSize={11}>{row.c}</text>
+        <text x={640} y={43 + idx * 44} textAnchor="end" fill="var(--muted)" fontSize={10}>{row.note}</text>
+      </g>
+    ))}
+    <text x={155} y={202} textAnchor="middle" fill="var(--ink)" fontSize={12} fontWeight="bold">Python</text>
+    <text x={450} y={202} textAnchor="middle" fill="var(--ink)" fontSize={12} fontWeight="bold">C</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+多语言实现如何保证「都对」？答案是**对拍**：同一份输入分别喂给两个版本，输出必须逐项一致。本书每个示例都是可直接运行的脚本，Python 版由内容管线真实执行，C 版经编译器检查，输出设计成与另一边可互相核对。读代码时若怀疑自己的理解，跑一遍对拍是最快的验证。
+
+对照阅读本身也要「验证」：找到的结构对应关系应能解释两边所有输出差异。例如递归求和一课，Python 的 `raise ValueError` 与 C 的返回约定不同，但拒绝负数输入的行为必须等价——行为不等价就不是「同一算法的两种实现」，而是两个算法，对应的复杂度结论也不能互相搬运。
+
+## 时间与空间
+
+换语言不改变算法的增长阶：O(n) 的算法用 C 写仍是 O(n)，用 Python 写也还是 O(n)。语言改变的是**常数因子**——C 通常更快、Python 更省心——而复杂度分析关心的是增长趋势，与常数无关。所以本书每课的复杂度结论对标签栏里的所有语言通用，正文只在语言特有成本值得警惕时单独说明（例如递归深度限制是 Python 的实现约束，不是算法本身的性质）。
+
+辅助空间的结论同理。唯一要留意的是容器实现方式：同一份思想，用 Python 字典与用手写链表法哈希表实现，渐进复杂度相同，但常数与内存布局差别很大——这正是后面数据结构各章要亲手体会的内容。
+
+## 边界情况
+
+单语言课：某课若只提供 Python，标签栏退化为一个标签，阅读流程不变，只是没有对拍对象。无标签 ≠ 不支持：如开头所讲，缺标签只说明该语言版本尚未提供，不代表算法不能用那门语言实现。
+
+阅读的边界也有两条。其一，语法着色只是视觉辅助，颜色不承担语义，别靠颜色判断代码结构。其二，对照不等于逐字翻译：硬把 Python 风格搬进 C（比如随手用递归、不查边界）会得到能编译但危险的代码；反之在 Python 里为每个下标写检查则是把 C 的负担错搬过来。翻译的是思想，写法要尊重各自语言的习惯。
+
+## 对照 Python 代码
+
+本课示例极小：定义 LANGS 列表记录「本书已提供的语言」，用生成器把每个语言名转成大写、以顿号连接打印，再打印约定本身。它演示的就是标签栏的数据来源——一个语言列表驱动整个标签栏，列表里有什么，界面就显示什么。
+
+<PythonCode codeId="multilang-reading-guide" />
+
+C 版本用固定数组存放同样的两个语言名，循环打印并用下标判断是否补顿号——「最后一个元素后不加分隔符」这个细节，正是语言差异清单上典型的一条：Python 的 join 替你处理了，C 要自己写判断。
+
+## 检查一下理解
+
+先口头回答：标签栏为什么只显示已提供的语言？Python 的异常处理在 C 里最常用的对应手段是什么？换语言会不会改变一课的复杂度结论？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+标签栏只显示已提供的语言；对照阅读四步是选主语言、找结构对应、列语言差异、对拍验证；语言改变常数不改增长阶。从下一课起进入正式的数据结构：数组与字符串——索引、遍历与边界，正是对照读法第一批「结构对应」的用武之地。

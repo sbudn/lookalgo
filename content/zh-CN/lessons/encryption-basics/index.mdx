@@ -1,0 +1,110 @@
+## 主输入
+
+输入是一段明文 `"hello"` 和一个密钥,输出是不可读的密文;用**同一把密钥**再处理一次,又还原成原来的 `"hello"`。这就是最基本的对称加密:**加密和解密用同一把钥匙**。
+
+另一个输入是 RSA 的一对密钥(公钥 `(e, n)`、私钥 `(d, n)`)和整数 `m=42`。输出是密文 `2557`,用私钥解密又回到 `42`。这是**非对称加密**:加密用公钥,解密用私钥,两把钥匙不同。
+
+## 静态步骤表
+
+| 类型 | 加密 | 解密 | 密钥 |
+| --- | --- | --- | --- |
+| 对称(XOR) | `密文 = 明文 XOR key` | `明文 = 密文 XOR key` | 同一把 key |
+| 对称(AES) | 分组置换 + 轮密钥 | 逆置换 + 轮密钥 | 同一把 key |
+| 非对称(RSA) | `c = m^e mod n` | `m = c^d mod n` | 公钥 (e,n) / 私钥 (d,n) |
+
+## 思想讲解
+
+加密的核心目标有三个:**机密性**(别人看不懂)、**完整性**(内容没被改过)、**认证**(确实来自声称的发送方)。本课聚焦最基础的一条:机密性。
+
+**对称加密**用一个密钥做"可逆的搅乱"。最简单的模型是 **XOR 异或**:`密文 = 明文 ⊕ key`。它的可逆性来自异或的自反律:`(m ⊕ k) ⊕ k = m`——同一个操作做两次就还原,不需要"解密算法",加密和解密是同一个函数。图 12-9 用二进制展示这个"两次异或回到原点"的性质。
+
+<Figure chapter={12} index={9} title="XOR 加密:两次异或回到原点" description="明文 01101000（'h'）与密钥 00101010（42）异或得密文 01000010；再用同一密钥异或，密文还原回 01101000——加密与解密是同一个操作">
+  <svg viewBox="0 0 680 236" role="img" aria-label="XOR加密可逆性">
+    <text x={24} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">明文 'h' = 01101000，密钥 = 00101010</text>
+    {[
+      { label: "明文", bits: "01101000", color: "var(--ink)" },
+      { label: "密钥", bits: "00101010", color: "var(--muted)" },
+      { label: "密文", bits: "01000010", color: "var(--danger)" },
+    ].map((row, i) => (
+      <g key={i}>
+        <text x={24} y={58 + i * 34} fill={row.color} fontSize={11}>{row.label}</text>
+        {row.bits.split("").map((b, j) => (
+          <g key={j}>
+            <rect x={100 + j * 32} y={42 + i * 34} width={26} height={26} rx={4}
+              fill={b === "1" ? "var(--brand-soft)" : "var(--surface)"}
+              stroke={b === "1" ? "var(--brand)" : "var(--line)"} strokeWidth={1} />
+            <text x={113 + j * 32} y={60 + i * 34} textAnchor="middle" fill="var(--ink)" fontSize={12}>{b}</text>
+          </g>
+        ))}
+        {i < 2 && <text x={366} y={60 + i * 34} fill="var(--muted)" fontSize={12}>⊕</text>}
+        {i === 0 && <text x={386} y={60} fill="var(--muted)" fontSize={10.5}>逐位异或</text>}
+      </g>
+    ))}
+    <path d="M 380 148 L 380 176" stroke="var(--success)" strokeWidth={1.6} fill="none" />
+    <text x={24} y={192} fill="var(--success)" fontSize={11}>密文再与同一密钥 ⊕：</text>
+    <text x={300} y={192} fill="var(--muted)" fontSize={11}>01000010 ⊕ 00101010 =</text>
+    <rect x={510} y={176} width={120} height={24} rx={6} fill="var(--success)" stroke="var(--success)" strokeWidth={1.3} />
+    <text x={570} y={193} textAnchor="middle" fill="#fff" fontSize={11}>01101000 = 'h' ✓</text>
+    <text x={24} y={224} fill="var(--muted)" fontSize={10.5}>异或的自反律：(m ⊕ k) ⊕ k = m —— 同一个函数既是加密也是解密，这是它最简单的可逆结构</text>
+  </svg>
+</Figure>
+
+**但"用一次 XOR"远远不够安全**。异或密钥如果比明文短就被重复使用,相同明文段会产生相同密文段——攻击者能看出规律。更糟的是,攻击者若知道"明文是英文单词",可以穷举密钥逐位试出可读结果。这引出了现代加密的两个要求:**密钥要足够长**(一次性密码本要求密钥与明文等长且只使用一次),以及**要引入扩散**(明文的每一位都应影响密文的许多位,如 AES 的轮函数)。
+
+**非对称加密**解决另一个问题:对称加密要求双方**事先共享密钥**。但互联网上两个陌生人怎么安全地约定密钥?RSA 用一对数学上相关的密钥:公钥可以公开,任何人用它加密;只有持有私钥的人能解密。它的安全性基于**大整数分解难题**:知道 `n = p × q` 很容易,但从 `n` 反推出 `p` 和 `q` 极难(当 n 有上千位时)。图 12-10 展示 RSA 的流程:公钥加密、私钥解密,以及两者的角色可以互换(那就成了签名)。
+
+<Figure chapter={12} index={10} title="RSA:公钥加密，私钥解密" description="发送方用接收方的公钥 (e,n) 把明文 m 加密成 c = m^e mod n；接收方用只有自己知道的私钥 (d,n) 计算 m = c^d mod n 还原——因为 (m^e)^d ≡ m (mod n)">
+  <svg viewBox="0 0 680 232" role="img" aria-label="RSA加密流程">
+    <rect x={24} y={40} width={110} height={56} rx={9} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.2} />
+    <text x={79} y={64} textAnchor="middle" fill="var(--ink)" fontSize={11}>明文 m=42</text>
+    <text x={79} y={82} textAnchor="middle" fill="var(--muted)" fontSize={10}>任何人可见</text>
+    <path d="M 138 68 L 196 68" stroke="var(--brand)" strokeWidth={1.6} fill="none" />
+    <rect x={200} y={34} width={150} height={68} rx={9} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.4} />
+    <text x={275} y={56} textAnchor="middle" fill="var(--ink)" fontSize={11} fontWeight="bold">公钥 (e=17, n=3233)</text>
+    <text x={275} y={74} textAnchor="middle" fill="var(--muted)" fontSize={10}>c = m^e mod n</text>
+    <text x={275} y={90} textAnchor="middle" fill="var(--muted)" fontSize={10}>公开，人人可用</text>
+    <path d="M 354 68 L 412 68" stroke="var(--brand)" strokeWidth={1.6} fill="none" />
+    <rect x={416} y={40} width={110} height={56} rx={9} fill="var(--danger)" stroke="var(--danger)" strokeWidth={1.3} />
+    <text x={471} y={64} textAnchor="middle" fill="#fff" fontSize={11}>密文 c=2557</text>
+    <text x={471} y={82} textAnchor="middle" fill="#fff" fontSize={10}>公开信道传输</text>
+    <path d="M 471 100 L 471 138 L 275 138" stroke="var(--success)" strokeWidth={1.4} fill="none" strokeDasharray="5 3" />
+    <rect x={200} y={150} width={150} height={68} rx={9} fill="var(--success)" stroke="var(--success)" strokeWidth={1.4} />
+    <text x={275} y={172} textAnchor="middle" fill="#fff" fontSize={11} fontWeight="bold">私钥 (d=2753, n=3233)</text>
+    <text x={275} y={190} textAnchor="middle" fill="#fff" fontSize={10}>m = c^d mod n</text>
+    <text x={275} y={206} textAnchor="middle" fill="#fff" fontSize={10}>只接收方持有</text>
+    <text x={24} y={146} fill="var(--muted)" fontSize={10.5}>关键性质：(m^e)^d ≡ m (mod n) —— e 与 d 互为模 φ(n) 的乘法逆元</text>
+    <text x={24} y={230} fill="var(--muted)" fontSize={10.5}>安全性来自大数分解难题：公开 n 但无法反推出 p、q，也就无法算出 d</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+对称加密的正确性要求:`decrypt(encrypt(m, k), k) = m`——加密再解密必须还原。对 XOR,这直接由自反律保证。对 AES,由"轮函数可逆 + 逆轮函数"保证。
+
+RSA 的正确性来自数论恒等式 **`(m^e)^d ≡ m (mod n)`**,其中 `d` 是 `e` 关于 `φ(n) = (p−1)(q−1)` 的模逆元(即 `e·d ≡ 1 mod φ(n)`)。这是欧拉定理的推论:只要 `m` 与 `n` 互质,`m^φ(n) ≡ 1`,于是 `m^(ed) = m^(1+kφ(n)) = m·(m^φ(n))^k ≡ m`。教学示例用 `p=61, q=53` 这种小素数,真实 RSA 用 1024/2048 位素数。
+
+## 时间与空间
+
+对称加密:速度极快,每字节常数时间,适合加密**大量数据**。非对称加密:计算昂贵(大数模幂,O(位数³) 量级),比 AES 慢几个数量级,因此**只用它来加密"钥匙"**,不用它加密正文——这就是 TLS 握手的做法:用 RSA 传一个 AES 会话密钥,再用 AES 加密全部通信。空间上,对称加密密文与明文等长(或略长),RSA 密文长度等于模数长度。
+
+## 边界情况
+
+**密钥重复使用**:XOR 密钥短于明文时必须重复,重复的密钥让"相同明文→相同密文",泄露结构——一次性密码本要求密钥与明文等长且绝不重用。**空明文**:XOR 得到空密文,合法但无意义。**RSA 的 m 必须 < n**:若 `m ≥ n`,模运算会丢失信息,无法还原。**p 或 q 泄漏**:等于密钥全毁,必须重新生成。**e 的选择**:要满足 `gcd(e, φ(n)) = 1`,常用 65537。**已知明文攻击**:若攻击者知道一对明文-密文,对称加密可能被推导密钥,故必须引入随机化(如 AES 的 IV)。
+
+## 对照 Python 代码
+
+`xor_cipher(text, key)` 对每个字符做 `ord(ch) ^ key`,把结果转回字符。第一行输出验证 `xor_cipher(xor_cipher("hello", 42), 42) == "hello"` 为 `True`——两次异或回到原点。第二段用 `p=61, q=53` 算出 `n=3233`、`φ=3120`,取 `e=17, d=2753`,对 `m=42` 做 `pow(m, e, n)` 得密文 `2557`,再用 `pow(c, d, n)` 还原并验证相等为 `True`。C 版本手写模幂运算(避免溢出用 `long long`),并演示 XOR 的可逆性。
+
+<PythonCode codeId="encryption-basics" />
+
+对照输出核对:第一行 `True` 说明对称加密可逆;第二行 `密文： 2557`、第三行 `解密还原： True` 说明 RSA 的公私钥配对正确。
+
+## 检查一下理解
+
+先口头推演:明文 `"A"`(ASCII 65)用密钥 42 异或,密文是什么字符?再异或一次会得到什么?再想:为什么实际系统不直接用 RSA 加密大文件,而是"RSA 传密钥 + AES 传数据"?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+加密解决"别人看不懂":对称加密快而可逆,非对称加密解决密钥分发难题。但加密本身不能证明"这条消息确实是你发的、且没被改动过"——攻击者可能伪造一条用你公钥加密的消息。下一课讲**数字签名**:用私钥签名、公钥验证,让接收方既能确认身份、又能发现篡改。

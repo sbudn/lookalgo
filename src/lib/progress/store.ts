@@ -1,7 +1,6 @@
-import type { Lesson } from '../types';
-
 export const PROGRESS_KEY = 'algo-path:progress:v1';
 export type ExerciseProgress = { revision: number; attempts: number; correct: boolean; updatedAt: string };
+// Retain legacy completion fields only to read existing browser records without migration.
 export type LessonProgress = { completed: boolean; completedAt: string | null; lastVisitedAt: string; updatedAt: string; exercises: Record<string, ExerciseProgress> };
 export type Progress = { schemaVersion: 1; lastLessonId: string | null; lastSectionId: string | null; lastVisitedAt: string | null; lessons: Record<string, LessonProgress> };
 export type ProgressSnapshot = { status: 'loading' | 'ready' | 'memory'; notice: string; data: Progress };
@@ -87,10 +86,6 @@ export function createProgressStore(getStorage: () => StoragePort = () => window
       const now = new Date().toISOString();
       mutate(data => ({ ...data, lastLessonId: id, lastSectionId: section !== undefined ? section : data.lastLessonId === id ? data.lastSectionId : null, lastVisitedAt: now, lessons: { ...data.lessons, [id]: { ...ensureLesson(data, id, now), lastVisitedAt: now, updatedAt: now } } }));
     },
-    complete(id: string, completed: boolean) {
-      const now = new Date().toISOString();
-      mutate(data => ({ ...data, lessons: { ...data.lessons, [id]: { ...ensureLesson(data, id, now), completed, completedAt: completed ? now : null, updatedAt: now } } }));
-    },
     answer(lessonId: string, exerciseId: string, revision: number, correct: boolean) {
       const now = new Date().toISOString();
       mutate(data => {
@@ -124,12 +119,4 @@ export function createProgressStore(getStorage: () => StoragePort = () => window
       }
     },
   };
-}
-
-export function nextLesson(lessons: Pick<Lesson, 'lessonId'>[], progress: Progress): string | null {
-  if (!lessons.length) return null;
-  const lastIndex = lessons.findIndex(lesson => lesson.lessonId === progress.lastLessonId);
-  if (lastIndex >= 0 && !progress.lessons[lessons[lastIndex].lessonId]?.completed) return lessons[lastIndex].lessonId;
-  const candidates = lastIndex < 0 ? lessons : [...lessons.slice(lastIndex + 1), ...lessons.slice(0, lastIndex)];
-  return candidates.find(lesson => !progress.lessons[lesson.lessonId]?.completed)?.lessonId ?? null;
 }

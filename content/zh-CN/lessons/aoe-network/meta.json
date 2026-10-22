@@ -1,0 +1,16 @@
+{
+  "lessonId": "aoe-network",
+  "locale": "zh-CN",
+  "title": "AOE 网络与关键路径",
+  "summary": "活动在边、事件在点：从源点到汇点的最长路决定工期，关键活动一天都不能拖。",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "计算事件的最早开始时间",
+    "找出关键路径上的关键活动"
+  ],
+  "codeLanguage": "python",
+  "codeId": "aoe-network",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

@@ -1,0 +1,55 @@
+[
+  {
+    "exerciseId": "divide-and-conquer-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "分治法对子问题的核心要求是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "子问题与原问题同构且互不相关"
+      },
+      {
+        "id": "b",
+        "text": "子问题必须更难"
+      },
+      {
+        "id": "c",
+        "text": "子问题只能有一个"
+      },
+      {
+        "id": "d",
+        "text": "子问题必须没有答案"
+      }
+    ],
+    "answer": "a",
+    "hint": "同构才能套用同一个解法。",
+    "explanation": "子问题与原问题形式相同、彼此独立，才能递归求解后直接合并。",
+    "knowledgePoint": "dc-condition"
+  },
+  {
+    "exerciseId": "divide-and-conquer-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "用分治快速幂计算 2¹⁰ 的值是多少？",
+    "answer": 1024,
+    "valueKind": "number",
+    "hint": "2^10 = (2^5)²。",
+    "explanation": "先算 2^5 = 32，再平方得 1024。",
+    "knowledgePoint": "fast-power"
+  },
+  {
+    "exerciseId": "divide-and-conquer-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "对 [3, 7, 1, 9, 4] 分治求最大值，第一次从中间切成左右两段，左段与右段各自的最大值分别是多少？按顺序作答。",
+    "answer": [
+      7,
+      9
+    ],
+    "valueKind": "integer-array",
+    "hint": "5 个元素从中间切，左短右长。",
+    "explanation": "middle = 5 // 2 = 2，左段 [3, 7] 最大值 7，右段 [1, 9, 4] 最大值 9。\n最后合并 max(7, 9) = 9——两段互不知道对方，这正是「独立」的含义。",
+    "knowledgePoint": "dc-merge"
+  }
+]

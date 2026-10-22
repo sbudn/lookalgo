@@ -1,0 +1,16 @@
+{
+  "lessonId": "threaded-binary-tree",
+  "locale": "zh-CN",
+  "title": "线索二叉树：把空指针变成线索",
+  "summary": "空指针不浪费：指向中序前驱或后继的「线索」，让中序遍历不用栈也不用递归。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "说明线索与前驱后继的对应关系",
+    "沿线索完成中序遍历"
+  ],
+  "codeLanguage": "python",
+  "codeId": "threaded-binary-tree",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "exerciseId": "polynomial-linked-list-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "与数组相比，链表表示多项式的最大好处是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "计算速度更快"
+      },
+      {
+        "id": "b",
+        "text": "零系数项不占空间"
+      },
+      {
+        "id": "c",
+        "text": "不能表示高次项"
+      },
+      {
+        "id": "d",
+        "text": "系数可以无限大"
+      }
+    ],
+    "answer": "b",
+    "hint": "想想稀疏的情况。",
+    "explanation": "链表只存非零项，指数再大也只占需要的节点。",
+    "knowledgePoint": "poly-linked-advantage"
+  },
+  {
+    "exerciseId": "polynomial-linked-list-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "多项式 3 + 2x² 与 x + 4x² 相加后，x² 项的系数是多少？",
+    "answer": 6,
+    "valueKind": "number",
+    "hint": "同指数项系数相加。",
+    "explanation": "2 + 4 = 6。",
+    "knowledgePoint": "poly-add"
+  },
+  {
+    "exerciseId": "polynomial-linked-list-03",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "p = x² + 1 与 q = x² − 1 相加后，结果链上有几个节点？",
+    "answer": 0,
+    "hint": "同类项逐个合并后系数是多少？",
+    "explanation": "x² 项 1 + (−1) = 0，常数项 1 + (−1) = 0，两项都因系数为零不建节点。\n结果链为 NULL（空链），这正是「零多项式」的自然表示——数组版即使全零也要占 degree+1 格。",
+    "knowledgePoint": "poly-cancel"
+  }
+]

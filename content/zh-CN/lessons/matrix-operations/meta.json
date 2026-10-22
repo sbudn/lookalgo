@@ -1,0 +1,16 @@
+{
+  "lessonId": "matrix-operations",
+  "locale": "zh-CN",
+  "title": "矩阵相加、相乘与转置",
+  "summary": "位置对位置相加、行列配对相乘再求和、行列互换得转置：三种运算的下标规律。",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "写出矩阵加法与转置的下标关系",
+    "跟踪一次矩阵乘法的下标计算"
+  ],
+  "codeLanguage": "python",
+  "codeId": "matrix-operations",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

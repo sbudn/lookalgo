@@ -1,0 +1,16 @@
+{
+  "lessonId": "multidimensional-arrays",
+  "locale": "zh-CN",
+  "title": "二维、三维与 n 维数组",
+  "summary": "行列与层的嵌套视角：用嵌套列表表示多维数据，用嵌套循环逐层访问。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用嵌套列表表示二维与三维数据",
+    "用嵌套循环按行、按层访问多维数组"
+  ],
+  "codeLanguage": "python",
+  "codeId": "multidimensional-arrays",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

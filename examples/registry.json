@@ -1,21 +1,526 @@
 {
-  "python-values": "python_values.py",
-  "python-control-flow": "python_control_flow.py",
-  "python-functions": "python_functions.py",
-  "algorithm-basics": "algorithm_basics.py",
-  "complexity-basics": "complexity_basics.py",
-  "array-string": "array_string.py",
-  "linked-list": "linked_list.py",
-  "stack-queue": "stack_queue.py",
-  "bubble-sort-python": "bubble_sort.py",
-  "sort-insertion": "insertion_sort.py",
-  "binary-search": "binary_search.py",
-  "recursion-basics": "recursion_basics.py",
-  "tree-basics": "tree_basics.py",
-  "graph-basics": "graph_basics.py",
-  "graph-bfs": "graph_bfs.py",
-  "graph-dfs": "graph_dfs.py",
-  "stack-basics": "stack_basics.py",
-  "queue-basics": "queue_basics.py",
-  "merge-sort": "merge_sort.py"
+  "python-values": {
+    "title": "变量、数字与列表",
+    "langs": {
+      "python": "python/python_values.py",
+      "c": "c/python_values.c"
+    }
+  },
+  "python-control-flow": {
+    "title": "条件与循环",
+    "langs": {
+      "python": "python/python_control_flow.py",
+      "c": "c/python_control_flow.c"
+    }
+  },
+  "python-functions": {
+    "title": "函数、参数与返回值",
+    "langs": {
+      "python": "python/python_functions.py",
+      "c": "c/python_functions.c"
+    }
+  },
+  "algorithm-basics": {
+    "title": "找出最大值",
+    "langs": {
+      "python": "python/algorithm_basics.py",
+      "c": "c/algorithm_basics.c"
+    }
+  },
+  "complexity-basics": {
+    "title": "数清工作量",
+    "langs": {
+      "python": "python/complexity_basics.py",
+      "c": "c/complexity_basics.c"
+    }
+  },
+  "array-string": {
+    "title": "回文判断",
+    "langs": {
+      "python": "python/array_string.py",
+      "c": "c/array_string.c"
+    }
+  },
+  "linked-list": {
+    "title": "单向链表",
+    "langs": {
+      "python": "python/linked_list.py",
+      "c": "c/linked_list.c"
+    }
+  },
+  "stack-queue": {
+    "title": "栈与队列对照",
+    "langs": {
+      "python": "python/stack_queue.py",
+      "c": "c/stack_queue.c"
+    }
+  },
+  "bubble-sort-python": {
+    "title": "冒泡排序",
+    "langs": {
+      "python": "python/bubble_sort.py",
+      "c": "c/bubble_sort.c"
+    }
+  },
+  "sort-insertion": {
+    "title": "插入排序",
+    "langs": {
+      "python": "python/insertion_sort.py",
+      "c": "c/insertion_sort.c"
+    }
+  },
+  "binary-search": {
+    "title": "二分查找",
+    "langs": {
+      "python": "python/binary_search.py",
+      "c": "c/binary_search.c"
+    }
+  },
+  "recursion-basics": {
+    "title": "递归求和",
+    "langs": {
+      "python": "python/recursion_basics.py",
+      "c": "c/recursion_basics.c"
+    }
+  },
+  "tree-basics": {
+    "title": "二叉树遍历",
+    "langs": {
+      "python": "python/tree_basics.py",
+      "c": "c/tree_basics.c"
+    }
+  },
+  "graph-basics": {
+    "title": "图的邻接表示",
+    "langs": {
+      "python": "python/graph_basics.py",
+      "c": "c/graph_basics.c"
+    }
+  },
+  "graph-bfs": {
+    "title": "广度优先搜索",
+    "langs": {
+      "python": "python/graph_bfs.py",
+      "c": "c/graph_bfs.c"
+    }
+  },
+  "graph-dfs": {
+    "title": "深度优先搜索",
+    "langs": {
+      "python": "python/graph_dfs.py",
+      "c": "c/graph_dfs.c"
+    }
+  },
+  "stack-basics": {
+    "title": "栈操作",
+    "langs": {
+      "python": "python/stack_basics.py",
+      "c": "c/stack_basics.c"
+    }
+  },
+  "queue-basics": {
+    "title": "队列操作",
+    "langs": {
+      "python": "python/queue_basics.py",
+      "c": "c/queue_basics.c"
+    }
+  },
+  "merge-sort": {
+    "title": "归并排序",
+    "langs": {
+      "python": "python/merge_sort.py",
+      "c": "c/merge_sort.c"
+    }
+  },
+  "multilang-reading-guide": {
+    "title": "多语言对照约定",
+    "langs": {
+      "python": "python/multilang_reading_guide.py",
+      "c": "c/multilang_reading_guide.c"
+    }
+  },
+  "expression-evaluation": {
+    "title": "表达式求值",
+    "langs": {
+      "python": "python/expression_evaluation.py",
+      "c": "c/expression_evaluation.c"
+    }
+  },
+  "binary-search-tree": {
+    "title": "二叉查找树",
+    "langs": {
+      "python": "python/binary_search_tree.py",
+      "c": "c/binary_search_tree.c"
+    }
+  },
+  "topological-sort": {
+    "title": "拓扑排序",
+    "langs": {
+      "python": "python/topological_sort.py"
+    }
+  },
+  "selection-sort": {
+    "title": "选择排序",
+    "langs": {
+      "python": "python/selection_sort.py",
+      "c": "c/selection_sort.c"
+    }
+  },
+  "shell-sort": {
+    "title": "希尔排序",
+    "langs": {
+      "python": "python/shell_sort.py",
+      "c": "c/shell_sort.c"
+    }
+  },
+  "quick-sort": {
+    "title": "快速排序",
+    "langs": {
+      "python": "python/quick_sort.py",
+      "c": "c/quick_sort.c"
+    }
+  },
+  "heap-sort": {
+    "title": "堆排序",
+    "langs": {
+      "python": "python/heap_sort.py",
+      "c": "c/heap_sort.c"
+    }
+  },
+  "radix-sort": {
+    "title": "基数排序",
+    "langs": {
+      "python": "python/radix_sort.py",
+      "c": "c/radix_sort.c"
+    }
+  },
+  "sequential-search": {
+    "title": "顺序查找",
+    "langs": {
+      "python": "python/sequential_search.py",
+      "c": "c/sequential_search.c"
+    }
+  },
+  "hash-functions": {
+    "title": "哈希函数",
+    "langs": {
+      "python": "python/hash_functions.py",
+      "c": "c/hash_functions.c"
+    }
+  },
+  "enumeration-basics": {
+    "title": "枚举法",
+    "langs": {
+      "python": "python/enumeration_basics.py",
+      "c": "c/enumeration_basics.c"
+    }
+  },
+  "greedy-basics": {
+    "title": "贪心法",
+    "langs": {
+      "python": "python/greedy_basics.py",
+      "c": "c/greedy_basics.c"
+    }
+  },
+  "dynamic-programming-basics": {
+    "title": "动态规划",
+    "langs": {
+      "python": "python/dynamic_programming_basics.py",
+      "c": "c/dynamic_programming_basics.c"
+    }
+  },
+  "computational-thinking": {
+    "title": "单词频率统计",
+    "langs": {
+      "python": "python/computational_thinking.py",
+      "c": "c/computational_thinking.c"
+    }
+  },
+  "multidimensional-arrays": {
+    "title": "多维数组访问",
+    "langs": {
+      "python": "python/multidimensional_arrays.py",
+      "c": "c/multidimensional_arrays.c"
+    }
+  },
+  "matrix-operations": {
+    "title": "矩阵三种运算",
+    "langs": {
+      "python": "python/matrix_operations.py",
+      "c": "c/matrix_operations.c"
+    }
+  },
+  "special-matrices": {
+    "title": "稀疏与三角矩阵",
+    "langs": {
+      "python": "python/special_matrices.py",
+      "c": "c/special_matrices.c"
+    }
+  },
+  "array-polynomial": {
+    "title": "多项式数组",
+    "langs": {
+      "python": "python/array_polynomial.py",
+      "c": "c/array_polynomial.c"
+    }
+  },
+  "linked-list-insert-delete": {
+    "title": "链表插入删除",
+    "langs": {
+      "python": "python/linked_list_insert_delete.py",
+      "c": "c/linked_list_insert_delete.c"
+    }
+  },
+  "linked-list-reverse-concat": {
+    "title": "链表反转串接",
+    "langs": {
+      "python": "python/linked_list_reverse_concat.py",
+      "c": "c/linked_list_reverse_concat.c"
+    }
+  },
+  "circular-linked-list": {
+    "title": "环形链表",
+    "langs": {
+      "python": "python/circular_linked_list.py",
+      "c": "c/circular_linked_list.c"
+    }
+  },
+  "doubly-linked-list": {
+    "title": "双向链表",
+    "langs": {
+      "python": "python/doubly_linked_list.py",
+      "c": "c/doubly_linked_list.c"
+    }
+  },
+  "polynomial-linked-list": {
+    "title": "多项式链表",
+    "langs": {
+      "python": "python/polynomial_linked_list.py",
+      "c": "c/polynomial_linked_list.c"
+    }
+  },
+  "expression-transform": {
+    "title": "中序转前后序",
+    "langs": {
+      "python": "python/expression_transform.py",
+      "c": "c/expression_transform.c"
+    }
+  },
+  "circular-queue": {
+    "title": "环形队列",
+    "langs": {
+      "python": "python/circular_queue.py",
+      "c": "c/circular_queue.c"
+    }
+  },
+  "deque": {
+    "title": "双向队列",
+    "langs": {
+      "python": "python/deque.py",
+      "c": "c/deque.c"
+    }
+  },
+  "priority-queue": {
+    "title": "优先队列",
+    "langs": {
+      "python": "python/priority_queue.py",
+      "c": "c/priority_queue.c"
+    }
+  },
+  "divide-and-conquer": {
+    "title": "分治与快速幂",
+    "langs": {
+      "python": "python/divide_and_conquer.py",
+      "c": "c/divide_and_conquer.c"
+    }
+  },
+  "hanoi-tower": {
+    "title": "汉诺塔",
+    "langs": {
+      "python": "python/hanoi_tower.py",
+      "c": "c/hanoi_tower.c"
+    }
+  },
+  "maze-backtracking": {
+    "title": "迷宫回溯",
+    "langs": {
+      "python": "python/maze_backtracking.py",
+      "c": "c/maze_backtracking.c"
+    }
+  },
+  "eight-queens": {
+    "title": "八皇后",
+    "langs": {
+      "python": "python/eight_queens.py",
+      "c": "c/eight_queens.c"
+    }
+  },
+  "binary-tree-traversals": {
+    "title": "二叉树遍历",
+    "langs": {
+      "python": "python/binary_tree_traversals.py",
+      "c": "c/binary_tree_traversals.c"
+    }
+  },
+  "threaded-binary-tree": {
+    "title": "线索二叉树",
+    "langs": {
+      "python": "python/threaded_binary_tree.py",
+      "c": "c/threaded_binary_tree.c"
+    }
+  },
+  "tree-forest": {
+    "title": "树与森林",
+    "langs": {
+      "python": "python/tree_forest.py",
+      "c": "c/tree_forest.c"
+    }
+  },
+  "huffman-tree": {
+    "title": "哈夫曼树",
+    "langs": {
+      "python": "python/huffman_tree.py",
+      "c": "c/huffman_tree.c"
+    }
+  },
+  "heap": {
+    "title": "堆的上滤下滤",
+    "langs": {
+      "python": "python/heap.py",
+      "c": "c/heap.c"
+    }
+  },
+  "balanced-tree": {
+    "title": "平衡树旋转",
+    "langs": {
+      "python": "python/balanced_tree.py",
+      "c": "c/balanced_tree.c"
+    }
+  },
+  "spanning-tree": {
+    "title": "生成树",
+    "langs": {
+      "python": "python/spanning_tree.py",
+      "c": "c/spanning_tree.c"
+    }
+  },
+  "kruskal-mst": {
+    "title": "Kruskal",
+    "langs": {
+      "python": "python/kruskal_mst.py",
+      "c": "c/kruskal_mst.c"
+    }
+  },
+  "prim-mst": {
+    "title": "Prim",
+    "langs": {
+      "python": "python/prim_mst.py",
+      "c": "c/prim_mst.c"
+    }
+  },
+  "dijkstra-shortest-path": {
+    "title": "Dijkstra",
+    "langs": {
+      "python": "python/dijkstra_shortest_path.py",
+      "c": "c/dijkstra_shortest_path.c"
+    }
+  },
+  "floyd-astar": {
+    "title": "Floyd",
+    "langs": {
+      "python": "python/floyd_astar.py",
+      "c": "c/floyd_astar.c"
+    }
+  },
+  "topological-sort": {
+    "title": "拓扑排序",
+    "langs": {
+      "python": "python/topological_sort.py",
+      "c": "c/topological_sort.c"
+    }
+  },
+  "aoe-network": {
+    "title": "关键路径",
+    "langs": {
+      "python": "python/aoe_network.py",
+      "c": "c/aoe_network.c"
+    }
+  },
+  "sorting-overview": {
+    "title": "排序分类",
+    "langs": {
+      "python": "python/sorting_overview.py",
+      "c": "c/sorting_overview.c"
+    }
+  },
+  "sorting-comparison": {
+    "title": "排序对比",
+    "langs": {
+      "python": "python/sorting_comparison.py",
+      "c": "c/sorting_comparison.c"
+    }
+  },
+  "external-sort": {
+    "title": "外部排序",
+    "langs": {
+      "python": "python/external_sort.py",
+      "c": "c/external_sort.c"
+    }
+  },
+  "interpolation-search": {
+    "title": "插值查找",
+    "langs": {
+      "python": "python/interpolation_search.py",
+      "c": "c/interpolation_search.c"
+    }
+  },
+  "fibonacci-search": {
+    "title": "斐波那契查找",
+    "langs": {
+      "python": "python/fibonacci_search.py",
+      "c": "c/fibonacci_search.c"
+    }
+  },
+  "hash-table-intro": {
+    "title": "哈希表演示",
+    "langs": {
+      "python": "python/hash_table_intro.py",
+      "c": "c/hash_table_intro.c"
+    }
+  },
+  "collision-open-addressing": {
+    "title": "线性探测",
+    "langs": {
+      "python": "python/collision_open_addressing.py",
+      "c": "c/collision_open_addressing.c"
+    }
+  },
+  "collision-chaining": {
+    "title": "链表法",
+    "langs": {
+      "python": "python/collision_chaining.py",
+      "c": "c/collision_chaining.c"
+    }
+  },
+  "encryption-basics": {
+    "title": "加密入门",
+    "langs": {
+      "python": "python/encryption_basics.py",
+      "c": "c/encryption_basics.c"
+    }
+  },
+  "digital-signatures": {
+    "title": "数字签名",
+    "langs": {
+      "python": "python/digital_signatures.py",
+      "c": "c/digital_signatures.c"
+    }
+  },
+  "iteration-method": {
+    "title": "迭代法",
+    "langs": {
+      "python": "python/iteration_method.py",
+      "c": "c/iteration_method.c"
+    }
+  }
 }

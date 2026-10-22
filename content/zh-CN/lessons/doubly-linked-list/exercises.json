@@ -1,0 +1,52 @@
+[
+  {
+    "exerciseId": "doubly-linked-list-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "双向链表中在节点 p 之后插入 s，需要修改几条指针？",
+    "options": [
+      {
+        "id": "a",
+        "text": "2 条"
+      },
+      {
+        "id": "b",
+        "text": "3 条"
+      },
+      {
+        "id": "c",
+        "text": "4 条"
+      },
+      {
+        "id": "d",
+        "text": "6 条"
+      }
+    ],
+    "answer": "c",
+    "hint": "s 的两条指向 + 前后邻居各一条。",
+    "explanation": "s.prev、s.next、p.next 与后继的 prev，共 4 条。",
+    "knowledgePoint": "doubly-insert"
+  },
+  {
+    "exerciseId": "doubly-linked-list-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "双向链表 1↔2↔3，从尾部节点出发往回走 2 步，所在节点的值是多少？",
+    "answer": 1,
+    "valueKind": "number",
+    "hint": "沿 prev 走。",
+    "explanation": "3 → 2 → 1，两步后到 1。",
+    "knowledgePoint": "doubly-walk"
+  },
+  {
+    "exerciseId": "doubly-linked-list-03",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "删除双向链表中一个既有前驱又有后继的节点 s，最少要修改几条指针？",
+    "answer": 2,
+    "hint": "s 的左右邻居各要改一条：前驱的 next 与后继的 prev。",
+    "explanation": "s.prev.next = s.next 与 s.next.prev = s.prev 共两条，s 即双向摘除。\n对比：单向链表做同一件事要先从头找前驱，找到后只改一条指针；双向的 prev 换来了少走这一趟。",
+    "knowledgePoint": "doubly-delete"
+  }
+]

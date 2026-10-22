@@ -1,0 +1,175 @@
+## 主输入
+
+输入是一个格子迷宫：1 表示通路、0 表示墙，入口在左上 (0, 0)，出口在右下 (2, 2)，每步可以向下或向右走一格。输出是两个答案：能否逃脱（本例 True），以及走过的路径 [(0, 0), (0, 1), (1, 1), (2, 1), (2, 2)]——五个格子，恰好贴着中间那列通路走下来。
+
+迷宫不保证有路，也不保证只有一条路。要回答"能不能出去"，最诚实的办法是系统性穷举：每个岔口都试一遍。回溯法就是这个穷举的纪律版本——**走不通就退回来，假装没来过，换下一个方向**。
+
+## 静态步骤表
+
+escape(row, col) 的完整决策过程：
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | 越界或踩墙则返回 False | 两道闸门，先把非法情况挡在门外 |
+| 2 | 当前格记入路径 | path.append((row, col)) |
+| 3 | 是出口则返回 True | 成功短路，逐层上抛 |
+| 4 | 标记当前格为已走（置 2） | 防止后续路径兜圈 |
+| 5 | 依次向下、向右递归；任一成功即返回 True | 系统性穷举两个方向 |
+| 6 | 都失败：恢复标记（置回 1）、弹出路径、返回 False | 回溯：假装没来过 |
+
+## 思想讲解
+
+递归调用栈在这里身兼两职：它是穷举的调度器（每个岔口一层调用），也是路径的记录器——`path.append` 与 `path.pop` 恰好和函数的进入与退出同步，**栈有多深，路径就有多长**。成功时路径留在栈里被逐层上抛，失败时路径被逐层清空，不需要任何额外的簿记。
+
+图 7-1 把本例的完整决策画出来：左侧迷宫里先向下试 (1, 0)——墙，立刻折返；再向右进 (0, 1)。右侧决策树是同一过程的树形视图：每个节点是一次 escape 调用，每个分支是一次方向尝试，✗ 分支当场剪断，✓ 分支继续向下。找到出口后 True 沿树回传，沿途的路径格子就是答案。
+
+<Figure chapter={7} index={1} title="迷宫探索与决策树：走不通就折返" description="左侧迷宫：先试下 (1,0) 撞墙折返，再向右；右侧决策树：✗ 分支当场剪断，✓ 分支继续，出口处 True 逐层回传">
+  <svg viewBox="0 0 680 270" role="img" aria-label="迷宫探索过程与递归决策树">
+    <g>
+      <text x={18} y={26} fill="var(--brand)" fontSize={13} fontWeight="bold">迷宫（1 通 0 墙）</text>
+      {[
+        [1, 1, 0],
+        [0, 1, 0],
+        [0, 1, 1],
+      ].map((row, r) =>
+        row.map((cell, c) => {
+          const x = 18 + c * 58;
+          const y = 40 + r * 58;
+          const onPath = [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]].some(([pr, pc]) => pr === r && pc === c);
+          const stepIdx = [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]].findIndex(([pr, pc]) => pr === r && pc === c);
+          const isWall = cell === 0;
+          return (
+            <g key={`${r}-${c}`}>
+              <rect x={x} y={y} width={54} height={54} rx={6}
+                fill={isWall ? "var(--surface-muted)" : onPath ? "var(--accent-soft)" : "var(--surface)"}
+                stroke={isWall ? "var(--line)" : onPath ? "var(--accent)" : "var(--brand)"} strokeWidth={onPath ? 2 : 1.5}
+                strokeDasharray={isWall ? "5 3" : undefined} />
+              {isWall ? (
+                <line x1={x + 6} y1={y + 48} x2={x + 48} y2={y + 6} stroke="var(--line)" strokeWidth={1.5} />
+              ) : null}
+              {onPath ? (
+                <text x={x + 27} y={y + 33} textAnchor="middle" fill="var(--accent)" fontSize={15} fontWeight="bold">{stepIdx + 1}</text>
+              ) : null}
+            </g>
+          );
+        })
+      )}
+      <text x={45} y={242} textAnchor="middle" fill="var(--brand)" fontSize={11} fontWeight="bold">入口 (0,0)</text>
+      <text x={161} y={242} textAnchor="middle" fill="var(--accent)" fontSize={11} fontWeight="bold">出口 (2,2)</text>
+      <text x={18} y={262} fill="var(--danger)" fontSize={11}>先向下试 (1,0)：墙，✗ 当场折返</text>
+    </g>
+    <g>
+      <text x={400} y={26} fill="var(--brand)" fontSize={13} fontWeight="bold">递归决策树</text>
+      {[
+        { x: 520, y: 56, label: "(0,0)", ok: true },
+        { x: 440, y: 110, label: "(1,0) 墙 ✗", ok: false },
+        { x: 600, y: 110, label: "(0,1)", ok: true },
+        { x: 600, y: 164, label: "(1,1)", ok: true },
+        { x: 600, y: 218, label: "(2,1)", ok: true },
+        { x: 480, y: 248, label: "(3,1) 越界 ✗", ok: false },
+        { x: 620, y: 248, label: "(2,2) 出口 ✓", ok: true, hot: true },
+      ].map((node, idx) => {
+        const links = { 1: { x: 520, y: 56 }, 2: { x: 520, y: 56 }, 3: { x: 600, y: 110 }, 4: { x: 600, y: 164 }, 5: { x: 600, y: 218 }, 6: { x: 600, y: 218 } };
+        const p = links[idx];
+        return (
+          <g key={idx}>
+            <line x1={node.x} y1={node.y - 10} x2={p ? p.x : 0} y2={p ? p.y + 10 : 0}
+              stroke={node.ok ? "var(--brand)" : "var(--danger)"} strokeWidth={1.4}
+              strokeDasharray={node.ok ? undefined : "4 3"} opacity={0.7} />
+            <rect x={node.x - 56} y={node.y - 12} width={112} height={24} rx={12}
+              fill={node.hot ? "var(--accent-soft)" : node.ok ? "var(--surface)" : "var(--surface-muted)"}
+              stroke={node.hot ? "var(--accent)" : node.ok ? "var(--brand)" : "var(--danger)"} strokeWidth={node.hot ? 2 : 1.4}
+              strokeDasharray={node.ok ? undefined : "4 3"} />
+            <text x={node.x} y={node.y + 4} textAnchor="middle"
+              fill={node.ok ? "var(--ink)" : "var(--danger)"} fontSize={11} fontWeight={node.hot ? "bold" : "normal"}>{node.label}</text>
+          </g>
+        );
+      })}
+      <text x={400} y={132} fill="var(--muted)" fontSize={10.5}>先试下、</text>
+      <text x={400} y={146} fill="var(--muted)" fontSize={10.5}>再试右</text>
+    </g>
+  </svg>
+</Figure>
+
+标记（置 2）与恢复现场（置回 1）是回溯的纪律核心，但值得注意的是：**本课示例其实用不到它**。只允许向下或向右时，每走一步 row + col 恰好加一，路径严格单调，同一个格子不可能被第二次进入——没有圈可兜。图 7-2 对比了两种规则：两方向天然无环；可一旦放开四个方向，(0,0)→(0,1)→(1,1)→(1,0)→(0,0) 的圈立刻出现，没有标记的递归会无限兜下去。示例里的标记是提前养成的通用防御：现在多余，四方向迷宫里它就是生命线。
+
+<Figure chapter={7} index={2} title="什么时候需要标记：两方向无环，四方向兜圈" description="下/右两方向路径 row+col 单调递增、天然不重复；四方向立即出现环路，必须用标记挡住">
+  <svg viewBox="0 0 680 220" role="img" aria-label="方向规则与环路的对比">
+    <g>
+      <text x={18} y={26} fill="var(--success)" fontSize={13} fontWeight="bold">只许下、右：天然无环</text>
+      {[0, 1].map((r) =>
+        [0, 1].map((c) => {
+          const x = 24 + c * 50;
+          const y = 44 + r * 50;
+          return (
+            <rect key={`${r}${c}`} x={x} y={y} width={44} height={44} rx={5} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.4} />
+          );
+        })
+      )}
+      <text x={46} y={70} textAnchor="middle" fill="var(--success)" fontSize={14} fontWeight="bold">0</text>
+      <text x={96} y={70} textAnchor="middle" fill="var(--muted)" fontSize={14} fontWeight="bold">1</text>
+      <text x={46} y={120} textAnchor="middle" fill="var(--muted)" fontSize={14} fontWeight="bold">1</text>
+      <text x={96} y={120} textAnchor="middle" fill="var(--muted)" fontSize={14} fontWeight="bold">2</text>
+      <path d="M 76 66 L 88 66" stroke="var(--success)" strokeWidth={2} />
+      <path d="M 92 66 l -6 -3 l 0 6 z" fill="var(--success)" />
+      <path d="M 46 82 L 46 108" stroke="var(--success)" strokeWidth={2} />
+      <path d="M 46 112 l -3 -6 l 6 0 z" fill="var(--success)" />
+      <text x={18} y={158} fill="var(--muted)" fontSize={11}>格子标注 row + col：每步 +1</text>
+      <text x={18} y={176} fill="var(--success)" fontSize={11}>严格单调 ⇒ 同一格不会二次进入</text>
+      <text x={18} y={194} fill="var(--muted)" fontSize={11}>标记在本课示例中是"备用防御"</text>
+    </g>
+    <g>
+      <text x={370} y={26} fill="var(--danger)" fontSize={13} fontWeight="bold">放开四个方向：立刻能兜圈</text>
+      {[0, 1].map((r) =>
+        [0, 1].map((c) => {
+          const x = 376 + c * 50;
+          const y = 44 + r * 50;
+          const order = [[0, 0], [0, 1], [1, 1], [1, 0]].findIndex(([pr, pc]) => pr === r && pc === c);
+          return (
+            <g key={`${r}${c}`}>
+              <rect x={x} y={y} width={44} height={44} rx={5} fill="var(--surface)" stroke="var(--danger)" strokeWidth={1.4} />
+              <text x={x + 22} y={y + 29} textAnchor="middle" fill="var(--danger)" fontSize={15} fontWeight="bold">{["①", "②", "③", "④"][order]}</text>
+            </g>
+          );
+        })
+      )}
+      <text x={470} y={70} fill="var(--danger)" fontSize={11.5}>(0,0) → (0,1) → (1,1)</text>
+      <text x={470} y={88} fill="var(--danger)" fontSize={11.5}>→ (1,0) → (0,0) → ……</text>
+      <text x={370} y={158} fill="var(--danger)" fontSize={11}>row + col 有增有减 ⇒ 环路可能出现</text>
+      <text x={370} y={176} fill="var(--ink)" fontSize={11}>标记置 2：本层递归不回头踩自己</text>
+      <text x={370} y={194} fill="var(--ink)" fontSize={11}>恢复置 1：别的路线仍可经过</text>
+    </g>
+  </svg>
+</Figure>
+
+## 正确性
+
+完备性靠穷举结构保证：从入口出发的每条合法路径，都对应决策树上从根出发的一条分支；escape 对每个可达格子的每个方向都做了尝试，所以"存在出路的路径"必然被某条分支走到。True 的短路回传保证只报第一条找到的路——找到就停，不恋战。
+
+恢复现场的正确性是双向的：失败分支返回 False 前，把这一层对世界的修改（标记、路径）全部撤销，让父层的下一条分支从干净状态出发；成功分支返回 True 时不撤销——**成功路径上的标记与路径恰是最终答案本身**。撤销与保留的分界线就是返回值：False 恢复，True 保留。
+
+## 时间与空间
+
+本例的两方向迷宫里，每个格子至多被有效进入一次，总工作 O(行 × 列)——标记与路径操作都是每格常数次。放开四方向后，理论上界飙升到指数级（每格四种选择），标记把"同一递归路径内的重复"剪掉，实际工作正比于"存活路径数 × 路径长"。空间是递归深度加路径长度：最长不超过行 × 列。
+
+## 边界情况
+
+入口即出口（1×1 迷宫）：记入路径、判定出口、直接 True。入口本身是墙：第一道闸门返回 False，空路径、能逃脱 False。无路可逃：决策树全剪完，False + 空路径。C 实现的两个特有边界：递归深度上界是行 × 列（路径不重复进入格子），栈安全；path 数组按最大格数预留，path_len 与递归进出严格同步，不会越界。
+
+## 对照 Python 代码
+
+`escape` 是步骤表的直译：开头两道闸门对应步骤 1，`path.append` 与出口判断是步骤 2、3，`maze[row][col] = 2` 是步骤 4——注释里"避免兜圈"正是图 7-2 右侧的场景。循环体对两个方向各试一次，`if escape(...): return True` 是成功短路的写法。收尾三行（恢复、弹出、False）是回溯的签名动作。对照输出：路径 [(0, 0), (0, 1), (1, 1), (2, 1), (2, 2)] 与图 7-1 的序号①~⑤完全一致。C 版本把迷宫与路径搬进全局数组，path_len 代替 append/pop，恢复现场同样是两行。
+
+<PythonCode codeId="maze-backtracking" />
+
+在纸上把 (1, 0) 撞墙、(2, 1) 越界这两个 ✗ 分支各走一遍：确认撞墙时路径没有记入 (1, 0)（闸门在 append 之前）、越界时 (2, 1) 已记入但失败后被弹出——两道闸门的位置差异，正是路径正确的关键。
+
+## 检查一下理解
+
+先口头推演：如果迷宫把 (2, 2) 也改成 0，escape 返回什么、path 最终是什么？把尝试顺序改成先右后下，找到的路径会变吗？为什么成功返回 True 时不需要恢复现场？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+回溯法 = 穷举 + 智能放弃：调用栈记路径，标记防兜圈，失败就恢复现场换路。它回答的是"存在性"问题——找到一条就收工。但很多问题需要数清**所有**可能：摆法有几种、解有几个。下一课八皇后把回溯从"找一条路"升级为"系统地枚举全部解"，并引入剪枝：在子树刚露头时就判它死刑。

@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "expression-transform-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "中序表达式 3 + 4 * 2 的后序形式是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "3 4 2 + *"
+      },
+      {
+        "id": "b",
+        "text": "3 4 2 * +"
+      },
+      {
+        "id": "c",
+        "text": "+ 3 * 4 2"
+      },
+      {
+        "id": "d",
+        "text": "3 + 4 2 *"
+      }
+    ],
+    "answer": "b",
+    "hint": "先算的部分先出现在后序里。",
+    "explanation": "4*2 先算，后序为 3 4 2 * +。",
+    "knowledgePoint": "infix-to-postfix"
+  },
+  {
+    "exerciseId": "expression-transform-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "转换时，栈内运算符优先级不低于当前运算符就要先弹出，为什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "保证先算的部分在后序中先出现"
+      },
+      {
+        "id": "b",
+        "text": "减少栈的使用空间"
+      },
+      {
+        "id": "c",
+        "text": "让括号先输出"
+      },
+      {
+        "id": "d",
+        "text": "改变运算结果"
+      }
+    ],
+    "answer": "a",
+    "hint": "后序中先出现意味着先被计算。",
+    "explanation": "优先级高的运算符先弹出、先进入后序，保证求值顺序与中序一致。",
+    "knowledgePoint": "operator-stack"
+  },
+  {
+    "exerciseId": "expression-transform-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "把 a + b * c 转成后序时，若 a、b、c 分别记作 1、2、3，运算符 + 记作 10、* 记作 11，后序序列对应哪组整数？",
+    "answer": [1, 2, 3, 11, 10],
+    "valueKind": "integer-array",
+    "hint": "乘法先算，它的两个操作数必须紧挨在它前面。",
+    "explanation": "b*c 先算，b、c、* 相邻；再与 a 做 +。后序为 a b c * +，即 1 2 3 11 10。",
+    "knowledgePoint": "postfix-order"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "exerciseId": "deque-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "双向队列当前为 [2, 3]，左端入 1、右端入 4 后，从左到右的元素依次是什么？",
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "valueKind": "integer-array",
+    "hint": "左入压头，右入接尾。",
+    "explanation": "1 从左端进入排到最前，4 排到最后。",
+    "knowledgePoint": "deque-ops"
+  },
+  {
+    "exerciseId": "deque-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "滑动窗口最大值问题适合借助哪种结构维护候选答案？",
+    "options": [
+      {
+        "id": "a",
+        "text": "普通队列"
+      },
+      {
+        "id": "b",
+        "text": "单调双向队列"
+      },
+      {
+        "id": "c",
+        "text": "栈"
+      },
+      {
+        "id": "d",
+        "text": "哈希表"
+      }
+    ],
+    "answer": "b",
+    "hint": "候选答案需要从头尾都能淘汰。",
+    "explanation": "单调双向队列能从两端弹出过期或更小的候选，均摊 O(1) 求窗口最大值。",
+    "knowledgePoint": "monotonic-deque"
+  },
+  {
+    "exerciseId": "deque-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "只允许使用双向队列四扇门中的两扇来模拟一个栈（后进先出），应该选哪一组？",
+    "options": [
+      {
+        "id": "a",
+        "text": "右入 + 右出"
+      },
+      {
+        "id": "b",
+        "text": "右入 + 左出"
+      },
+      {
+        "id": "c",
+        "text": "左入 + 右出"
+      },
+      {
+        "id": "d",
+        "text": "双向队列无法模拟栈"
+      }
+    ],
+    "answer": "a",
+    "hint": "栈只碰一端：从哪头进，就从哪头出。",
+    "explanation": "右入 + 右出只碰右端，最后进的元素最先离开，正是栈。\n顺带一提，右入 + 左出（或左入 + 右出）只碰两扇对侧的门，先进先出，模拟的是队列——栈和队列都是双向队列的特例。",
+    "knowledgePoint": "deque-special-case"
+  }
+]

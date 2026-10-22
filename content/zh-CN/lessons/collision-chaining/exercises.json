@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "collision-chaining-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "链表法处理碰撞的方式是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "撞了就找下一个空位"
+      },
+      {
+        "id": "b",
+        "text": "每个桶挂一条链表存碰撞的键"
+      },
+      {
+        "id": "c",
+        "text": "重新设计哈希函数"
+      },
+      {
+        "id": "d",
+        "text": "放弃插入"
+      }
+    ],
+    "answer": "b",
+    "hint": "名字就叫「链表法」。",
+    "explanation": "碰撞的键都落在同一个桶里，用一条链表把它们串起来。",
+    "knowledgePoint": "chaining-bucket"
+  },
+  {
+    "exerciseId": "collision-chaining-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "表长为 5，依次插入 7、12、17、3 后，查找 12 需要在桶内比较几次？",
+    "answer": 2,
+    "valueKind": "number",
+    "hint": "12 与 7 同桶。",
+    "explanation": "12 % 5 = 2，桶内已有 7，比较 7、12 两次找到。",
+    "knowledgePoint": "chain-steps"
+  },
+  {
+    "exerciseId": "collision-chaining-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "与开放寻址相比，链表法在删除操作上的优势是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "删除更快，且不需要墓碑标记"
+      },
+      {
+        "id": "b",
+        "text": "删除后必须重新散列全表"
+      },
+      {
+        "id": "c",
+        "text": "删除时要把桶清空"
+      },
+      {
+        "id": "d",
+        "text": "两者删除代价完全相同"
+      }
+    ],
+    "answer": "a",
+    "hint": "链上没有「探测序列」需要保护。",
+    "explanation": "链表法删除只需在链上摘除节点，不会像开放寻址那样挖断探测链，因此无需墓碑。",
+    "knowledgePoint": "chain-delete"
+  }
+]

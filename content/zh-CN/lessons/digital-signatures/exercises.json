@@ -1,0 +1,86 @@
+[
+  {
+    "exerciseId": "digital-signatures-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "数字签名应该用什么密钥生成？",
+    "options": [
+      {
+        "id": "a",
+        "text": "发送方的公钥"
+      },
+      {
+        "id": "b",
+        "text": "发送方的私钥"
+      },
+      {
+        "id": "c",
+        "text": "接收方的私钥"
+      },
+      {
+        "id": "d",
+        "text": "任意人的密钥"
+      }
+    ],
+    "answer": "b",
+    "hint": "只有本人握着的东西才能代表本人。",
+    "explanation": "发送方用私钥生成签名，任何人都能用对应公钥验证其真实性。",
+    "knowledgePoint": "sign-key"
+  },
+  {
+    "exerciseId": "digital-signatures-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "签名前先对消息做哈希摘要的目的是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "让签名内容变短且能防篡改"
+      },
+      {
+        "id": "b",
+        "text": "加密消息内容"
+      },
+      {
+        "id": "c",
+        "text": "压缩存储空间"
+      },
+      {
+        "id": "d",
+        "text": "隐藏发送者身份"
+      }
+    ],
+    "answer": "a",
+    "hint": "摘要固定长度且对改动敏感。",
+    "explanation": "摘要把任意长的消息压缩成定长指纹，任何改动都会改变摘要，签名更快也更安全。",
+    "knowledgePoint": "digest-purpose"
+  },
+  {
+    "exerciseId": "digital-signatures-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "与加密相比，数字签名中密钥的使用方向是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "同样用公钥加密、私钥解密"
+      },
+      {
+        "id": "b",
+        "text": "反过来：私钥签名、公钥验证"
+      },
+      {
+        "id": "c",
+        "text": "签名和加密都用私钥"
+      },
+      {
+        "id": "d",
+        "text": "签名不需要密钥"
+      }
+    ],
+    "answer": "b",
+    "hint": "加密是「公钥锁、私钥开」。",
+    "explanation": "加密用公钥加密、私钥解密；签名恰好相反，用私钥生成签名、公钥验证，这样任何人都能验签但只有本人能签名。",
+    "knowledgePoint": "sign-direction"
+  }
+]

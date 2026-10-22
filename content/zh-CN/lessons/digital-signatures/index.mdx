@@ -1,0 +1,120 @@
+## 主输入
+
+输入是一条消息 `"转账 100 元"` 和一把私钥。输出是一对 `(摘要, 签名)`。验证时输入消息、这对签名和私钥(教学简化版用对称密钥代替公钥),输出 `True`。
+
+如果消息被篡改成 `"转账 900 元"`,用原来的签名去验证,输出 `False`——这就是数字签名要保证的:**内容一个字也不能改**。
+
+## 静态步骤表
+
+| 阶段 | 步骤 | 说明 |
+| --- | --- | --- |
+| 签名 | 1. 对消息算摘要 `H = hash(message)` | 压缩成定长指纹 |
+| 签名 | 2. 用私钥处理摘要:`sig = Sign(私钥, H)` | 只有持私钥者能生成 |
+| 传输 | 3. 发出 `(message, sig)` | 消息和签名一起走 |
+| 验证 | 4. 重算摘要 `H' = hash(message)` | 用收到的消息 |
+| 验证 | 5. 用公钥验证:`Verify(公钥, H', sig)` | 摘要一致且签名有效 → 通过 |
+
+## 思想讲解
+
+数字签名要同时给出两个保证:**完整性**(消息没被改)和**认证**(确实是私钥持有者发的)。它用两层机制实现:
+
+**第一层:哈希摘要**。直接对整条消息签名太慢,而且 RSA 的输入必须小于 `n`。于是先算一个定长摘要(如 SHA-256 输出 256 位),它像消息的"指纹":消息任何一位改变,摘要都会剧烈变化(雪崩效应)。图 12-11 展示这个过程:原消息和篡改消息得到完全不同的摘要。
+
+<Figure chapter={12} index={11} title="摘要指纹:一个字改动,摘要全变" description="原文「转账 100 元」经 SHA-256 得到 a1b2... 的摘要；改成「转账 900 元」后摘要变成 f9e8...，毫无相似之处——接收方重算摘要一比对，篡改立即暴露">
+  <svg viewBox="0 0 680 232" role="img" aria-label="哈希摘要与篡改检测">
+    <g>
+      <rect x={24} y={40} width={180} height={48} rx={9} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.2} />
+      <text x={114} y={69} textAnchor="middle" fill="var(--ink)" fontSize={12}>"转账 100 元"</text>
+      <path d="M 208 64 L 250 64" stroke="var(--brand)" strokeWidth={1.6} fill="none" />
+      <rect x={254} y={40} width={110} height={48} rx={9} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.3} />
+      <text x={309} y={68} textAnchor="middle" fill="var(--ink)" fontSize={11}>SHA-256</text>
+      <path d="M 368 64 L 410 64" stroke="var(--brand)" strokeWidth={1.6} fill="none" />
+      <rect x={414} y={40} width={226} height={48} rx={9} fill="var(--success)" stroke="var(--success)" strokeWidth={1.3} />
+      <text x={527} y={60} textAnchor="middle" fill="#fff" fontSize={10.5}>a1b2c3d4…（摘要1）</text>
+      <text x={527} y={78} textAnchor="middle" fill="#fff" fontSize={10}>原文指纹</text>
+    </g>
+    <g>
+      <rect x={24} y={124} width={180} height={48} rx={9} fill="var(--danger)" stroke="var(--danger)" strokeWidth={1.3} />
+      <text x={114} y={153} textAnchor="middle" fill="#fff" fontSize={12}>"转账 900 元"</text>
+      <path d="M 208 148 L 250 148" stroke="var(--danger)" strokeWidth={1.6} fill="none" />
+      <rect x={254} y={124} width={110} height={48} rx={9} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.3} />
+      <text x={309} y={152} textAnchor="middle" fill="var(--ink)" fontSize={11}>SHA-256</text>
+      <path d="M 368 148 L 410 148" stroke="var(--danger)" strokeWidth={1.6} fill="none" />
+      <rect x={414} y={124} width={226} height={48} rx={9} fill="var(--danger)" stroke="var(--danger)" strokeWidth={1.3} />
+      <text x={527} y={144} textAnchor="middle" fill="#fff" fontSize={10.5}>f9e8d7c6…（摘要2）</text>
+      <text x={527} y={162} textAnchor="middle" fill="#fff" fontSize={10}>篡改后指纹</text>
+    </g>
+    <text x={24} y={202} fill="var(--success)" fontSize={10.5}>摘要1 ≠ 摘要2 ⇒ 消息被改动过，验证直接失败（无需看签名）</text>
+    <text x={24} y={222} fill="var(--muted)" fontSize={10.5}>哈希的雪崩效应：输入变一位，输出约一半的位翻转——改动无处可藏</text>
+  </svg>
+</Figure>
+
+**第二层:用私钥签名摘要**。这里有个漂亮的对称性:加密里用**公钥加密、私钥解密**,而签名里反过来——用**私钥签名、公钥验证**。只有私钥持有者能造出有效签名,而任何人都能用公钥检查它。这就同时保证了"是我发的"和"内容没改"。
+
+图 12-12 把签名与验证的流程画成两条路径:签名方把摘要与私钥结合生成签名;验证方重算摘要并用公钥核对,只有两者一致才通过。实际系统(如 RSA-PSS、ECDSA)更复杂,但骨架就是这两步。
+
+<Figure chapter={12} index={12} title="签名与验证:私钥签、公钥验" description="签名方：消息→哈希→用私钥签摘要得 sig；验证方：重算消息摘要，用公钥验证 sig 与该摘要是否匹配——篡改的消息重算出的摘要不匹配，验证失败">
+  <svg viewBox="0 0 680 256" role="img" aria-label="数字签名与验证流程">
+    <g>
+      <text x={24} y={22} fill="var(--brand)" fontSize={12.5} fontWeight="bold">签名方（持私钥）</text>
+      <rect x={24} y={36} width={120} height={40} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.1} />
+      <text x={84} y={60} textAnchor="middle" fill="var(--ink)" fontSize={11}>消息 message</text>
+      <path d="M 148 56 L 188 56" stroke="var(--brand)" strokeWidth={1.5} fill="none" />
+      <rect x={192} y={36} width={96} height={40} rx={8} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.2} />
+      <text x={240} y={60} textAnchor="middle" fill="var(--ink)" fontSize={11}>哈希 → 摘要</text>
+      <path d="M 292 56 L 332 56" stroke="var(--brand)" strokeWidth={1.5} fill="none" />
+      <rect x={336} y={36} width={120} height={40} rx={8} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.3} />
+      <text x={396} y={60} textAnchor="middle" fill="var(--ink)" fontSize={11}>私钥签名 → sig</text>
+      <text x={468} y={60} fill="var(--muted)" fontSize={10.5}>只签名方可生成</text>
+      <text x={24} y={100} fill="var(--muted)" fontSize={10.5}>发出 (message, sig)——两者一起走公开信道</text>
+    </g>
+    <line x1={24} y1={116} x2={640} y2={116} stroke="var(--line)" strokeWidth={1} strokeDasharray="4 3" />
+    <g>
+      <text x={24} y={142} fill="var(--success)" fontSize={12.5} fontWeight="bold">验证方（持公钥）</text>
+      <rect x={24} y={156} width={120} height={40} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.1} />
+      <text x={84} y={180} textAnchor="middle" fill="var(--ink)" fontSize={11}>收到的消息</text>
+      <path d="M 148 176 L 188 176" stroke="var(--success)" strokeWidth={1.5} fill="none" />
+      <rect x={192} y={156} width={96} height={40} rx={8} fill="var(--success)" stroke="var(--success)" strokeWidth={1.2} />
+      <text x={240} y={180} textAnchor="middle" fill="#fff" fontSize={11}>重算摘要 H'</text>
+      <path d="M 292 176 L 332 176" stroke="var(--success)" strokeWidth={1.5} fill="none" />
+      <rect x={336} y={156} width={130} height={40} rx={8} fill="var(--surface)" stroke="var(--success)" strokeWidth={1.4} />
+      <text x={401} y={180} textAnchor="middle" fill="var(--ink)" fontSize={11}>公钥验证 (H', sig)</text>
+      <text x={24} y={220} fill="var(--success)" fontSize={10.5}>匹配 ⇒ 消息完整且确为私钥方所发；不匹配 ⇒ 拒绝（篡改或伪造）</text>
+      <text x={24} y={242} fill="var(--muted)" fontSize={10.5}>注意与加密相反：加密是「公钥锁、私钥开」，签名是「私钥签、公钥验」</text>
+    </g>
+  </svg>
+</Figure>
+
+## 正确性
+
+签名方案的正确性要求:`Verify(公钥, H, Sign(私钥, H)) = 通过`,对任何合法摘要 `H` 成立。这依赖公私钥的数学配对关系——RSA 里即"用私钥指数 `d` 处理过的值,用公钥指数 `e` 处理还原"。
+
+**为什么必须哈希?** 三个理由:第一,消息可能长于模数 `n`,不能直接签名;第二,直接对长消息做非对称运算太慢;第三,哈希的抗碰撞性保证了"想伪造一个摘要相同的消息"在计算上不可行——否则攻击者能拿合法签名配一条假消息。
+
+## 时间与空间
+
+哈希是 O(消息长度),线性扫描一遍。非对称签名/验证是一次大数模幂,O(位数³) 量级,与消息长度无关——这正是"先哈希"的收益:无论消息多长,签名只对固定长度的摘要做运算。空间上签名长度等于密钥长度(RSA 2048 位 → 256 字节),与消息长度无关。因此数字签名适合给大文件签名:`sig` 尺寸恒定。
+
+## 边界情况
+
+**消息为空**:摘要存在(哈希空串有定义),签名合法。**摘要碰撞**:若两个不同消息哈希相同,签名可被移植——这就是哈希必须抗碰撞的原因,MD5/SHA-1 已因此被淘汰。**私钥泄漏**:签名失去意义,必须吊销并重新签发。**重放攻击**:签名本身合法但可能被重复使用,实际协议要加入时间戳或 nonce。**验证失败的处理**:必须明确拒绝,不能"降级使用"。**密钥长度**:过短(如 512 位 RSA)可被分解,现代要求 ≥ 2048 位。
+
+## 对照 Python 代码
+
+`sign(message, private_key)` 先算 `hashlib.sha256(message.encode()).hexdigest()` 得到摘要,再把摘要前 8 位十六进制与私钥异或,得到 `(digest, signed)`。`verify` 做两件事:重算摘要是否等于原摘要(抓篡改),以及异或结果是否匹配(抓伪造)。对照运行输出:原文验证 `True`,篡改后验证 `False`——第一行证明签名有效,第二行证明改动被识破。
+
+**这是教学简化版**:真实签名用 RSA/ECDSA,验证只需公钥而非同一个私钥。C 版本用同样的 XOR 简化逻辑,把"哈希 + 签名 + 验证"三步显式写出来(用一个简单累加哈希代替 SHA-256)。
+
+<PythonCode codeId="digital-signatures" />
+
+对照输出看两条:`原文验证通过： True` 说明合法消息通过;`篡改后验证： False` 说明改一个字就被拒。注意验证里第一个条件 `sha256(message) == digest` 就已经挡住了篡改——这就是"先哈希"的价值。
+
+## 检查一下理解
+
+先口头推演:如果只改签名的最后一个字符,验证会通过吗?为什么?再想:数字签名和加密,一个用私钥签名、一个用公钥加密,方向为什么刚好相反?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+数字签名用"哈希摘要 + 私钥签名"同时保障完整性与身份认证,它与加密方向相反却基于同一套非对称数学。哈希与安全模块到此收尾:从哈希表的定位,到碰撞处理,再到加密与签名——你会发现它们都围绕"函数把数据映射成定长值"这一个核心。下一模块进入更宽的视野:**经典算法思想**——枚举、贪心、动态规划、迭代,看看解题的套路有哪些。

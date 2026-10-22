@@ -1,0 +1,126 @@
+## 主输入
+
+输入是依次插入 3、2、1 后的二叉查找树——三个键一路上向左,长成一条"左斜链":根 3 的左孩子 2,2 的左孩子 1。输出是修复动作:对根做一次右旋,树变成根 2、左右孩子分别是 1 和 3,平衡因子从 +2 回到 0,中序遍历仍是升序 [1, 2, 3]。
+
+上一课讲了 BST 的隐患:插入顺序不好时树退化成链,查找从 O(log n) 掉到 O(n)。平衡树就是针对这个隐患的加固工程——用旋转把树高强行摁回 O(log n),而旋转本身不破坏"中序有序"这条命根子。
+
+## 静态步骤表
+
+维护平衡的核心是**旋转**——一次局部指针调整,只动三个节点的父子关系:
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | 计算平衡因子 BF = 左子树高 − 右子树高 | |BF| > 1 即失衡 |
+| 2 | 判断失衡类型:LL / RR / LR / RL | 看失衡发生在哪一侧的哪一侧 |
+| 3 | LL / RR:单旋;LR / RL:双旋(先子旋再父旋) | 旋转方向总与倾斜方向相反 |
+| 4 | 旋转后更新受影响节点的高度 | 自底向上维护 |
+| 5 | 沿插入路径回溯,失衡就转 | 每次插删最多修常数次 |
+
+## 思想讲解
+
+**旋转是"换个根,保持中序"的魔术**。以 LL 型为例:3 左倾,左孩子 2 也左倾,失衡点 3 有 BF = +2。对 3 做右旋——把 2 提为新根,3 降为 2 的右孩子,2 原来的右孩子(B)过继给 3 当左孩子。图 8-1 展示了这次调整:关键不是"谁升谁降",而是三个节点在中序里的相对次序 1 < 2 < 3 完全没变——旋转只是把同一组节点重新装配成一棵更矮的树。
+
+<Figure chapter={8} index={1} title="LL 失衡与右旋修复" description="左:插入 3、2、1 后左倾成链,根 3 的 BF = +2;右:右旋后 2 成为新根,BF = 0,中序仍是 1、2、3">
+  <svg viewBox="0 0 680 250" role="img" aria-label="LL 失衡的右旋修复">
+    <g>
+      <text x={24} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">失衡:BF(3) = +2</text>
+      <line x1={130} y1={56} x2={92} y2={116} stroke="var(--line)" strokeWidth={1.6} />
+      <line x1={92} y1={116} x2={62} y2={180} stroke="var(--line)" strokeWidth={1.6} />
+      {[
+        { x: 130, y: 56, v: 3, bf: "+2" },
+        { x: 92, y: 116, v: 2, bf: "+1" },
+        { x: 62, y: 180, v: 1, bf: "0" },
+      ].map((n) => (
+        <g key={n.v}>
+          <circle cx={n.x} cy={n.y} r={19} fill="var(--surface-muted)" stroke="var(--danger)" strokeWidth={1.7} />
+          <text x={n.x} y={n.y + 5} textAnchor="middle" fill="var(--ink)" fontSize={13} fontWeight="bold">{n.v}</text>
+          <text x={n.x + 28} y={n.y - 8} fill="var(--danger)" fontSize={10}>BF = {n.bf}</text>
+        </g>
+      ))}
+      <text x={24} y={224} fill="var(--muted)" fontSize={10.5}>高 = 3,接近链状:查找 1 要 3 次比较</text>
+    </g>
+    <g>
+      <text x={200} y={120} fill="var(--accent)" fontSize={22} fontWeight="bold">→</text>
+      <text x={200} y={140} fill="var(--muted)" fontSize={10.5}>对 3 右旋</text>
+    </g>
+    <g>
+      <text x={360} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">右旋后:BF = 0</text>
+      <line x1={470} y1={56} x2={418} y2={116} stroke="var(--line)" strokeWidth={1.6} />
+      <line x1={470} y1={56} x2={522} y2={116} stroke="var(--line)" strokeWidth={1.6} />
+      {[
+        { x: 470, y: 56, v: 2, bf: "0", hot: true },
+        { x: 418, y: 116, v: 1, bf: "0" },
+        { x: 522, y: 116, v: 3, bf: "0" },
+      ].map((n) => (
+        <g key={n.v}>
+          <circle cx={n.x} cy={n.y} r={19} fill={n.hot ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={n.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.hot ? 2 : 1.6} />
+          <text x={n.x} y={n.y + 5} textAnchor="middle" fill="var(--ink)" fontSize={13} fontWeight="bold">{n.v}</text>
+          <text x={n.x + 28} y={n.y - 8} fill="var(--muted)" fontSize={10}>BF = {n.bf}</text>
+        </g>
+      ))}
+      <text x={360} y={224} fill="var(--muted)" fontSize={10.5}>高 = 2,中序仍 1、2、3——旋转只改装配,不改次序</text>
+    </g>
+    <text x={24} y={244} fill="var(--muted)" fontSize={10.5}>设 2 原来的右孩子为 B,右旋后 B 过继给 3 当左孩子:1 &lt; 2 &lt; B &lt; 3 的相对次序原样保留</text>
+  </svg>
+</Figure>
+
+**四种失衡型,两套转法**。失衡类型看"插入发生在失衡节点的哪一侧的哪一侧":LL(左左)单次右旋,RR(右右)单次左旋,LR(左右)先左旋再右旋,RL(右左)先右旋再左旋。规律是:单旋对应"一顺到底"的倾斜,双旋对应"拐个弯"的倾斜。图 8-2 把四种型的处理并排画出,右旋、左旋各出现两次不是巧合——双旋就是两次单旋的组合。
+
+<Figure chapter={8} index={2} title="四种失衡型与对应旋转" description="LL→右旋,RR→左旋,LR→先左后右双旋,RL→先右后左双旋;旋转方向总与倾斜方向相反">
+  <svg viewBox="0 0 680 210" role="img" aria-label="四种失衡类型与旋转方式">
+    {[
+      { type: "LL", fix: "右旋一次", dir: "左左倾斜" },
+      { type: "RR", fix: "左旋一次", dir: "右右倾斜" },
+      { type: "LR", fix: "先左旋后右旋", dir: "左子树右倾" },
+      { type: "RL", fix: "先右旋后左旋", dir: "右子树左倾" },
+    ].map((r, i) => {
+      const x = 24 + (i % 2) * 330;
+      const y = 30 + Math.floor(i / 2) * 88;
+      return (
+        <g key={i}>
+          <rect x={x} y={y} width={306} height={70} rx={10} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.2} />
+          <rect x={x + 14} y={y + 20} width={48} height={30} rx={15} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.6} />
+          <text x={x + 38} y={y + 40} textAnchor="middle" fill="var(--ink)" fontSize={13} fontWeight="bold">{r.type}</text>
+          <text x={x + 78} y={y + 32} fill="var(--ink)" fontSize={12}>{r.fix}</text>
+          <text x={x + 78} y={y + 52} fill="var(--muted)" fontSize={10.5}>{r.dir}</text>
+        </g>
+      );
+    })}
+    <text x={24} y={200} fill="var(--muted)" fontSize={10.5}>线索:先看倾斜发生在哪一侧;若这侧的孩子朝反方向倾斜,就是双旋</text>
+  </svg>
+</Figure>
+
+**平衡的收益,是给"每个操作"买保险**。AVL 树规定任意节点 |BF| ≤ 1,由此可证明树高 h ≤ 1.44 log₂(n+2),查找、插入、删除全部 O(log n)——不再依赖输入顺序的运气。代价是插入删除后要沿路径回溯、必要时旋转,多出的常数不小,但最坏情况的保证值这个价。红黑树放宽到 |BF| 近似 2,换取更少的旋转次数,成了标准库里的常客。
+
+## 正确性
+
+**旋转保持中序**——这是全部正确性的基石。以右旋为例,设 y 为原根、x = y.left、B = x.right。旋转前的中序:左子树、x、B、y、右子树;旋转后 x 为根,y 为 x.right,B 归入 y.left:中序仍是 左子树、x、B、y、右子树。两棵树的键集合与相对次序逐字相同,只是高度变了——所以平衡操作对"BST 语义"完全透明。
+
+**高度恢复**:LL 型中旋转后新根 x 的左右子树高度差被拉回 ≤ 1(单旋就是把高的那侧"分一半"给矮侧),其余节点高度不变或同步更新,整棵树重新满足 AVL 条件。归纳到双旋:LR 先对 x 左旋消掉"右倾",再对 y 右旋消掉"左倾",两步各自保持中序,合起来仍保持。
+
+## 时间与空间
+
+查找 O(log n),插入/删除 O(log n)——含沿路径回溯至多 O(log n) 次高度更新与常数次旋转。旋转本身 O(1)。空间:每个节点多存一个高度或平衡因子,O(n);递归回溯用的栈 O(log n)。
+
+## 边界情况
+
+空树、单节点:BF 恒为 0,永不旋转。双键树:插入第二个键后 BF = ±1,仍在允许范围(|BF| ≤ 1),不必旋转——这也说明 AVL 允许一定倾斜。删除节点:比插入更麻烦,删掉一个可能让祖先同时失衡,要沿路径持续回溯修复。C 版本高度用递归函数计算(小规模够用);生产实现会缓存高度以省掉重复计算。
+
+## 对照 Python 代码
+
+height 递归求子树高,balance_factor 拿左右高度相减;rotate_right 只做三件指针的事:`x = y.left`、`y.left = x.right`、`x.right = y`,三行就是全部——对应图 8-1 底部那条"B 过继"的注释。主程序构造 3-2-1 的链,打印旋转前后根的平衡因子与中序。对照运行输出:旋转前 BF = 2,旋转后根 2、BF = 0,中序仍有序 [1, 2, 3]。C 版本结构照抄,高度用递归计算,旋转函数返回新子树根。
+
+<PythonCode codeId="balanced-tree" />
+
+对照输出核对两个 BF 值与中序不变;回到图 8-1,把 rotate_right 里三行指针操作挨个指到图上的对应位置。
+
+## 检查一下理解
+
+先口头推演:依次插入 1、2、3 会得到哪种失衡型、该怎样旋转?为什么旋转不改变中序遍历的顺序?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+平衡树用旋转把 BST 的最坏树高摁回 O(log n),树模块至此收齐:从术语与遍历,到查找、线索、森林、压缩、堆与平衡。下一模块走出树的分支结构,进入连接更自由的世界——图:节点之间可以有多条路径、可以成环、可以有方向与权值,遍历与最短路的舞台就此展开。

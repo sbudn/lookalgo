@@ -1,0 +1,65 @@
+[
+  {
+    "exerciseId": "greedy-basics-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "什么情况下可以放心使用贪心法？",
+    "options": [
+      {
+        "id": "a",
+        "text": "局部最优选择能被证明带来全局最优"
+      },
+      {
+        "id": "b",
+        "text": "任何情况下都可以"
+      },
+      {
+        "id": "c",
+        "text": "只要问题能递归"
+      }
+    ],
+    "answer": "a",
+    "hint": "贪心需要证明。",
+    "explanation": "贪心法的正确性依赖问题的贪心选择性质，需要论证或验证。",
+    "knowledgePoint": "greedy-condition"
+  },
+  {
+    "exerciseId": "greedy-basics-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "用面额 25、10、5、1 的硬币凑 30 分，贪心法（每次取最大面额）需要几枚硬币？",
+    "answer": 2,
+    "valueKind": "number",
+    "hint": "25 + 5。",
+    "explanation": "先取 25，再取 5，共 2 枚。",
+    "knowledgePoint": "greedy-coins"
+  },
+  {
+    "exerciseId": "greedy-basics-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "面额为 [25, 20, 5, 1] 时凑 40 分，贪心法（先取 25）得到几枚，最优解是几枚？",
+    "options": [
+      {
+        "id": "a",
+        "text": "贪心 4 枚，最优 2 枚（20+20）"
+      },
+      {
+        "id": "b",
+        "text": "贪心 2 枚，最优 2 枚"
+      },
+      {
+        "id": "c",
+        "text": "贪心 3 枚，最优 3 枚"
+      },
+      {
+        "id": "d",
+        "text": "贪心无法凑出"
+      }
+    ],
+    "answer": "a",
+    "hint": "先试贪心：25 之后剩 15 怎么凑？再看 20+20。",
+    "explanation": "贪心取 25 后剩 15，只能用 5+5+5，共 4 枚；而 20+20 只需 2 枚——面额不成整数倍关系时贪心失效。",
+    "knowledgePoint": "greedy-counterexample"
+  }
+]

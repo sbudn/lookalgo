@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { ProgressProvider, StorageNotice } from '@/components/progress-provider';
+import { BackToTop } from '@/components/back-to-top';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <ProgressProvider>
           <StorageNotice />
           {children}
+          <BackToTop />
         </ProgressProvider>
       </body>
     </html>

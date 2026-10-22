@@ -1,0 +1,16 @@
+{
+  "lessonId": "collision-open-addressing",
+  "locale": "zh-CN",
+  "title": "开放寻址：线性探测、平方探测与再哈希",
+  "summary": "撞了就找下一个空位：线性探测排成一队，平方探测散得更开，再哈希换一把尺子。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用线性探测解决碰撞",
+    "比较线性探测、平方探测与再哈希"
+  ],
+  "codeLanguage": "python",
+  "codeId": "collision-open-addressing",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

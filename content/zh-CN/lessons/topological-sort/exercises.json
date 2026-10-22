@@ -1,0 +1,65 @@
+[
+  {
+    "exerciseId": "topological-sort-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "5 个活动、4 条先后约束的 AOV 网络若无环,它的拓扑序列长度是多少?",
+    "answer": 5,
+    "valueKind": "number",
+    "hint": "每个活动出现一次。",
+    "explanation": "拓扑序列包含全部顶点,长度等于活动数 5。",
+    "knowledgePoint": "topo-length"
+  },
+  {
+    "exerciseId": "topological-sort-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "拓扑排序要求图是什么类型?",
+    "options": [
+      {
+        "id": "a",
+        "text": "有向无环图"
+      },
+      {
+        "id": "b",
+        "text": "无向连通图"
+      },
+      {
+        "id": "c",
+        "text": "完全二叉树"
+      }
+    ],
+    "answer": "a",
+    "hint": "依赖不能绕成圈。",
+    "explanation": "存在环时活动互相等待,拓扑排序无法完成。",
+    "knowledgePoint": "dag-requirement"
+  },
+  {
+    "exerciseId": "topological-sort-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "Kahn 算法跑完后发现结果序列的长度小于顶点数,这说明什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "图里有环,拓扑排序不存在"
+      },
+      {
+        "id": "b",
+        "text": "图不连通,应该重跑一次"
+      },
+      {
+        "id": "c",
+        "text": "有顶点入度为 0 被漏掉了"
+      },
+      {
+        "id": "d",
+        "text": "算法需要把队列改成栈"
+      }
+    ],
+    "answer": "a",
+    "hint": "想想环上的顶点入度能不能减到 0。",
+    "explanation": "环上的顶点互相等待,入度永远无法归零,因此不会被排入结果;长度不足即证明存在环。",
+    "knowledgePoint": "topo-cycle-detect"
+  }
+]

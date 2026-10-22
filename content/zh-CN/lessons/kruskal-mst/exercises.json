@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "kruskal-mst-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "边 (A,B,1)、(B,C,2)、(A,C,3)、(C,D,4) 的最小生成树总权值是多少?",
+    "answer": 7,
+    "valueKind": "number",
+    "hint": "权值 3 的边会成环,被跳过。",
+    "explanation": "选中 (A,B,1)、(B,C,2)、(C,D,4),总权 1+2+4 = 7。",
+    "knowledgePoint": "kruskal-total"
+  },
+  {
+    "exerciseId": "kruskal-mst-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "Kruskal 判断一条边会不会成环的机制是什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "看边权是否最小"
+      },
+      {
+        "id": "b",
+        "text": "用并查集查两端点是否同属一个连通分量"
+      },
+      {
+        "id": "c",
+        "text": "看图是否连通"
+      },
+      {
+        "id": "d",
+        "text": "统计入度"
+      }
+    ],
+    "answer": "b",
+    "hint": "同一分量内的两点再加边必成环。",
+    "explanation": "find 查到相同根说明两点已连通,再加边就成环,故跳过。",
+    "knowledgePoint": "kruskal-cycle"
+  },
+  {
+    "exerciseId": "kruskal-mst-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "Kruskal 算法的第一步是什么,为什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "把所有边按权值从小到大排序,因为贪心要从最便宜的边开始"
+      },
+      {
+        "id": "b",
+        "text": "任选一个顶点出发,因为与边顺序无关"
+      },
+      {
+        "id": "c",
+        "text": "先统计每个顶点的度数,以判断谁是起点"
+      },
+      {
+        "id": "d",
+        "text": "随机打乱边的顺序,避免陷入局部最优"
+      }
+    ],
+    "answer": "a",
+    "hint": "Kruskal 的视角是“边”,每次都想拿当前最便宜的那条。",
+    "explanation": "按权值升序考察,配合并查集去环,是 Kruskal 的完整骨架;排序让贪心有了正确的入手顺序。",
+    "knowledgePoint": "kruskal-order"
+  }
+]

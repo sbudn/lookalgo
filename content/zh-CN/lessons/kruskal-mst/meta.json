@@ -1,0 +1,16 @@
+{
+  "lessonId": "kruskal-mst",
+  "locale": "zh-CN",
+  "title": "Kruskal 算法：并查集与防环选边",
+  "summary": "边按权排序贪心选：两端不在同一连通分量就收下，并查集负责防环。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "按边权从小到大执行 Kruskal",
+    "用并查集判断成环"
+  ],
+  "codeLanguage": "python",
+  "codeId": "kruskal-mst",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-03"
+}

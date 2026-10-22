@@ -1,0 +1,16 @@
+{
+  "lessonId": "iteration-method",
+  "locale": "zh-CN",
+  "title": "迭代法：不动点与逐步逼近",
+  "summary": "从一个粗糙的猜测出发反复代入：不动点是收敛的目的地，误差一步步被压缩。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用迭代法逼近平方根",
+    "判断迭代是否收敛"
+  ],
+  "codeLanguage": "python",
+  "codeId": "iteration-method",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

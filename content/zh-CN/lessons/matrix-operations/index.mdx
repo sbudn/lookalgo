@@ -1,0 +1,119 @@
+## 主输入
+
+本课的输入是两个矩阵：A = `[[1, 2], [3, 4]]`，B = `[[5, 6], [7, 8]]`。要对它们做三种运算并各输出一个矩阵：相加得 `[[6, 8], [10, 12]]`，转置 A 得 `[[1, 3], [2, 4]]`，相乘得 `[[19, 22], [43, 50]]`。
+
+三种运算对应三类完全不同的下标规律：加法是「位置对位置」，转置是「下标互换」，乘法是「行与列配对再求和」。本课的任务就是把这三条规律写成能跟读的步骤，并说清每条规律为什么正确。矩阵在本书中不只是数学符号，更是二维数组最典型的应用：上一课的嵌套下标读法在这里全部派上用场。
+
+## 静态步骤表
+
+三种运算中乘法最复杂，先给它的步骤（C = A × B，A 是 m×s，B 是 s×n）：
+
+| 步骤 | 动作 | 产出 |
+| --- | --- | --- |
+| 1 校形 | 检查 A 的列数等于 B 的行数（都是 s） | 可乘性确认 |
+| 2 双层定位 | i 取 A 的行号，j 取 B 的列号 | 确定正在算 C[i][j] |
+| 3 内积累加 | k 从 0 到 s−1，累加 a[i][k] × b[k][j] | C[i][j] 的值 |
+| 4 收尾 | i、j 扫遍所有组合 | 完整的结果矩阵 |
+
+加法与转置各是一句话的规律：加法要求两矩阵同形状，结果 c[i][j] = a[i][j] + b[i][j]；转置把 t[j][i] = a[i][j]，行与列整体互换。实现时三者都是循环填一个新矩阵，区别只在往格子里放什么。
+
+## 思想讲解
+
+加法是元素级运算：两个矩阵同位置的元素互不相干地相加，i 行 j 列只看 i 行 j 列。所以同形状是唯一前提，结果形状不变。它与上一课「逐格访问」的区别只在访问时多做了一次加法。
+
+乘法的本质是「行乘列」：C 的第 i 行第 j 列，等于 A 的第 i 行与 B 的第 j 列对应相乘再求和，如图 3-3。这不是随意规定——它使矩阵乘法能表达「线性替换的接连施行」，但入门阶段先记住操作本身：A 的一行要与 B 的一列配对，两个序列长度必须相等，这个长度就是校形步骤里的 s。A 的列数与 B 的行数一致时，每一对行、列才配得上。
+
+<Figure chapter={3} index={3} title="矩阵乘法：A 的行与 B 的列配对求内积" description="C[i][j] = a[i][0]·b[0][j] + a[i][1]·b[1][j]">
+  <svg viewBox="0 0 680 210" role="img" aria-label="矩阵乘法行列配对图">
+    {[[1, 2], [3, 4]].map((row, i) =>
+      row.map((v, k) => (
+        <g key={`a-${i}-${k}`}>
+          <rect x={110 + k * 60} y={45 + i * 60} width={52} height={52} rx={6} fill={i === 0 ? "var(--brand-soft)" : "var(--surface)"} stroke={i === 0 ? "var(--brand)" : "var(--line)"} strokeWidth={i === 0 ? 2 : 1} />
+          <text x={136 + k * 60} y={78 + i * 60} textAnchor="middle" fill="var(--ink)" fontSize={16}>{v}</text>
+        </g>
+      ))
+    )}
+    <text x={150} y={30} textAnchor="middle" fill="var(--brand)" fontSize={13} fontWeight="bold">A 的第 0 行（参与配对）</text>
+    {[[5, 7], [6, 8]].map((col, j) =>
+      col.map((v, k) => (
+        <g key={`b-${k}-${j}`}>
+          <rect x={330 + j * 60} y={45 + k * 60} width={52} height={52} rx={6} fill={j === 0 ? "var(--accent-soft)" : "var(--surface)"} stroke={j === 0 ? "var(--accent)" : "var(--line)"} strokeWidth={j === 0 ? 2 : 1} />
+          <text x={356 + j * 60} y={78 + k * 60} textAnchor="middle" fill="var(--ink)" fontSize={16}>{v}</text>
+        </g>
+      ))
+    )}
+    <text x={410} y={30} textAnchor="middle" fill="var(--accent)" fontSize={13} fontWeight="bold">B 的第 0 列（参与配对）</text>
+    <g>
+      <rect x={520} y={45} width={70} height={52} rx={6} fill="var(--surface-muted)" stroke="var(--success)" strokeWidth={2} />
+      <text x={555} y={78} textAnchor="middle" fill="var(--ink)" fontSize={16} fontWeight="bold">19</text>
+      <text x={555} y={118} textAnchor="middle" fill="var(--muted)" fontSize={12}>C[0][0]</text>
+    </g>
+    <text x={262} y={78} textAnchor="middle" fill="var(--muted)" fontSize={20}>→</text>
+    <text x={340} y={175} textAnchor="middle" fill="var(--ink)" fontSize={14}>1×5 + 2×7 = 19：对应相乘再求和</text>
+    <text x={340} y={198} textAnchor="middle" fill="var(--muted)" fontSize={12}>A 的行与 B 的列必须等长（这里 s = 2）</text>
+  </svg>
+</Figure>
+
+转置是下标互换：原来在第 i 行第 j 列的元素，转置后去了第 j 行第 i 列，如图 3-4。行向量转置变列向量、m×n 形状变 n×m，都由这一条规律统一解释。对角线上的元素 i = j，互换后原地不动——这是检查转置代码时最常用的一格。
+
+<Figure chapter={3} index={4} title="矩阵转置：第 i 行第 j 列搬到第 j 行第 i 列" description="对角线元素原地不动，非对角线元素成对交换">
+  <svg viewBox="0 0 680 170" role="img" aria-label="矩阵转置图">
+    {[[1, 2], [3, 4]].map((row, i) =>
+      row.map((v, j) => (
+        <g key={`l-${i}-${j}`}>
+          <rect x={150 + j * 60} y={35 + i * 60} width={52} height={52} rx={6} fill="var(--surface)" stroke={i === j ? "var(--success)" : "var(--brand)"} strokeWidth={i === j ? 3 : 1} />
+          <text x={176 + j * 60} y={68 + i * 60} textAnchor="middle" fill="var(--ink)" fontSize={16}>{v}</text>
+        </g>
+      ))
+    )}
+    <text x={176} y={170} textAnchor="middle" fill="var(--muted)" fontSize={11}>原矩阵 A</text>
+    {[[1, 3], [2, 4]].map((row, i) =>
+      row.map((v, j) => (
+        <g key={`t-${i}-${j}`}>
+          <rect x={430 + j * 60} y={35 + i * 60} width={52} height={52} rx={6} fill="var(--surface)" stroke={i === j ? "var(--success)" : "var(--accent)"} strokeWidth={i === j ? 3 : 1} />
+          <text x={456 + j * 60} y={68 + i * 60} textAnchor="middle" fill="var(--ink)" fontSize={16}>{v}</text>
+        </g>
+      ))
+    )}
+    <text x={456} y={170} textAnchor="middle" fill="var(--muted)" fontSize={11}>转置后 A 的转置</text>
+    <path d="M 220 61 C 320 20 360 20 458 61" fill="none" stroke="var(--accent)" strokeWidth={2} strokeDasharray="5 4" />
+    <text x={340} y={25} textAnchor="middle" fill="var(--accent)" fontSize={12}>非对角线：成对互换</text>
+    <text x={340} y={150} textAnchor="middle" fill="var(--muted)" fontSize={12}>绿框为对角线元素：i = j，互换后仍在原地</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+加法与转置的论证是逐格的：对每一个下标组合，结果格的值按公式恰好由源格决定，填完所有组合即得整个矩阵；同形状（转置则不需要）保证了组合集完全覆盖。乘法的论证核心在步骤 3 的累加：k 循环开始前累加器为 0；每轮加入一项 a[i][k] × b[k][j]；k 扫完 0 到 s−1 后，累加器恰是 A 第 i 行与 B 第 j 列的全部 s 项乘积之和，即内积定义。外层 i、j 扫遍 m×n 个组合，结果矩阵每一格都按定义填满。
+
+两个易错点的反例：其一，把内层的 k 写进 j 的位置（b[j][k]），配对就变成了行乘行，`[[1,2],[3,4]] × [[5,6],[7,8]]` 会算出错误结果而不是 19、22、43、50；其二，跳过校形直接乘，s 不一致时 Python 的下标越界会立刻暴露，但某些「碰巧不越界」的形状会静默给出错误矩阵，所以校形必须独立成步。
+
+## 时间与空间
+
+加法扫 m×n 格、每格常数工作，O(m×n)；转置同样逐格搬运，O(m×n)。乘法是三重循环：m×n 个结果格，每格做 s 次乘加，总工作量 m×n×s，本课 2×2 的例子里就是 2×2×2 = 8 次乘加。这个立方级增长是矩阵乘法成本的经典起点，后续课程会提到存在渐近更快的算法，但三重循环版是一切讨论的基准。
+
+空间方面，三种运算都新建一个结果矩阵：加法 m×n、转置 n×m、乘法 m×n，加上常数个循环变量，辅助空间 O(m×n)。也可以原地转置（成对交换），但那要小心每对只换一次，入门阶段先写「新建结果矩阵」的版本，正确更容易保证。
+
+## 边界情况
+
+形状不匹配：加法要求两矩阵同形状，乘法要求 A 的列数等于 B 的行数，两者都应在第一步显式检查。1×1 矩阵：三种运算都退化为数的运算，是很好的最小用例。行向量与列向量：1×n 乘 n×1 得 1×1（一个内积），n×1 乘 1×n 得 n×n（外积），形状演算在这里最容易出错，值得动手画一遍。
+
+单位矩阵是免费的检验器：任何矩阵乘单位矩阵（形状允许时）结果不变，转置两次回到原矩阵。实现完乘法后用它对拍一次，比逐格心算更省力。整数溢出是 C 版本的特有边界：元素大、s 大时乘积可能超出 int 范围，教学例子里规模小无妨，真实工程要换更宽的类型。
+
+## 对照 Python 代码
+
+示例三行各对应一种运算：`added` 的双层推导式是位置对位置；`transposed` 的 `a[j][i]` 是下标互换，注意外层 i 在新矩阵里扮演的是行号、内层 j 扮演列号，与直觉相反的写法值得停下来核对一遍；`product` 的三层结构是校形之外的标准三重循环，`sum(...)` 把 k 循环折叠成了求和。
+
+<PythonCode codeId="matrix-operations" />
+
+输出可与正文开头的三个结果逐格核对：相加 6/8/10/12，转置 1/3/2/4，相乘 19/22/43/50。C 版本把推导式展开成显式循环，三重循环的层级在 C 里看得更清楚，建议两边对照读一遍。
+
+## 检查一下理解
+
+先口头回答：为什么乘法要求 A 的列数等于 B 的行数，而加法要求两矩阵同形状？C[1][0] 用 A 的哪一行、B 的哪一列？转置后原来在 (0, 2) 的元素去了哪里？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+三种运算三条下标规律：加法位置对位置，乘法行配列求内积，转置下标互换。下一课处理「很多格子根本不用存」的矩阵：上三角、带状与稀疏矩阵——它们省空间的全部技巧，都建立在本课的下标语言之上。

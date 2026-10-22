@@ -1,0 +1,52 @@
+[
+  {
+    "exerciseId": "array-polynomial-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "系数数组 p = [2, 0, 3] 表示 2 + 3x²，当 x = 2 时多项式的值是多少？",
+    "answer": 14,
+    "valueKind": "number",
+    "hint": "2 + 3×4。",
+    "explanation": "2 + 3×2² = 2 + 12 = 14。",
+    "knowledgePoint": "poly-evaluate"
+  },
+  {
+    "exerciseId": "array-polynomial-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "用数组下标表示指数时，x⁴ 项的系数存放在哪个下标？",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "5"
+      },
+      {
+        "id": "d",
+        "text": "由输入决定"
+      }
+    ],
+    "answer": "b",
+    "hint": "下标即指数。",
+    "explanation": "约定下标等于指数，x⁴ 的系数在下标 4。",
+    "knowledgePoint": "poly-index"
+  },
+  {
+    "exerciseId": "array-polynomial-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "用秦九韶算法求 p = [2, 0, 3] 在 x = 2 处的值：处理完 p[2] 和 p[1] 之后（还没读 p[0]），result 是多少？",
+    "answer": 6,
+    "valueKind": "number",
+    "hint": "0 × 2 + 3，再 3 × 2 + 0。",
+    "explanation": "倒序扫描：先读 p[2] = 3，result = 0×2 + 3 = 3；再读 p[1] = 0，result = 3×2 + 0 = 6。\n最后一轮读 p[0] = 2，result = 6×2 + 2 = 14，即 p(2)。不变式：处理完倒数 k 个系数后，result 是这 k 个系数构成的多项式在 x 处的值。",
+    "knowledgePoint": "horner-steps"
+  }
+]

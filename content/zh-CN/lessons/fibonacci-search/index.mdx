@@ -1,0 +1,99 @@
+## 主输入
+
+输入是一个有序数组 `[10, 20, 30, 40, 50, 60, 70, 80]`(长度 8)和目标值 `60`。输出是它的下标 `5`;找 `10` 输出 `0`;找不存在的 `100` 输出 `-1`。
+
+二分查找每次用 `(low+high)/2` 取中点——需要一次除法。斐波那契查找换用**黄金分割**:它同样把区间切开,但切点由斐波那契数列决定,计算只涉及整数的加减,不含除法。在没有硬件除法器的年代,这能省下可观的指令;今天它更多是一个"用数列组织切分"的思维样例。
+
+## 静态步骤表
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | 预生成斐波那契数列 `1,1,2,3,5,8,...`,直到 `fib[k] ≥ n` | 数列长度覆盖数组 |
+| 2 | 记 `offset = −1`(下标偏移),`k` 指向当前用的斐波那契数 | offset 表示已排除区间的左边界 |
+| 3 | 计算比较点 `i = min(offset + fib[k−1], n−1)` | 用 fib[k−1] 从 offset 往右跳 |
+| 4 | 若 `values[i] < target`:`offset = i`,`k = k−2` | 目标在右侧,消耗 fib[k−1] |
+| 5 | 若 `values[i] > target`:`k = k−1` | 目标在左侧,消耗 fib[k−2] |
+| 6 | 相等则返回 `i`;`k ≤ 0` 时返回 `-1` | 命中或穷尽 |
+
+## 思想讲解
+
+斐波那契查找的巧妙之处在于:**把"区间长度"也表示成斐波那契数**。假设当前候选区间长度为 `fib[k]`,那么把它拆成 `fib[k−1] + 1 + fib[k−2]` 三段——左段长 `fib[k−1]`,中间是比较点,右段长 `fib[k−2]`。比较点放在 `offset + fib[k−1]` 处。
+
+这样安排的好处是:无论目标落在左边还是右边,剩下的区间长度**恰好又是两个相邻的斐波那契数**,于是可以继续用同一条规则递归切下去,而且切点的更新只用到 `k−1`、`k−2` 的变化——纯加减。图 11-5 用 `n=8`(最接近的斐波那契数是 8,对应 `fib[5]`)演示切分:`fib[5]=8` 拆成 `fib[4]=5`(左)+1+`fib[3]=3`(右),比较点在 `offset+5 = 4`(值 50)。
+
+<Figure chapter={11} index={5} title="斐波那契查找:用 8 = 5 + 1 + 3 切区间" description="数组长度 8 等于 fib[5]:比较点落在 offset+fib[4] = 0+5 → 下标 4(值 50);目标 60 > 50，故 offset 移到 4、k 减到 3，右侧区间长度 fib[3]=3 继续切">
+  <svg viewBox="0 0 680 250" role="img" aria-label="斐波那契查找切分过程">
+    <text x={24} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">在长度 8 的数组中查 60（fib[5]=8）</text>
+    {[10, 20, 30, 40, 50, 60, 70, 80].map((v, j) => (
+      <g key={j}>
+        <rect x={40 + j * 76} y={44} width={64} height={42} rx={8}
+          fill={j === 4 ? "var(--accent-soft)" : j > 4 ? "var(--surface-muted)" : "var(--surface)"}
+          stroke={j === 4 ? "var(--accent)" : "var(--line)"} strokeWidth={j === 4 ? 2 : 1.1} />
+        <text x={72 + j * 76} y={72} textAnchor="middle"
+          fill={j > 4 ? "var(--muted)" : "var(--ink)"} fontSize={15}>{v}</text>
+        <text x={72 + j * 76} y={102} textAnchor="middle" fill="var(--muted)" fontSize={10}>下标 {j}</text>
+      </g>
+    ))}
+    <path d="M 72 40 L 72 118" stroke="var(--line)" strokeWidth={1.2} strokeDasharray="3 3" />
+    <text x={72} y={134} textAnchor="middle" fill="var(--accent)" fontSize={10.5}>比较点 offset+fib[4]=4</text>
+    <text x={24} y={164} fill="var(--muted)" fontSize={10.5}>① fib[5]=8 拆成 fib[4]=5（左）+ 1（比较点）+ fib[3]=3（右）</text>
+    <text x={24} y={184} fill="var(--danger)" fontSize={10.5}>② 60 &gt; 50 → 目标在右侧：offset ← 4，k ← 3，剩余长度 fib[3]=3</text>
+    <text x={24} y={204} fill="var(--success)" fontSize={10.5}>③ 右侧 fib[3]=3 拆成 fib[2]=2 + 1 + fib[1]=1，比较点 offset+fib[2]=4+2=6（值 70）</text>
+    <text x={24} y={224} fill="var(--success)" fontSize={10.5}>④ 60 &lt; 70 → k ← 2，再切 fib[2]=2 → 比较点 4+1=5（值 60）命中</text>
+  </svg>
+</Figure>
+
+**为什么是黄金分割?** 斐波那契数列相邻两项之比 `fib[k−1]/fib[k]` 趋近于 0.618——黄金分割比。而二分的中点把区间分成 0.5 : 0.5。用黄金分割切分,在"比较次数"的统计意义上能达到**与二分几乎相同的最优性**(最优判定树的比较次数下界对应的比例就是黄金分割),却避开了除法。图 11-6 把两种切分放在一起看:二分的切点随区间在正中浮动,斐波那契的切点则稳定地偏左约 0.618 处。
+
+<Figure chapter={11} index={6} title="斐波那契切分 vs 二分切分" description="同一区间：二分在 50% 处切开，斐波那契在约 61.8% 处（黄金分割）切开——两者都能把候选数量按几何级数缩小，但斐波那契只做加减、不做除法，且切点比例稳定">
+  <svg viewBox="0 0 680 226" role="img" aria-label="斐波那契与二分切分对比">
+    <g>
+      <text x={24} y={22} fill="var(--brand)" fontSize={12} fontWeight="bold">二分：每次都从正中切开</text>
+      <rect x={24} y={36} width={580} height={34} rx={7} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.1} />
+      <line x1={314} y1={32} x2={314} y2={74} stroke="var(--accent)" strokeWidth={2} />
+      <text x={314} y={92} textAnchor="middle" fill="var(--accent)" fontSize={10.5}>中点 mid =(low+high)/2</text>
+      <text x={24} y={116} fill="var(--muted)" fontSize={10.5}>每轮 1 次除法；切点随区间奇偶在 50% 附近浮动</text>
+    </g>
+    <line x1={24} y1={128} x2={640} y2={128} stroke="var(--line)" strokeWidth={0.8} strokeDasharray="4 3" />
+    <g>
+      <text x={24} y={152} fill="var(--success)" fontSize={12} fontWeight="bold">斐波那契：切在黄金分割点</text>
+      <rect x={24} y={166} width={580} height={34} rx={7} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.2} />
+      <line x1={382} y1={162} x2={382} y2={204} stroke="var(--brand)" strokeWidth={2} />
+      <text x={382} y={222} textAnchor="middle" fill="var(--brand)" fontSize={10.5}>切点 = offset + fib[k−1]（约 61.8%）</text>
+      <text x={118} y={188} textAnchor="middle" fill="var(--muted)" fontSize={10}>左段 fib[k−1]</text>
+      <text x={510} y={188} textAnchor="middle" fill="var(--muted)" fontSize={10}>右段 fib[k−2]</text>
+    </g>
+  </svg>
+</Figure>
+
+## 正确性
+
+用**区间长度恒为斐波那契数**做不变式。每轮开始时,若目标还在候选范围内,它的位置必落在长度 `fib[k]` 的区间里。比较点把区间分成左 `fib[k−1]`、右 `fib[k−2]`,无论目标落在哪边,新区间长度仍是斐波那契数(分别是 `fib[k−1]`、`fib[k−2]`),不变式得以延续。`k` 每轮至少减 1,最终降到 0,区间长度归零,循环必然终止——要么命中,要么判负。这同时证明了正确性与终止性。
+
+代码里 `index = min(offset + fib[k−1], n−1)` 的 `min` 是关键:当区间右端超出数组(`offset + fib[k−1] ≥ n`)时,把比较点压回最后一个元素,保证不越界访问。
+
+## 时间与空间
+
+比较次数与二分同量级:O(log n),因为斐波那契数列以 φ≈1.618 为底指数增长,`fib[k] ≥ n` 对应的 `k` 约为 `log_φ n`,与 `log₂ n` 只差一个常数因子。但**单次比较的开销更小**:切点只做整数加减和一次 `min`,没有除法。空间 O(1)(预生成的斐波那契数列是 O(log n),也可现算)。它同样要求有序,且不改变输入。
+
+## 边界情况
+
+`n=0`:预生成数列时 `fib[-1] < 0` 不成立,数列只有 `[1,1]`,`k=1`;循环 `k>0` 时 `index = min(−1 + 1, −1) = −1`,访问 `values[−1]` 会出错——所以实际实现要先对 `n==0` 特判。`n=1`:`fib` 数列到 `1 ≥ 1` 停,`k=1`,`index = min(−1+1, 0) = 0`,与实际唯一的元素比较。目标等于最大值:比较点可能被 `min` 压到 `n−1`,正常命中。目标小于最小值:`values[index] > target`,`k` 递减直到 0,返回 `-1`,过程不会越界。重复值:返回某个匹配,不保证最左。
+
+## 对照 Python 代码
+
+`fibonacci_search(values, target)` 先构造足够的斐波那契数:`fibs = [1, 1]` 然后不断追加,直到 `fibs[-1] >= len(values)`。`offset` 记录"已确定排除的左边界",`k` 是当前使用的斐波那契下标。对照运行输出:找 `60` 得 `5`,找 `10` 得 `0`,找 `100` 得 `-1`。C 版本用同样的加减逻辑,`min` 用三元表达式实现。
+
+<PythonCode codeId="fibonacci-search" />
+
+对照输出核对第 2 行:找 `10` 时比较点的 `min` 把它压到下标 `0` 或逐步左移,最终命中首位——这正是 `min` 保护在起作用。
+
+## 检查一下理解
+
+先口头推演:斐波那契数列 `1,1,2,3,5,8,13` 中,长度 8 的数组会用到哪几个斐波那契数?切点为什么用 `fib[k−1]` 而不是 `fib[k−2]`?再想:二分用除法,斐波那契用加减,在今天这个差别还重要吗?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+斐波那契查找用黄金分割切分区间,把二分的除法换成了数列的加减,是"用数列控制切分比例"的经典样例。查找模块到此收尾:从无序的顺序查找,到有序的二分、插值、斐波那契——我们学会了在"有序"这一前提下用越来越聪明的方式缩小搜索范围。下一个模块换一个完全不同的思路:**不再靠比较,而是靠函数直接算出位置**——这就是哈希表。

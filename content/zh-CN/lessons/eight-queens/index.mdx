@@ -1,0 +1,160 @@
+## 主输入
+
+输入是棋盘边长 n（示例 n = 4），要在 n×n 棋盘上放 n 个皇后，任意两个不得互相攻击——同一行、同一列、同一条对角线都不行。输出是解的个数与解本身：4 皇后恰有 2 个解，第一个是 [1, 3, 0, 2]——第 0 行的皇后放第 1 列，第 1 行放第 3 列，依次类推；著名的 8 皇后有 92 个解。
+
+这个问题没有"拆一半"的分解结构，分治派不上用场；但上一课的回溯正好接手：逐行试探、冲突就退。多出来的新武器是**剪枝**——不等摆完就判死注定失败的分支。
+
+## 静态步骤表
+
+逐行放置（每行恰好一个皇后，"同行冲突"被结构直接排除）：
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | 已放满 n 行：记录一个解 | len(queens) == n |
+| 2 | 当前行逐列尝试 col = 0 … n−1 | 系统性枚举 |
+| 3 | safe 检查：同列冲突或对角线冲突则跳过 | 剪枝发生在 placement 之前 |
+| 4 | 放置 → 递归下一行 → 撤销（pop） | 回溯，给下一个候选腾位置 |
+
+safe 的检查清单：对每个已放皇后 (r, c)，`c == col` 是同列，`|r − row| == |c − col|` 是同对角线——行差等于列差，两点必在同一条 45° 斜线上。
+
+## 思想讲解
+
+**逐行放置是第一个降维**。n 个皇后随意摆在 n×n 棋盘上的组合空间大得吓人，但"每行恰好一个"是安全摆法的天然性质——同行冲突一条都没有的摆法，必然每行一个。于是二维布局问题被压成一维序列：每行只需决定列号，解就是长度为 n 的数组。
+
+**剪枝是第二个降维**。摆完再检查，n=4 有 4⁴ = 256 种摆法；逐行检查，错一个就整行放弃——第 0 行放 col 0 的整棵子树里，第 2 行就无列可放，256 种摆法中成百上千的组合从未被碰过。图 7-2 的搜索树显示：4 皇后的全部搜索只探了十几个节点。
+
+<Figure chapter={7} index={1} title="第一个解 [1, 3, 0, 2]：逐行落位与安全检查" description="左：棋盘上 4 个皇后互不同列、不同行、不同对角线；右：每行落位时的候选淘汰过程">
+  <svg viewBox="0 0 680 252" role="img" aria-label="四皇后第一个解的棋盘与落位过程">
+    <g>
+      <text x={18} y={26} fill="var(--brand)" fontSize={13} fontWeight="bold">棋盘（行 0 在上）</text>
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2, 3].map((c) => {
+          const x = 24 + c * 52;
+          const y = 40 + r * 52;
+          const dark = (r + c) % 2 === 1;
+          const queen = [[0, 1], [1, 3], [2, 0], [3, 2]].some(([qr, qc]) => qr === r && qc === c);
+          return (
+            <g key={`${r}${c}`}>
+              <rect x={x} y={y} width={50} height={50} rx={4}
+                fill={queen ? "var(--accent-soft)" : dark ? "var(--surface-muted)" : "var(--surface)"}
+                stroke={queen ? "var(--accent)" : "var(--line)"} strokeWidth={queen ? 2 : 1} />
+              {queen ? <text x={x + 25} y={y + 34} textAnchor="middle" fill="var(--accent)" fontSize={22} fontWeight="bold">♛</text> : null}
+            </g>
+          );
+        })
+      )}
+    </g>
+    <g>
+      <text x={330} y={26} fill="var(--brand)" fontSize={13} fontWeight="bold">落位过程（每行淘汰到安全列）</text>
+      {[
+        { row: 0, col: 1, note: "col 0 的子树全灭后轮到它" },
+        { row: 1, col: 3, note: "col 0 对角 ✗、col 1 同列 ✗、col 2 对角 ✗" },
+        { row: 2, col: 0, note: "col 1 同列 ✗、col 2 对角 ✗、col 3 同列 ✗" },
+        { row: 3, col: 2, note: "col 0 同列 ✗、col 1 同列 ✗，col 2 全过 ✓" },
+      ].map((step, idx) => {
+        const y = 48 + idx * 44;
+        const hot = idx === 3;
+        return (
+          <g key={idx}>
+            <rect x={330} y={y} width={310} height={36} rx={8}
+              fill={hot ? "var(--accent-soft)" : "var(--surface)"}
+              stroke={hot ? "var(--accent)" : "var(--line)"} strokeWidth={hot ? 1.8 : 1.2} />
+            <text x={344} y={y + 23} fill="var(--ink)" fontSize={12} fontWeight={hot ? "bold" : "normal"}>
+              行 {step.row} → 列 {step.col}
+            </text>
+            <text x={448} y={y + 23} fill="var(--muted)" fontSize={10.5}>{step.note}</text>
+          </g>
+        );
+      })}
+      <text x={330} y={236} fill="var(--muted)" fontSize={11}>镜像列号 3 − c 把它变成另一个解 [2, 0, 3, 1]</text>
+    </g>
+  </svg>
+</Figure>
+
+safe 的两个检查覆盖了全部攻击方式：同行不用查（每行只放一个），同列查 `c == col`，对角线查行差列差是否相等。图 7-1 右侧是第一个解每行的淘汰记录——注意行 1 的三个候选死了两个，行 2 的 col 0 一击即中：剪枝的效果就是把"试错"压缩到候选层面，而不是摆完再推翻。
+
+图 7-2 是整棵搜索树的骨架：第 0 行的四个候选里，col 0 与 col 3 的子树在第 2 行就被剪得寸草不生，col 1 展开出第一条完整路径，col 2 则按左右镜像给出另一个解。**搜索树比 4⁴ 小得多**——这就是剪枝的战果。
+
+<Figure chapter={7} index={2} title="4 皇后搜索树：两个候选当场判死，两个分支各得一解" description="col 0 与 col 3 的子树在第 2 行无列可放；col 1 展开出 [1,3,0,2]；col 2 按镜像给出 [2,0,3,1]">
+  <svg viewBox="0 0 680 268" role="img" aria-label="四皇后回溯搜索树">
+    <g>
+      <rect x={270} y={22} width={140} height={30} rx={15} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.6} />
+      <text x={340} y={42} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>放置第 0 行</text>
+      {[
+        { x: 110, col: 0, dead: true },
+        { x: 250, col: 1, dead: false },
+        { x: 430, col: 2, dead: false },
+        { x: 570, col: 3, dead: true },
+      ].map((node, idx) => {
+        const dead = node.dead;
+        return (
+          <g key={idx}>
+            <line x1={340} y1={52} x2={node.x} y2={86} stroke={dead ? "var(--danger)" : "var(--brand)"} strokeWidth={1.5} strokeDasharray={dead ? "4 3" : undefined} opacity={0.7} />
+            <rect x={node.x - 40} y={88} width={80} height={30} rx={15}
+              fill={dead ? "var(--surface-muted)" : "var(--surface)"}
+              stroke={dead ? "var(--danger)" : "var(--brand)"} strokeWidth={1.5}
+              strokeDasharray={dead ? "4 3" : undefined} />
+            <text x={node.x} y={108} textAnchor="middle" fill={dead ? "var(--danger)" : "var(--ink)"} fontSize={12}>
+              {dead ? "col " + node.col + " ✗" : "col " + node.col + " ✓"}
+            </text>
+          </g>
+        );
+      })}
+      {[
+        { x: 170, label: "行 1 → 列 3" },
+        { x: 310, label: "行 2 → 列 0" },
+        { x: 450, label: "行 3 → 列 2 ✓", hot: true },
+      ].map((node, idx) => (
+        <g key={idx}>
+          {idx === 0 ? (
+            <line x1={170} y1={162} x2={250} y2={118} stroke="var(--brand)" strokeWidth={1.5} opacity={0.7} />
+          ) : (
+            <line x1={node.x - 62 - 16} y1={177} x2={node.x - 62} y2={177} stroke="var(--brand)" strokeWidth={1.5} opacity={0.7} />
+          )}
+          <rect x={node.x - 62} y={162} width={124} height={30} rx={15}
+            fill={node.hot ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={node.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={node.hot ? 2 : 1.5} />
+          <text x={node.x} y={182} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={node.hot ? "bold" : "normal"}>{node.label}</text>
+        </g>
+      ))}
+      <line x1={430} y1={118} x2={560} y2={162} stroke="var(--brand)" strokeWidth={1.5} strokeDasharray="5 3" opacity={0.7} />
+      <rect x={498} y={162} width={124} height={30} rx={15} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.5} strokeDasharray="5 3" />
+      <text x={560} y={182} textAnchor="middle" fill="var(--muted)" fontSize={11.5}>镜像解 [2, 0, 3, 1]</text>
+      <text x={110} y={140} textAnchor="middle" fill="var(--danger)" fontSize={10.5}>行 2 无处可放</text>
+      <text x={570} y={140} textAnchor="middle" fill="var(--danger)" fontSize={10.5}>行 2 无处可放</text>
+      <text x={340} y={248} textAnchor="middle" fill="var(--muted)" fontSize={11}>实线：存活分支；虚线框：剪断的子树——256 种理论摆法只探了十几个节点</text>
+    </g>
+  </svg>
+</Figure>
+
+## 正确性
+
+完备性：任何一个合法解，它的第 0 行皇后在某列 c₀，搜索树根部的 c₀ 分支就会走到它；第 1 行皇后在某列 c₁，且它与前面的皇后不冲突——所以 safe(c₁) 通过，递归进入下一行……归纳下去，整个解必然对应搜索树中的一条完整路径，place 会走到它并记录。没有解会被漏数。
+
+safe 的正确性由攻击方式的穷举保证：两个皇后要么同行、要么同列、要么同对角线，前两者被结构排除、第三者被 `c == col` 与行差列差判等覆盖，再无别的攻击路径。回溯的 pop 恢复现场，与迷宫课同理——撤销的是"这个候选"，行号还在原地，下一列接着试。
+
+## 时间与空间
+
+上界是逐行独立选列的乘积 O(nⁿ)，更强的估计是 O(n!)（每行选列后列池收缩）；剪枝把常数砍得极小——8 皇后的 92 个解全部找完只需检查约两千个节点，远小于 8! = 40320。空间是递归深度 O(n) 加 queens 数组 O(n)，温和得与解的个数无关。
+
+## 边界情况
+
+n = 1 恰好一解；n = 2、n = 3 无解——搜索树被剪得一根完整路径都不剩，place 返回 0 个解，这是"无解也是穷举的合法输出"的范例。n = 8 有 92 解。C 实现里递归深度 n（8 层毫无压力）；queens 用数组按下标赋值，"撤销"由下一轮覆盖完成，比 Python 的 append/pop 少两步操作，语义相同。
+
+## 对照 Python 代码
+
+`safe` 用 enumerate 扫已放皇后，`abs(r - row) == abs(c - col)` 一行同时覆盖主对角线与副对角线——差值取绝对值后，两条方向的斜线不再需要分别判断。`place` 的骨架与迷宫的 escape 同构：出口条件是"放满"，循环体是"检查-放置-递归-撤销"。对照输出：2 个解、第一个 [1, 3, 0, 2]，与图 7-1 的落位序列一致。C 版本用 queens[row] = col 代替 append/pop——数组下标即行号，覆盖即撤销。
+
+<PythonCode codeId="eight-queens" />
+
+对照运行输出：4 皇后解的个数 2，第一个解 [1, 3, 0, 2]。在图 7-2 的树上把这条路径走一遍，再对照右面板的落位记录——哪个候选在哪一行被剪掉，要能指出来。
+
+## 检查一下理解
+
+先口头推演：row 0 放 col 0 后，为什么第 2 行一定无列可放？`abs(r - row) == abs(c - col)` 为什么能同时覆盖两个方向的对角线？n = 3 的搜索树为什么一根完整路径都长不出来？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+八皇后把回溯法推向完整形态：逐行降维、safe 剪枝、pop 恢复、穷举全部解。至此递归模块走完三个台阶——分治的"拆"、汉诺塔的"让"、回溯的"试"。递归下一步的主场是数据结构本身：树和图天生是递归定义的，下一模块从树的术语与遍历开始，递归将不再是一个技巧，而是思考方式。

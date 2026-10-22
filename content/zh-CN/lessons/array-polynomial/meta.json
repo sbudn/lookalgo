@@ -1,0 +1,16 @@
+{
+  "lessonId": "array-polynomial",
+  "locale": "zh-CN",
+  "title": "数组与多项式",
+  "summary": "用系数数组表示多项式：下标即指数，加法变逐项相加，求值用秦九韶算法。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "用数组下标表示指数存多项式",
+    "用系数数组完成多项式加法"
+  ],
+  "codeLanguage": "python",
+  "codeId": "array-polynomial",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

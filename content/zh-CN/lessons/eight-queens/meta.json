@@ -1,0 +1,16 @@
+{
+  "lessonId": "eight-queens",
+  "locale": "zh-CN",
+  "title": "八皇后：系统化回溯与剪枝",
+  "summary": "一行放一个，冲突就回退上一行：剪枝让 4×4 的尝试从 4⁴ 掉到几十次。",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "检查列与对角线的冲突条件",
+    "说明回溯如何系统性枚举所有摆法"
+  ],
+  "codeLanguage": "python",
+  "codeId": "eight-queens",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

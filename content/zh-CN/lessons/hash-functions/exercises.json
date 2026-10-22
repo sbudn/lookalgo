@@ -1,0 +1,65 @@
+[
+  {
+    "exerciseId": "hash-functions-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "除数为 13 时，键 27 的哈希地址是多少？",
+    "answer": 1,
+    "valueKind": "number",
+    "hint": "27 = 13 × 2 + 1。",
+    "explanation": "27 mod 13 = 1。",
+    "knowledgePoint": "division-hash"
+  },
+  {
+    "exerciseId": "hash-functions-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "除留余数法的除数通常取什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "不超过表长的最大质数"
+      },
+      {
+        "id": "b",
+        "text": "表长的 10 倍"
+      },
+      {
+        "id": "c",
+        "text": "任意偶数"
+      }
+    ],
+    "answer": "a",
+    "hint": "让余数分布更均匀。",
+    "explanation": "取质数能减少键的规律性带来的碰撞，让地址分布更均匀。",
+    "knowledgePoint": "hash-divisor"
+  },
+  {
+    "exerciseId": "hash-functions-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "平方取中法为什么取平方结果的「中间」几位作地址？",
+    "options": [
+      {
+        "id": "a",
+        "text": "中间位数最多"
+      },
+      {
+        "id": "b",
+        "text": "中间位同时受原键的高低各位影响，更能打散规律"
+      },
+      {
+        "id": "c",
+        "text": "计算起来最快"
+      },
+      {
+        "id": "d",
+        "text": "中间位一定是偶数"
+      }
+    ],
+    "answer": "b",
+    "hint": "低位只受低位影响，高位只受高位影响。",
+    "explanation": "平方结果的中间位同时受原键各部分影响，相邻键算出的地址会拉开距离，减少聚集。",
+    "knowledgePoint": "mid-square-why"
+  }
+]

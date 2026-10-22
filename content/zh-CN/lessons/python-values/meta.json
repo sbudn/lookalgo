@@ -1,7 +1,7 @@
 {
   "lessonId": "python-values",
   "locale": "zh-CN",
-  "title": "变量、数字与列表",
+  "title": "编程基础：变量、数字与列表（以 Python 为例）",
   "summary": "从给数据起名字开始，读懂第一段 Python 代码。",
   "estimatedMinutes": 12,
   "objectives": [
@@ -12,5 +12,5 @@
   "codeId": "python-values",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-09-19"
+  "updatedAt": "2026-10-01"
 }

@@ -1,0 +1,16 @@
+{
+  "lessonId": "divide-and-conquer",
+  "locale": "zh-CN",
+  "title": "分治法：分解、解决、合并",
+  "summary": "分解、解决、合并三步走：子问题独立又相似时，递归就是流水线。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "说出分治三步骤的分工",
+    "用分治求数组最大值"
+  ],
+  "codeLanguage": "python",
+  "codeId": "divide-and-conquer",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

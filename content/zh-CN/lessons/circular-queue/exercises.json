@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "circular-queue-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "牺牲一格的环形队列判满条件是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "(rear + 1) % SIZE == front"
+      },
+      {
+        "id": "b",
+        "text": "front == rear"
+      },
+      {
+        "id": "c",
+        "text": "rear - front == SIZE"
+      },
+      {
+        "id": "d",
+        "text": "front == 0"
+      }
+    ],
+    "answer": "a",
+    "hint": "空出一格来区分满与空。",
+    "explanation": "(rear+1)%SIZE == front 表示再入队一格就撞上 front，视为满。",
+    "knowledgePoint": "circular-full"
+  },
+  {
+    "exerciseId": "circular-queue-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "环形队列长度为 5，front = 3，下一个出队位置 (front + 1) % 5 是多少？",
+    "answer": 4,
+    "valueKind": "number",
+    "hint": "没有越过末尾就不用回绕。",
+    "explanation": "(3 + 1) % 5 = 4。",
+    "knowledgePoint": "circular-mod"
+  },
+  {
+    "exerciseId": "circular-queue-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "本课示例运行结束后输出 front = rear = 1，队列此刻处于什么状态？",
+    "options": [
+      {
+        "id": "a",
+        "text": "空队列"
+      },
+      {
+        "id": "b",
+        "text": "满队列，count = 4"
+      },
+      {
+        "id": "c",
+        "text": "发生了溢出错误"
+      },
+      {
+        "id": "d",
+        "text": "front 与 rear 被重置了"
+      }
+    ],
+    "answer": "b",
+    "hint": "两个游标相遇时，空与满长得一样，要看 count 说了什么。",
+    "explanation": "示例用 count 方案区分空满：入 1、2、3、4、5 出 1 后 count = 4 = SIZE，队列是满的。\nfront == rear 只说明游标相遇，到底是空还是满由 count 决定——这正是环形队列必须解决的核心歧义。",
+    "knowledgePoint": "circular-ambiguous"
+  }
+]

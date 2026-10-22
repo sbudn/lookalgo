@@ -1,0 +1,16 @@
+{
+  "lessonId": "binary-search-tree",
+  "locale": "zh-CN",
+  "title": "二叉查找树：查找、插入与删除",
+  "summary": "左小右大让每次比较都能排除一半可能，树因此成为会自己整理的查找结构。",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "按左小右大规则插入节点",
+    "解释查找路径为什么每次排除一部分"
+  ],
+  "codeLanguage": "python",
+  "codeId": "binary-search-tree",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

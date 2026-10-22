@@ -1,7 +1,7 @@
 {
   "lessonId": "algorithm-basics",
   "locale": "zh-CN",
-  "title": "什么是算法",
+  "title": "什么是算法（条件与表达方式）",
   "summary": "明确输入与目标，把解决问题的思路写成有限步骤。",
   "estimatedMinutes": 12,
   "objectives": [
@@ -12,5 +12,5 @@
   "codeId": "algorithm-basics",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-09-19"
+  "updatedAt": "2026-10-01"
 }

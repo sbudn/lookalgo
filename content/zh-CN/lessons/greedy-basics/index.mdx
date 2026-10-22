@@ -1,0 +1,122 @@
+## 主输入
+
+输入是一个金额 `30`(分),和一组硬币面额 `[25, 10, 5, 1]`,输出是凑出这个金额所需的**最少硬币数**:
+
+```
+凑 30 分需要硬币数： 2
+```
+
+做法:每一步都选**当前能用的最大面额**。30 分先拿 25,剩 5;5 分正好拿一枚 5。共 2 枚。这就是**贪心法**——不做全局规划,只盯眼前这一步的最优选择。
+
+## 静态步骤表
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | 把可选面额按从大到小排序 | `[25, 10, 5, 1]` |
+| 2 | 对每个面额,尽量多地使用它 | `take = amount // coin` |
+| 3 | 从金额中扣掉已用的部分 | `amount -= take × coin` |
+| 4 | 换下一个面额,直到金额归零 | 结束 |
+
+## 思想讲解
+
+贪心法的核心是**用一个"局部最优"规则,一路走到底**。它不回头、不比较多个方案、不预测未来——每一步只问:"在此刻,哪个选择看起来最好?"这带来一个巨大的好处:**快**。贪心通常只需扫一遍(`O(n)`),而枚举或动态规划可能要指数级或平方级时间。
+
+代价是**它不一定对**。贪心的正确性完全取决于"局部最优能不能累积成全局最优"——这个性质叫**贪心选择性质**。找零问题(面额 25/10/5/1)恰好满足:因为每个面额都是更小面额的整数倍(25=5×5, 10=5×2, 5=5×1),所以"先用大的"绝不会让总数变多。图 13-3 展示了这个"每步取最大"的过程,以及它为什么恰好没有浪费。
+
+<Figure chapter={13} index={3} title="贪心找零:每步取最大面额" description="凑 30 分：先取最大的 25（剩 5），再取 5（剩 0），共 2 枚；对比最优解也是 25+5，贪心恰好命中——因为面额间都是整数倍关系">
+  <svg viewBox="0 0 680 226" role="img" aria-label="贪心找零过程">
+    <text x={24} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">凑 30 分，面额 [25, 10, 5, 1]</text>
+    <g>
+      <text x={24} y={54} fill="var(--muted)" fontSize={11}>剩余金额</text>
+      <rect x={110} y={38} width={90} height={30} rx={7} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.2} />
+      <text x={155} y={58} textAnchor="middle" fill="var(--ink)" fontSize={14}>30</text>
+      <path d="M 204 53 L 250 53" stroke="var(--brand)" strokeWidth={1.5} fill="none" />
+      <rect x={254} y={38} width={90} height={30} rx={7} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.3} />
+      <text x={299} y={58} textAnchor="middle" fill="var(--ink)" fontSize={12}>取 1×25</text>
+      <path d="M 348 53 L 394 53" stroke="var(--brand)" strokeWidth={1.5} fill="none" />
+      <rect x={398} y={38} width={90} height={30} rx={7} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.2} />
+      <text x={443} y={58} textAnchor="middle" fill="var(--ink)" fontSize={14}>5</text>
+      <path d="M 492 53 L 538 53" stroke="var(--success)" strokeWidth={1.5} fill="none" />
+      <rect x={542} y={38} width={98} height={30} rx={7} fill="var(--success)" stroke="var(--success)" strokeWidth={1.3} />
+      <text x={591} y={58} textAnchor="middle" fill="#fff" fontSize={12}>取 1×5</text>
+    </g>
+    {[25, 10, 5, 1].map((coin, j) => {
+      const used = coin === 25 || coin === 5;
+      return (
+        <g key={j}>
+          <circle cx={90 + j * 150} cy={122} r={34}
+            fill={used ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={used ? "var(--accent)" : "var(--line)"} strokeWidth={used ? 1.8 : 1.1} />
+          <text x={90 + j * 150} y={128} textAnchor="middle" fill="var(--ink)" fontSize={15}>{coin}</text>
+          <text x={90 + j * 150} y={174} textAnchor="middle" fill={used ? "var(--accent)" : "var(--line)"} fontSize={11}>{used ? "用 1 枚" : "用 0 枚"}</text>
+        </g>
+      );
+    })}
+    <text x={24} y={204} fill="var(--success)" fontSize={10.5}>共 1 + 0 + 1 + 0 = 2 枚，与最优解一致——贪心在这里恰好命中了全局最优</text>
+  </svg>
+</Figure>
+
+**换成 `[25, 20, 5, 1]` 试试看凑 40**:贪心先取 25,剩 15;再取 20 不行,取 5、5、5。结果 1+0+3 = 4 枚。但最优解是 `20 + 20`——只有 2 枚!图 13-4 用这个反例说明:**面额若不再是整数倍关系,贪心就会失败**。所以用贪心前,必须**证明**贪心选择性质,或者找到反例推翻它。
+
+<Figure chapter={13} index={4} title="贪心的反例:面额 [25,20,5,1] 凑 40" description="贪心先取 25 剩 15，只能用 5+5+5，共 4 枚；而最优解 20+20 只需 2 枚——面额不再是整数倍时，局部最优无法累积成全局最优">
+  <svg viewBox="0 0 680 236" role="img" aria-label="贪心失败反例">
+    <g>
+      <text x={24} y={22} fill="var(--danger)" fontSize={12} fontWeight="bold">贪心解：25 + 5 + 5 + 5 = 40，4 枚</text>
+      {[25, 5, 5, 5].map((c, j) => (
+        <g key={j}>
+          <circle cx={60 + j * 74} cy={64} r={28} fill="var(--danger)" opacity={0.85} stroke="var(--danger)" strokeWidth={1.3} />
+          <text x={60 + j * 74} y={70} textAnchor="middle" fill="#fff" fontSize={14}>{c}</text>
+        </g>
+      ))}
+      <text x={24} y={112} fill="var(--danger)" fontSize={10.5}>第一步贪心拿 25，把 15 留成了「难凑」的零头</text>
+    </g>
+    <line x1={24} y1={130} x2={640} y2={130} stroke="var(--line)" strokeWidth={1} strokeDasharray="4 3" />
+    <g>
+      <text x={24} y={154} fill="var(--success)" fontSize={12} fontWeight="bold">最优解：20 + 20 = 40，2 枚</text>
+      {[20, 20].map((c, j) => (
+        <g key={j}>
+          <circle cx={60 + j * 90} cy={196} r={28} fill="var(--success)" stroke="var(--success)" strokeWidth={1.3} />
+          <text x={60 + j * 90} y={202} textAnchor="middle" fill="#fff" fontSize={14}>{c}</text>
+        </g>
+      ))}
+      <text x={250} y={202} fill="var(--success)" fontSize={10.5}>放弃眼前最大的 25，反而用更少的硬币凑齐</text>
+    </g>
+    <text x={24} y={232} fill="var(--muted)" fontSize={10.5}>教训：贪心的正确性需要证明；面额不满足「较大者是小者的整数倍」时，贪心可能不是最优</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+贪心法**没有通用的正确性保证**。它必须对每个具体问题单独论证,常用两种手段:
+
+**交换论证**——证明"任何最优解都能改造成包含贪心首步选择的最优解"。以 25/10/5/1 找零为例:设最优解用了 `a` 枚 25、`b` 枚 10、`c` 枚 5、`d` 枚 1。可以证明 `b ≤ 2`(三枚 10 能换成 25+5 更少)、`c ≤ 1`(两枚 5 能换成一枚 10)、`d ≤ 4`(五枚 1 能换成一枚 5)——把这些约束代入,贪心选出的就是唯一最优结构。
+
+**数学归纳**——对规模归纳,证明贪心的第一步加上对剩余子问题的贪心,构成完整最优解。
+
+两个手段都失败时,贪心就只能当**启发式**用:它给出的是一个"还不错"的解,但不保证最优。工程中很多调度问题就用贪心求近似解。
+
+## 时间与空间
+
+贪心通常只需一次线性扫描:`O(n)`(n 为选项数量),如找零只需遍历面额表。空间 O(1)。这让它比枚举(O(指数))和动态规划(O(n²) 或更高)都快得多——**这就是"偷懒"的回报**。代价是正确性风险:省下的计算量,换来的是"必须证明它对"的论证负担。
+
+## 边界情况
+
+**金额为 0**:返回 0 枚,合法。**金额无法凑出**:若面额里没有 1,某些金额可能凑不出——贪心会卡住,必须能检测"剩余金额 < 最小面额且非零"并报错。**面额未排序**:贪心依赖"先大后小",必须先排序,否则结果错。**面额含 0 或负数**:无意义,应过滤。**面额不满足整数倍关系**:如 `[25,20,5,1]`,贪心可能非最优(图 13-4 的反例)。
+
+## 对照 Python 代码
+
+`greedy_change(amount)` 遍历已排序的 `coins = [25, 10, 5, 1]`,对每个面额算 `take = amount // coin`,累加数量、扣除金额。对照运行输出:`凑 30 分需要硬币数： 2`。C 版本用同样的循环实现,并在注释里标注"当面额不满足整数倍关系时,本函数不保证最优"。
+
+<PythonCode codeId="greedy-basics" />
+
+对照输出核对:30 分为什么是 2 枚而不是 3 枚?因为 25 和 5 的面额配合刚好——这与"25 是 5 的整数倍"直接相关。如果换成不整除的面额,同一份代码就会给出次优解。
+
+## 检查一下理解
+
+先口头推演:面额 `[10, 5, 1]` 凑 27 分,贪心用几枚?它是 27 的最优解吗?再想:面额 `[10, 6, 1]` 凑 12 分,贪心的结果和最优解一样吗?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+贪心法用"每步局部最优"换取线性时间的效率,它的正确性必须针对具体问题论证(交换论证或归纳),否则可能被反例打败。贪心的野心是"一步到位",但有些问题无法靠局部决策解决——子问题会反复出现、需要整体规划。下一课讲**动态规划**:当"算过的子问题还会再遇到",就把答案存进表格,用空间换时间。

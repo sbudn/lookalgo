@@ -1,0 +1,16 @@
+{
+  "lessonId": "fibonacci-search",
+  "locale": "zh-CN",
+  "title": "斐波那契查找：黄金分割探测",
+  "summary": "用黄金分割比例切区间：比较点由斐波那契数决定，只需加减不用除法。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "用斐波那契数列确定分割点",
+    "比较斐波那契查找与二分查找"
+  ],
+  "codeLanguage": "python",
+  "codeId": "fibonacci-search",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

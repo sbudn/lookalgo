@@ -1,0 +1,16 @@
+{
+  "lessonId": "quick-sort",
+  "locale": "zh-CN",
+  "title": "快速排序：分治与分区",
+  "summary": "选一个基准做分区，让左边都不大于它、右边都不小于它，再分而治之。",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "跟踪一次分区过程",
+    "说明基准选择对性能的影响"
+  ],
+  "codeLanguage": "python",
+  "codeId": "quick-sort",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

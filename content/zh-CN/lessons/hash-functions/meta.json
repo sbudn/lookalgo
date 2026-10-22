@@ -1,0 +1,16 @@
+{
+  "lessonId": "hash-functions",
+  "locale": "zh-CN",
+  "title": "哈希函数：除留余数、平方取中与折叠",
+  "summary": "除留余数最常用；平方取中、折叠与数字分析各有适用场景：为键找到分布均匀的地址。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用除留余数法计算哈希地址",
+    "说出平方取中、折叠、数字分析法的适用场景"
+  ],
+  "codeLanguage": "python",
+  "codeId": "hash-functions",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "floyd-astar-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "Floyd 三重循环中的 k 表示什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "起点"
+      },
+      {
+        "id": "b",
+        "text": "终点"
+      },
+      {
+        "id": "c",
+        "text": "只允许经过前 k 个顶点中转"
+      },
+      {
+        "id": "d",
+        "text": "边的权值"
+      }
+    ],
+    "answer": "c",
+    "hint": "k 是逐步放开的中间点。",
+    "explanation": "每轮允许一个新顶点作为中转,逐步逼近「任意点都可靠」的全源最短路。",
+    "knowledgePoint": "floyd-k"
+  },
+  {
+    "exerciseId": "floyd-astar-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "Floyd 的三重循环对 n = 10 个顶点大约要执行多少次基本操作?",
+    "answer": 1000,
+    "valueKind": "number",
+    "hint": "n³ 的量级。",
+    "explanation": "10³ = 1000 次,这就是 Floyd 的 O(n³) 复杂度来源。",
+    "knowledgePoint": "floyd-complexity"
+  },
+  {
+    "exerciseId": "floyd-astar-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "为什么 Floyd 的三层循环必须把 k 放在最外层?",
+    "options": [
+      {
+        "id": "a",
+        "text": "只是代码风格,放在哪里结果都一样"
+      },
+      {
+        "id": "b",
+        "text": "因为第 k 轮只允许用前 k 个顶点作中转,必须一轮一轮放开"
+      },
+      {
+        "id": "c",
+        "text": "为了减少循环次数"
+      },
+      {
+        "id": "d",
+        "text": "因为矩阵是对称的"
+      }
+    ],
+    "answer": "b",
+    "hint": "k 的语义是“本轮新解锁的中间点”。",
+    "explanation": "k 在最外层才能保证第 k 轮只依赖前 k−1 轮已放开的中间点;把 k 放到内层会打乱解锁顺序,导致部分 i→k→j 组合漏更新。",
+    "knowledgePoint": "floyd-loop-order"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "lessonId": "enumeration-basics",
+  "locale": "zh-CN",
+  "title": "枚举法与质数求解",
+  "summary": "把可能的答案一个个试过去：范围可列举、验证不困难时，枚举就是好方法。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "圈定枚举范围并逐一验证",
+    "用试除法判断质数"
+  ],
+  "codeLanguage": "python",
+  "codeId": "enumeration-basics",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

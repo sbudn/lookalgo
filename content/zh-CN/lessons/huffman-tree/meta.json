@@ -1,0 +1,16 @@
+{
+  "lessonId": "huffman-tree",
+  "locale": "zh-CN",
+  "title": "哈夫曼树与哈夫曼编码",
+  "summary": "每次取出最小的两个合并：频率低的离根远、高的离根近，总编码长度最短。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "手动构建小权重的哈夫曼树",
+    "计算带权路径长度 WPL"
+  ],
+  "codeLanguage": "python",
+  "codeId": "huffman-tree",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-03"
+}

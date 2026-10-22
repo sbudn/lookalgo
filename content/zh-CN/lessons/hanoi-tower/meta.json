@@ -1,0 +1,16 @@
+{
+  "lessonId": "hanoi-tower",
+  "locale": "zh-CN",
+  "title": "汉诺塔：递归的规模之美",
+  "summary": "想移 n 层，先把上面 n-1 层挪开：一步化两步，最少步数是 2^n − 1。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "写出三柱汉诺塔的递归解法",
+    "解释步数为何是 2^n − 1"
+  ],
+  "codeLanguage": "python",
+  "codeId": "hanoi-tower",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

@@ -1,0 +1,16 @@
+{
+  "lessonId": "circular-queue",
+  "locale": "zh-CN",
+  "title": "环形队列：空间复用与判满判空",
+  "summary": "取模让下标绕圈：数组空间循环使用，判满判空要牺牲一格或另加计数。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用取模实现队列的循环复用",
+    "区分队列满与队列空的条件"
+  ],
+  "codeLanguage": "python",
+  "codeId": "circular-queue",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

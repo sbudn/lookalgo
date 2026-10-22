@@ -1,0 +1,65 @@
+[
+  {
+    "exerciseId": "quick-sort-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "对 8 个元素排序,理想情况下每次分区都均分,递归深度约是几层?",
+    "answer": 3,
+    "valueKind": "number",
+    "hint": "8 → 4 → 2 → 1。",
+    "explanation": "每次减半,8 个元素只需 log2(8) = 3 层递归。",
+    "knowledgePoint": "quick-depth"
+  },
+  {
+    "exerciseId": "quick-sort-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "一次分区完成后,基准元素处于什么状态?",
+    "options": [
+      {
+        "id": "a",
+        "text": "位于它的最终有序位置"
+      },
+      {
+        "id": "b",
+        "text": "仍在移动中"
+      },
+      {
+        "id": "c",
+        "text": "被丢弃"
+      }
+    ],
+    "answer": "a",
+    "hint": "分区就是给它定位置。",
+    "explanation": "分区后基准左侧都不大于它、右侧都不小于它,其位置即最终位置。",
+    "knowledgePoint": "pivot-final-position"
+  },
+  {
+    "exerciseId": "quick-sort-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "对已经升序的数组 [1,2,3,4,5] 用「首元素作基准」的快速排序,会出现什么情况?",
+    "options": [
+      {
+        "id": "a",
+        "text": "每次分区都均分,时间 O(n log n)"
+      },
+      {
+        "id": "b",
+        "text": "每次只切掉一个元素,退化到 O(n²)"
+      },
+      {
+        "id": "c",
+        "text": "排序结果不正确"
+      },
+      {
+        "id": "d",
+        "text": "无法完成排序"
+      }
+    ],
+    "answer": "b",
+    "hint": "首元素 1 已经是最小值,分区后右侧剩下全部元素。",
+    "explanation": "基准总落在端点,每次只锁定一个元素,递归深度达到 n,时间退化为 O(n²)——这正是工程实现要随机选基准或打乱输入的原因。",
+    "knowledgePoint": "quick-worst-case"
+  }
+]

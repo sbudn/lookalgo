@@ -1,0 +1,16 @@
+{
+  "lessonId": "encryption-basics",
+  "locale": "zh-CN",
+  "title": "加密入门：对称、非对称与 RSA 思想",
+  "summary": "对称加密一把钥匙两头用，非对称一对钥匙分公私：RSA 用大数分解的难题锁门。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "区分对称与非对称加密",
+    "用模运算理解 RSA 的加解密思想"
+  ],
+  "codeLanguage": "python",
+  "codeId": "encryption-basics",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

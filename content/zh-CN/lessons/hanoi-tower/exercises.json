@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "hanoi-tower-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "4 层汉诺塔最少需要移动多少次？",
+    "answer": 15,
+    "valueKind": "number",
+    "hint": "2^n − 1。",
+    "explanation": "2⁴ − 1 = 15 次。",
+    "knowledgePoint": "hanoi-count"
+  },
+  {
+    "exerciseId": "hanoi-tower-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "要把 n 层塔从 A 移到 C，第一步做什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "直接把最大盘移到 C"
+      },
+      {
+        "id": "b",
+        "text": "把上面 n−1 层从 A 移到 B"
+      },
+      {
+        "id": "c",
+        "text": "把上面 n−1 层从 A 移到 C"
+      },
+      {
+        "id": "d",
+        "text": "随机移动一层"
+      }
+    ],
+    "answer": "b",
+    "hint": "最大盘要先腾出位置。",
+    "explanation": "必须先把 n−1 层挪到辅助柱 B，才能移动最大盘到 C。",
+    "knowledgePoint": "hanoi-strategy"
+  },
+  {
+    "exerciseId": "hanoi-tower-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "步数递推 t(n) = 2·t(n−1) + 1 中，那个 +1 是谁贡献的？",
+    "options": [
+      {
+        "id": "a",
+        "text": "最大盘的唯一一次移动"
+      },
+      {
+        "id": "b",
+        "text": "最小盘的一次额外移动"
+      },
+      {
+        "id": "c",
+        "text": "柱子之间的空移动作"
+      },
+      {
+        "id": "d",
+        "text": "递归调用自身的开销"
+      }
+    ],
+    "answer": "a",
+    "hint": "两个子问题各占 t(n−1) 步，中间夹着谁？",
+    "explanation": "解法结构是「n−1 层让路 + 最大盘动一次 + n−1 层压上来」，两个 t(n−1) 之间夹的正是最大盘唯一的一次移动。\n它动之前 n−1 层必须在辅助柱、动之后必须压过来，这两段路缺一不可，所以 +1 既是必要的也是恰好一次的。",
+    "knowledgePoint": "hanoi-recurrence"
+  }
+]

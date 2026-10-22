@@ -1,0 +1,130 @@
+## 主输入
+
+输入是两个彼此独立的小问题：一组无序数值求最大值；一个底数一个指数求幂。前者答案是 9（序列 [3, 7, 1, 9, 4] 的最大值），后者答案是 1024（2 的 10 次方）。把它们放在同一课，是因为两者共享同一套解题框架——**分治**：把问题拆成同构的子问题，递归求解，再把子答案合并成原答案。
+
+分治不是"多此一举的递归"：求最大值可以直接一遍扫过去，求幂可以一路乘下去。分治的价值在于它把"怎么解"归结为"问题长什么样"——只要问题能拆、子答案能合，解法就自动成立。下一课的汉诺塔会展示：有些问题除了分治，几乎没有别的入口。
+
+## 静态步骤表
+
+分治的通用模板，三个动作各司其职：
+
+| 步骤 | 动作 | 求最大值中的样子 | 快速幂中的样子 |
+| --- | --- | --- | --- |
+| 1 | 分解：切成同构子问题 | 从中间切成左右两段 | 指数减半：e → e/2 |
+| 2 | 解决：递归到子问题足够小 | 单元素直接返回 | e = 0 返回 1 |
+| 3 | 合并：子答案拼成原答案 | 两边的最大值取较大者 | 平方后按奇偶补乘一次底数 |
+
+递归调用自己，直到基例（base case）挡住无限下切；然后子答案沿原路一层层合并回来。
+
+## 思想讲解
+
+分治对子问题有一条硬性要求：**同构且独立**。同构，子问题才能用同一个函数解；独立，子答案才能互不干扰地直接合并。求最大值完美满足：max(左段) 与 max(右段) 互不需要对方的信息，合并只做一次比较。图 7-1 画出了 [3, 7, 1, 9, 4] 的完整分解与合并：切到单元素后，最大值像气泡一样逐层浮上来。
+
+<Figure chapter={7} index={1} title="max_of([3,7,1,9,4])：分解下行，合并上行" description="从中间切成两段直到单元素；合并时每个内部节点取左右孩子中较大的，9 逐层浮到根">
+  <svg viewBox="0 0 680 288" role="img" aria-label="分治求最大值的递归树">
+    {[
+      { x: 340, y: 40, label: "[3,7,1,9,4]", merge: "9", parent: null },
+      { x: 180, y: 108, label: "[3,7]", merge: "7", parent: 0 },
+      { x: 500, y: 108, label: "[1,9,4]", merge: "9", parent: 0 },
+      { x: 100, y: 176, label: "[3]", merge: null, parent: 1 },
+      { x: 260, y: 176, label: "[7]", merge: null, parent: 1 },
+      { x: 420, y: 176, label: "[1]", merge: null, parent: 2 },
+      { x: 580, y: 176, label: "[9,4]", merge: "9", parent: 2 },
+      { x: 540, y: 246, label: "[9]", merge: null, parent: 6 },
+      { x: 646, y: 246, label: "[4]", merge: null, parent: 6 },
+    ].map((node, idx) => {
+      const isLeaf = node.label.length <= 3;
+      const w = isLeaf ? 44 : 108;
+      const hot = node.merge === "9";
+      return (
+        <g key={idx}>
+          {node.parent !== null ? (
+            <line x1={node.x} y1={node.y - 16} x2={[340, 180, 500, 180, 180, 500, 500, 580, 580][node.parent]} y2={[40, 108, 108, 176, 176, 176, 176, 246, 246][node.parent] + 16} stroke="var(--line)" strokeWidth={1.8} />
+          ) : null}
+          <rect x={node.x - w / 2} y={node.y - 16} width={w} height={32} rx={16}
+            fill={hot ? "var(--accent-soft)" : isLeaf ? "var(--surface)" : "var(--surface)"}
+            stroke={hot ? "var(--accent)" : "var(--brand)"} strokeWidth={hot ? 2 : 1.6} />
+          <text x={node.x} y={node.y + 5} textAnchor="middle" fill="var(--ink)" fontSize={12}>{node.label}</text>
+          {node.merge ? (
+            <text x={node.x + w / 2 + 8} y={node.y + 5} fill="var(--accent)" fontSize={12} fontWeight="bold">→ {node.merge}</text>
+          ) : null}
+        </g>
+      );
+    })}
+    <text x={340} y={282} textAnchor="middle" fill="var(--muted)" fontSize={11}>内部节点右侧的 → n 是合并结果：max(左孩子合并值, 右孩子合并值)</text>
+  </svg>
+</Figure>
+
+快速幂展示了分治的另一个红利：**复用**。朴素算法乘 10 次算 2¹⁰；分治发现 2¹⁰ = (2⁵)²，只需求一次 2⁵，平方就翻倍回指数。图 7-2 是完整的调用链：下行把指数一路对半砍到 0，上行把返回值逐层平方、奇数补乘一次底数。指数从 10 变 1024，朴素要乘一千次，分治只要多递归十层——每层一次平方，代价正比于指数的二进制位数。
+
+<Figure chapter={7} index={2} title="power(2, 10) 的调用链：下行分解，上行合并" description="指数逐层减半直到 0；回传时逐层平方、奇数层补乘底数：1 → 2 → 4 → 32 → 1024">
+  <svg viewBox="0 0 680 250" role="img" aria-label="快速幂的调用与回传链">
+    {[
+      { call: "power(2,10)", ret: "1024", formula: "32 × 32" },
+      { call: "power(2,5)", ret: "32", formula: "4 × 4 × 2" },
+      { call: "power(2,2)", ret: "4", formula: "2 × 2" },
+      { call: "power(2,1)", ret: "2", formula: "1 × 1 × 2" },
+      { call: "power(2,0)", ret: "1", formula: "基例" },
+    ].map((node, idx) => {
+      const x = 90 + idx * 128;
+      return (
+        <g key={idx}>
+          <rect x={x - 52} y={30} width={104} height={32} rx={16} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.6} />
+          <text x={x} y={51} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>{node.call}</text>
+          {idx < 4 ? (
+            <g>
+              <line x1={x + 54} y1={46} x2={x + 68} y2={46} stroke="var(--brand)" strokeWidth={1.6} />
+              <path d={`M ${x + 76} 46 l -8 -4 l 0 8 z`} fill="var(--brand)" />
+            </g>
+          ) : null}
+          <line x1={x} y1={70} x2={x} y2={136} stroke="var(--line)" strokeWidth={1.4} strokeDasharray="4 3" />
+          <rect x={x - 44} y={140} width={88} height={34} rx={8}
+            fill={idx === 0 ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={idx === 0 ? "var(--accent)" : "var(--brand)"} strokeWidth={idx === 0 ? 2 : 1.6} />
+          <text x={x} y={162} textAnchor="middle" fill="var(--ink)" fontSize={14} fontWeight="bold">{node.ret}</text>
+          <text x={x} y={196} textAnchor="middle" fill="var(--muted)" fontSize={10.5}>{node.formula}</text>
+          {idx < 4 ? (
+            <g>
+              <line x1={x + 68} y1={157} x2={x + 54} y2={157} stroke="var(--accent)" strokeWidth={1.6} strokeDasharray="5 3" />
+              <path d={`M ${x + 50} 157 l 8 -4 l 0 8 z`} fill="var(--accent)" />
+            </g>
+          ) : null}
+        </g>
+      );
+    })}
+    <text x={88} y={224} fill="var(--muted)" fontSize={10.5}>实线箭头：下行分解（指数减半）</text>
+    <text x={88} y={242} fill="var(--muted)" fontSize={10.5}>虚线箭头：上行合并（平方 + 奇数补乘底数）</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+递归算法的正确性论证就是数学归纳法：基例（单元素、指数 0）显然成立；归纳步假设子问题的答案正确，合并规则把正确的子答案变成正确的原答案——max(max(左), max(右)) 恰是整段的最大值，因为整体最大值必然落在某一半，而它就是那一半的最大值。递归的每一层都是一次"归纳假设的应用"。
+
+快速幂的反例检验最能暴露写法细节：如果合并时写成"总是补乘底数"（不管奇偶），2⁴ 会算成 power(2,2)² × 2 = 4² × 2 = 32，凭空多乘。合并规则必须精确对应分解规则：指数减半是"对折"，偶数指数恰好折齐、奇数指数多出一份底数，这份底数只能在合并时补回来——补的位置和时机都不能错。
+
+## 时间与空间
+
+max_of 每个元素都被某一次切分覆盖、每层合并做常数次比较，总工作 O(n)——和一遍线性扫描同级，但没有扫描那种"必须按顺序"的约束（分段可以并行）。快速幂每层一次平方（一次大数乘法），层数 = 指数的二进制位数，共 O(log e) 次乘法；朴素算法要 O(e) 次。空间都是递归深度：max_of 最坏 O(n)（不平衡切分），power 恒 O(log e)。
+
+## 边界情况
+
+单元素是 max_of 的基例，直接返回；**空数组没有基例保护**，本课 max_of 会下切到负长度而崩溃——入口处应显式拒绝空输入。power 的指数按约定非负：负指数需要分数结果，整数框架接不住。C 实现还要看乘法溢出：2¹⁰ 在 int 里安然无恙，但 base=3、exponent=39 时中间的 half × half 已越过 int 上限，生产代码应换更宽类型或取模运算。
+
+## 对照 Python 代码
+
+`max_of` 是图 7-1 的直译：middle = len // 2 是"从中间切"，两个切片递归，`left if left > right else right` 是合并。注意切片复制了子数组——Python 的写法图省事，工程上应传左右下标避免拷贝。`power` 是图 7-2 的直译：`exponent // 2` 下行减半，`half * half` 上行平方，`(base if exponent % 2 else 1)` 就是那个"奇数补乘"——乘 1 是它保持偶数分支不被污染的写法。C 版本用指针偏移代替切片（values + middle），合并的两行与 Python 一字不差。
+
+<PythonCode codeId="divide-and-conquer" />
+
+对照运行输出：最大值 9，2^10 = 1024。把 9 在图 7-1 的树上找一遍合并路径（9 从 [9,4] 那支浮上来，根节点 max(7, 9) 胜出），把 1024 在图 7-2 的链上找一遍平方路径——两个数都对上号，分治的三步就真正拆开了。
+
+## 检查一下理解
+
+先口头推演：max_of([2, 8]) 切在哪、合并几次？power(3, 5) 的调用链经过哪些指数、哪几层补乘了底数？为什么子问题"独立"是合并能成立的条件？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+分治三步——分解、解决、合并——把"怎么解"归结为"问题能不能拆"。求最大值展示的是最直白的形态，快速幂展示了"减半复用"的指数级收益。下一课的汉诺塔把分治推到极致：想动最大盘，上面 n−1 层必须整体让路——分解本身写进了游戏规则，步数 2ⁿ − 1 的指数爆炸与快速幂的指数收缩恰好互为镜像。

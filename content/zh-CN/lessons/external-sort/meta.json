@@ -1,0 +1,16 @@
+{
+  "lessonId": "external-sort",
+  "locale": "zh-CN",
+  "title": "外部排序：直接合并与 k-路合并",
+  "summary": "数据放不进内存就切块排序再合并：直接合并与 k-路归并，败者树让「挑最小」更快。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "说明外部排序的块内排序与多路归并两阶段",
+    "比较直接合并与 k-路归并"
+  ],
+  "codeLanguage": "python",
+  "codeId": "external-sort",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

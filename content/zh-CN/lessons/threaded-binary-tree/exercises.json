@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "threaded-binary-tree-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "线索二叉树中,标记为线索的 right 指针指向什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "右孩子"
+      },
+      {
+        "id": "b",
+        "text": "中序后继"
+      },
+      {
+        "id": "c",
+        "text": "父节点"
+      },
+      {
+        "id": "d",
+        "text": "根节点"
+      }
+    ],
+    "answer": "b",
+    "hint": "线索利用的是空指针。",
+    "explanation": "没有右孩子时,right 指向该节点的中序后继,作为遍历线索。",
+    "knowledgePoint": "thread-successor"
+  },
+  {
+    "exerciseId": "threaded-binary-tree-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "5 个节点的二叉树共有多少个空指针(可被用作线索)?",
+    "answer": 6,
+    "valueKind": "number",
+    "hint": "总指针数是 2n,非空的有 n−1 条。",
+    "explanation": "2×5 − (5−1) = 6 个空指针,正好都可以改造成线索。",
+    "knowledgePoint": "null-pointer-count"
+  },
+  {
+    "exerciseId": "threaded-binary-tree-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "与递归中序遍历(辅助空间 O(h))相比,沿着线索行走的中序遍历,辅助空间是?",
+    "options": [
+      {
+        "id": "a",
+        "text": "O(1)"
+      },
+      {
+        "id": "b",
+        "text": "O(h)"
+      },
+      {
+        "id": "c",
+        "text": "O(n)"
+      },
+      {
+        "id": "d",
+        "text": "O(n log n)"
+      }
+    ],
+    "answer": "a",
+    "hint": "线索已经把\"接下来去哪\"预先写进了树里。",
+    "explanation": "不需要栈与队列,只靠两个局部变量,辅助空间 O(1)——这正是线索化最大的卖点。",
+    "knowledgePoint": "thread-space"
+  }
+]

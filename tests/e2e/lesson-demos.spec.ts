@@ -17,7 +17,8 @@ for (const [id, demo] of Object.entries(demoCatalog)) {
     await open(page,id);
     await expect(panel(page).getByRole('heading',{name:demo.title})).toBeVisible();
     await expect(page.locator('.exercise')).toHaveCount(3);
-    await expect(page.locator('.code-block')).toBeVisible();
+    await page.locator('.code-panel:visible .code-disclosure > summary').click();
+    await expect(page.locator('.code-block:visible')).toBeVisible();
     await panel(page).screenshot({path:test.info().outputPath('mobile-demo.png'),style:'.site-header, .skip-link { visibility: hidden !important; }'});
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflow).toBe(false);
@@ -191,9 +192,12 @@ test('树模式、图双向编辑与搜索对照', async ({page}) => {
   await expect(p.getByText('访问顺序：[A, C, B, D]',{exact:true})).toBeVisible();
 });
 
-test('正式题目三种输入、提示、旧课进度与面板隔离', async ({page}) => {
+test('正式题目三种输入、提示、阅读记录与面板隔离', async ({page}) => {
   await page.goto('/zh-CN/lessons/python-values');
-  await page.getByRole('button',{name:'标记本课已完成'}).click();
+  await expect.poll(() => page.evaluate(() => {
+    const progress = JSON.parse(localStorage.getItem('algo-path:progress:v1') ?? '{}');
+    return progress.lessons?.['python-values']?.lastVisitedAt;
+  })).toBeTruthy();
   await open(page,'complexity-basics');
   const questions=page.locator('.exercise');
   await questions.nth(0).getByRole('button',{name:'查看提示'}).click();
@@ -207,14 +211,13 @@ test('正式题目三种输入、提示、旧课进度与面板隔离', async ({
   await questions.nth(2).getByLabel('先做 values[1:]').check();
   await questions.nth(2).getByRole('button',{name:'提交答案'}).click();
   await expect(questions.nth(2).getByRole('status')).toContainText('回答正确');
-  await page.getByRole('button',{name:'标记本课已完成'}).click();
   await panel(page).getByRole('button',{name:'下一次访问'}).click();
   await page.reload();
-  await expect(page.getByRole('button',{name:'已完成本课 · 点击撤销'})).toBeVisible();
+  await expect(page.getByRole('button',{name:/标记本课|撤销完成/})).toHaveCount(0);
   await expect(panel(page).getByText(/已访问 0 \/ 16/)).toBeVisible();
   const progress=await page.evaluate(() => JSON.parse(localStorage.getItem('algo-path:progress:v1')!));
-  expect(progress.lessons['python-values'].completed).toBe(true);
-  expect(progress.lessons['complexity-basics'].completed).toBe(true);
+  expect(progress.lessons['python-values'].lastVisitedAt).toBeTruthy();
+  expect(progress.lessons['complexity-basics'].completed).toBe(false);
   expect(Object.keys(progress.lessons['complexity-basics'].exercises)).toHaveLength(2);
   await open(page,'linked-list');
   await page.locator('.exercise').first().getByRole('textbox').fill('[10,15,20,30]');
@@ -267,9 +270,9 @@ test('练习分段解析、修改后清除旧判定且只在提交时计次', as
 
 test('发布统计、首尾导航及无脚本静态正文', async ({page,browser}) => {
   await page.goto('/zh-CN');
-  await expect(page.locator('.course-row')).toHaveCount(18);
-  await expect(page.getByLabel('当前课程数据')).toContainText('480 分钟');
-  await expect(page.getByLabel('当前课程数据')).toContainText('50 道');
+  await expect(page.locator('.topic-card')).toHaveCount(6);
+  await expect(page.locator('.book-meta')).toContainText('73 节课程');
+  await expect(page.getByRole('img', {name:/二分查找图解/})).toBeVisible();
   await page.goto('/zh-CN/lessons/algorithm-basics');
   await expect(page.locator('.lesson-pagination a.next')).toHaveAttribute('href','/zh-CN/lessons/complexity-basics');
   await page.goto('/zh-CN/lessons/graph-dfs');
@@ -277,6 +280,9 @@ test('发布统计、首尾导航及无脚本静态正文', async ({page,browser
   const context=await browser.newContext({javaScriptEnabled:false}); const staticPage=await context.newPage();
   await staticPage.goto('http://127.0.0.1:3011/zh-CN/lessons/graph-bfs');
   await expect(staticPage.locator('.lesson-content table')).toBeVisible();
-  await expect(staticPage.locator('.code-block')).toBeVisible();
+  await staticPage.locator('.code-panel:visible .code-disclosure > summary').click();
+  await expect(staticPage.locator('.code-block:visible')).toBeVisible();
+  await expect(staticPage.locator('.code-tabs')).toContainText('Python');
+  await expect(staticPage.locator('.code-tabs')).toContainText('C');
   await context.close();
 });

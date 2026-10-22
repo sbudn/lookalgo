@@ -1,0 +1,16 @@
+{
+  "lessonId": "collision-chaining",
+  "locale": "zh-CN",
+  "title": "链表法：桶后挂链",
+  "summary": "每个桶挂一条链：碰撞的键排进桶里，装填因子可控时查找仍近常数。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "用链表法组织碰撞的键",
+    "说明装填因子与平均查找长度"
+  ],
+  "codeLanguage": "python",
+  "codeId": "collision-chaining",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

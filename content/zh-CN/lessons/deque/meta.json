@@ -1,0 +1,16 @@
+{
+  "lessonId": "deque",
+  "locale": "zh-CN",
+  "title": "双向队列：两头都能进出",
+  "summary": "两端都能进也能出：用双向链表或数组双指针，队列成了更灵活的「双端车道」。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "在两端完成入队与出队",
+    "举出双向队列适合的问题场景"
+  ],
+  "codeLanguage": "python",
+  "codeId": "deque",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

@@ -1,0 +1,16 @@
+{
+  "lessonId": "heap-sort",
+  "locale": "zh-CN",
+  "title": "堆积排序：用堆选最大",
+  "summary": "把数组看成完全二叉树：建堆后反复取根，最大值依次落到末尾。",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "把数组下标解释成完全二叉树",
+    "描述建堆与反复取根的过程"
+  ],
+  "codeLanguage": "python",
+  "codeId": "heap-sort",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

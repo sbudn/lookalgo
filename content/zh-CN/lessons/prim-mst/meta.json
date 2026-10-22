@@ -1,0 +1,16 @@
+{
+  "lessonId": "prim-mst",
+  "locale": "zh-CN",
+  "title": "Prim 算法：逐点扩张的最小生成树",
+  "summary": "从一个点起家，每轮挑「跨过切割」的最短边拉新点入伙，直到全员入圈。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用 Prim 从起点逐步扩张生成树",
+    "比较 Prim 与 Kruskal 的扩张方式"
+  ],
+  "codeLanguage": "python",
+  "codeId": "prim-mst",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

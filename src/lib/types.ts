@@ -34,4 +34,6 @@ export type Exercise = ExerciseBase & (
   | { type: 'value'; valueKind: 'integer-array'; answer: number[] }
   | { type: 'order'; options: { id: string; text: string }[]; answer: string[] }
 );
-export type CodeExample = { code: string; html: string; anchors: Record<string, number>; file: string };
+export type CodeLanguage = 'python' | 'c' | 'cpp' | 'java' | 'csharp' | 'go' | 'javascript' | 'typescript' | 'swift' | 'dart' | 'rust' | 'kotlin' | 'ruby';
+export type CodeExampleSource = { file: string; code: string };
+export type CodeExample = { code: string; html: string; anchors: Record<string, number>; file: string; lang: CodeLanguage };

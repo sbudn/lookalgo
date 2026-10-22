@@ -1,0 +1,16 @@
+{
+  "lessonId": "greedy-basics",
+  "locale": "zh-CN",
+  "title": "贪心法：每步局部最优",
+  "summary": "每一步都选眼前最好的选项；选对标准就能到全局最优，选错标准就被反例打败。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "为问题定义贪心选择标准",
+    "通过反例认识贪心不一定全局最优"
+  ],
+  "codeLanguage": "python",
+  "codeId": "greedy-basics",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

@@ -1,0 +1,16 @@
+{
+  "lessonId": "doubly-linked-list",
+  "locale": "zh-CN",
+  "title": "双向链表：建立、插入与删除",
+  "summary": "每个节点记住前驱与后继：双向都能走，插入删除要同时照顾 prev 和 next 四条指针。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "建立双向链表并双向遍历",
+    "完成节点的双向插入与删除"
+  ],
+  "codeLanguage": "python",
+  "codeId": "doubly-linked-list",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

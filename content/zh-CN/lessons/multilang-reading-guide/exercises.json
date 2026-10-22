@@ -1,0 +1,65 @@
+[
+  {
+    "exerciseId": "multilang-reading-guide-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "某一课的标签栏里没有出现 Go 标签，最可能的原因是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "本书尚未提供这一课的 Go 实现"
+      },
+      {
+        "id": "b",
+        "text": "Go 语言不适合实现这个算法"
+      },
+      {
+        "id": "c",
+        "text": "Go 版本需要单独付费解锁"
+      }
+    ],
+    "answer": "a",
+    "hint": "标签栏的规则是\"只显示已提供的语言\"。",
+    "explanation": "标签栏只为已经提供的语言渲染标签，避免出现空标签；补齐语言只需新增代码文件。",
+    "knowledgePoint": "multilang-convention"
+  },
+  {
+    "exerciseId": "multilang-reading-guide-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "本书首批为每课提供 Python 与 C 两种实现，同一课的标签栏最多显示几个语言标签？",
+    "answer": 2,
+    "valueKind": "number",
+    "hint": "数一数首批提供的语言数。",
+    "explanation": "首批提供 Python 与 C 两种，因此最多显示 2 个标签。",
+    "knowledgePoint": "multilang-count"
+  },
+  {
+    "exerciseId": "multilang-reading-guide-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "Python 版用 counts.get(word, 0) 处理「字典里还没有这个词」，把同一逻辑翻译到 C，最对应的写法是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "先循环查找是否已有该词，命中则计数加一，未命中登记新条目"
+      },
+      {
+        "id": "b",
+        "text": "直接给这个词的计数加一，不检查是否存在"
+      },
+      {
+        "id": "c",
+        "text": "什么都不做，等运行出错再改"
+      },
+      {
+        "id": "d",
+        "text": "换一种算法，跳过计数"
+      }
+    ],
+    "answer": "a",
+    "hint": "Python 的 get 帮你做了「没有就当 0」这一步，C 需要自己写。",
+    "explanation": "get(word, 0) 一行在 C 里展开为「查找、判断、登记或加一」三步，正是图 2-2 对照清单的第一行。\n语言替你做掉的每一步，换语言后都要自己补回来——这是对照阅读的核心收获。",
+    "knowledgePoint": "multilang-mapping"
+  }
+]

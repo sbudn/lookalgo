@@ -1,0 +1,16 @@
+{
+  "lessonId": "interpolation-search",
+  "locale": "zh-CN",
+  "title": "插值查找：按分布估算探测点",
+  "summary": "均匀数据上按比例猜位置：pos = low + (target−v[low])×(high−low)/(v[high]−v[low])。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "用插值公式估算探测位置",
+    "说明分布不均时插值查找的退化"
+  ],
+  "codeLanguage": "python",
+  "codeId": "interpolation-search",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

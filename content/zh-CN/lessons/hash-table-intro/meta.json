@@ -1,0 +1,16 @@
+{
+  "lessonId": "hash-table-intro",
+  "locale": "zh-CN",
+  "title": "哈希表：用函数一步定位",
+  "summary": "键经过哈希函数变成下标，查找不用逐个比较：一步直达的代价是碰撞要处理。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "用除留余数法把键映射到桶",
+    "说明哈希查找与顺序查找的对比"
+  ],
+  "codeLanguage": "python",
+  "codeId": "hash-table-intro",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

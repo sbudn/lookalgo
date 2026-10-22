@@ -1,0 +1,150 @@
+## 主输入
+
+输入是一串带优先级的元素 (priority, item)，输出是出队顺序：每次出队取走优先级最高者，本课约定**数字越小越优先**。示例：任务 (1, 交作业)、(2, 整理笔记)、(3, 休息) 依次入队，出队顺序是交作业 → 整理笔记 → 休息；中途插入 (0, 灭火)，下一次出队立刻是灭火——再急的事也插不过它。
+
+先进先出的规则在这里被彻底打破：先来的未必先走，最重要的先走。急诊分诊、操作系统调度、定时器触发，都是这套规则。
+
+## 静态步骤表
+
+优先队列的标准底座是小根堆（父不大于子）。数组下标与完全二叉树一一对应：下标 i 的左孩子 2i+1、右孩子 2i+2、父 (i−1)/2。
+
+| 步骤 | 操作 | 动作 | 调整方向 |
+| --- | --- | --- | --- |
+| 1 | 入队 | 新元素接在数组末尾；与父比较，比父小就交换，直到不小于父或到根 | 上浮 |
+| 2 | 出队 | 取走堆顶（下标 0）；数组末元素搬到堆顶；与更小的孩子交换，直到两个孩子都不比它小或到叶 | 下沉 |
+| 3 | 看队首 | 直接读堆顶，不调整 | 无 |
+
+## 思想讲解
+
+堆的全部机关在于**位置即结构**：完全二叉树按层填进数组，不用一个指针，父子关系全靠下标算术。图 6-5 是三个任务建堆后的样子——同一堆数据的两种视图，树给人看结构，数组给机器存数据。
+
+堆序性只要求"每个父节点 ≤ 它的孩子"，不要求整体有序：兄弟之间谁大谁小无所谓，跨子树更无从谈起。这条宽松的约定换来的是惊人的效率——它恰好保证堆顶是全局最小（从任何节点沿父链一路走到根，优先级只减不增），又恰好让插入删除的调整只碰一条从叶到根（或根到叶）的路径，路径长度就是树高，log n 封顶。
+
+<Figure chapter={6} index={5} title="同一个堆的两种视图：完全二叉树与数组" description="三个任务建堆后：树里父小于子，堆顶 (1, 交作业) 是全局最小；数组下标 0 存根，i 的孩子是 2i+1 与 2i+2">
+  <svg viewBox="0 0 680 252" role="img" aria-label="堆的树形与数组双视图">
+    <g>
+      <text x={180} y={26} textAnchor="middle" fill="var(--brand)" fontSize={13} fontWeight="bold">树视图：父不大于子</text>
+      <line x1={170} y1={64} x2={92} y2={128} stroke="var(--line)" strokeWidth={2} />
+      <line x1={170} y1={64} x2={248} y2={128} stroke="var(--line)" strokeWidth={2} />
+      <rect x={128} y={44} width={84} height={34} rx={17} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={2} />
+      <text x={170} y={66} textAnchor="middle" fill="var(--ink)" fontSize={12} fontWeight="bold">1 交作业</text>
+      <rect x={50} y={112} width={84} height={34} rx={17} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.6} />
+      <text x={92} y={134} textAnchor="middle" fill="var(--ink)" fontSize={12}>2 整理笔记</text>
+      <rect x={206} y={112} width={84} height={34} rx={17} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.6} />
+      <text x={248} y={134} textAnchor="middle" fill="var(--ink)" fontSize={12}>3 休息</text>
+      <text x={170} y={182} textAnchor="middle" fill="var(--accent)" fontSize={11} fontWeight="bold">堆顶 = 全局最小</text>
+      <line x1={170} y1={196} x2={170} y2={216} stroke="var(--muted)" strokeWidth={1.2} strokeDasharray="3 3" />
+      <text x={170} y={234} textAnchor="middle" fill="var(--muted)" fontSize={11}>i = 0</text>
+    </g>
+    <g>
+      <text x={500} y={26} textAnchor="middle" fill="var(--brand)" fontSize={13} fontWeight="bold">数组视图：下标即层次</text>
+      {[
+        { v: "1 交作业", i: 0, hot: true },
+        { v: "2 整理笔记", i: 1, hot: false },
+        { v: "3 休息", i: 2, hot: false },
+      ].map((cell, idx) => {
+        const y = 44 + idx * 58;
+        return (
+          <g key={idx}>
+            <rect x={396} y={y} width={136} height={36} rx={6}
+              fill={cell.hot ? "var(--accent-soft)" : "var(--surface)"}
+              stroke={cell.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={cell.hot ? 2 : 1.6} />
+            <text x={464} y={y + 23} textAnchor="middle" fill="var(--ink)" fontSize={12} fontWeight={cell.hot ? "bold" : "normal"}>{cell.v}</text>
+            <text x={548} y={y + 23} fill="var(--muted)" fontSize={11}>下标 {cell.i}</text>
+            {cell.hot ? <text x={396} y={y - 6} fill="var(--accent)" fontSize={10.5} fontWeight="bold">堆顶（最小）</text> : null}
+          </g>
+        );
+      })}
+      <text x={396} y={228} fill="var(--muted)" fontSize={11}>左孩子 2i+1、右孩子 2i+2、父 (i−1)/2</text>
+    </g>
+    <g>
+      <path d="M 264 129 C 320 129, 340 90, 392 70" fill="none" stroke="var(--line)" strokeWidth={1.2} strokeDasharray="4 3" />
+      <path d="M 252 129 C 330 129, 350 148, 392 160" fill="none" stroke="var(--line)" strokeWidth={1.2} strokeDasharray="4 3" />
+    </g>
+  </svg>
+</Figure>
+
+图 6-6 跟踪 (0, 灭火) 的插队全程：新元素先老老实实排在数组末尾（下标 3），然后开始上浮——比父小就交换，两步之后坐上堆顶。紧急任务不是被"优先放入"的，而是放进普通位置后靠自己一路上浮到顶；这正是堆的入队为什么只需 O(log n)：它不排序整个数组，只修一条路径。
+
+<Figure chapter={6} index={6} title="(0, 灭火) 的插队：两步上浮到堆顶" description="新元素放数组尾，比父 (2, 整理笔记) 小则交换，再比根 (1, 交作业) 小则再交换；两步到达堆顶">
+  <svg viewBox="0 0 680 244" role="img" aria-label="插入元素上浮调整的三个快照">
+    {[
+      {
+        title: "① 新元素放数组尾",
+        nodes: { root: { v: "1 交作业", hot: false }, l: { v: "2 整理笔记", hot: false }, r: { v: "3 休息", hot: false }, ll: { v: "0 灭火", hot: true } },
+        note: "下标 3，先当普通新兵",
+      },
+      {
+        title: "② 0 < 父 2：交换一次",
+        nodes: { root: { v: "1 交作业", hot: false }, l: { v: "0 灭火", hot: true }, r: { v: "3 休息", hot: false }, ll: { v: "2 整理笔记", hot: false } },
+        note: "上浮到下标 1，整理笔记落到 3",
+      },
+      {
+        title: "③ 0 < 根 1：再交换，到顶",
+        nodes: { root: { v: "0 灭火", hot: true }, l: { v: "1 交作业", hot: false }, r: { v: "3 休息", hot: false }, ll: { v: "2 整理笔记", hot: false } },
+        note: "两次交换，灭火成为堆顶",
+      },
+    ].map((snap, idx) => {
+      const cx = 18 + idx * 222 + 101;
+      const n = snap.nodes;
+      return (
+        <g key={idx}>
+          <text x={cx} y={24} textAnchor="middle" fill="var(--brand)" fontSize={12.5} fontWeight="bold">{snap.title}</text>
+          <line x1={cx} y1={58} x2={cx - 80} y2={118} stroke="var(--line)" strokeWidth={1.8} />
+          <line x1={cx} y1={58} x2={cx + 80} y2={118} stroke="var(--line)" strokeWidth={1.8} />
+          <line x1={cx - 80} y1={132} x2={cx - 120} y2={192} stroke="var(--line)" strokeWidth={1.8} />
+          <rect x={cx - 42} y={42} width={84} height={32} rx={16}
+            fill={n.root.hot ? "var(--accent-soft)" : "var(--surface)"} stroke={n.root.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.root.hot ? 2 : 1.6} />
+          <text x={cx} y={63} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.root.hot ? "bold" : "normal"}>{n.root.v}</text>
+          <rect x={cx - 122} y={102} width={84} height={32} rx={16}
+            fill={n.l.hot ? "var(--accent-soft)" : "var(--surface)"} stroke={n.l.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.l.hot ? 2 : 1.6} />
+          <text x={cx - 80} y={123} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.l.hot ? "bold" : "normal"}>{n.l.v}</text>
+          <rect x={cx + 38} y={102} width={84} height={32} rx={16}
+            fill={n.r.hot ? "var(--accent-soft)" : "var(--surface)"} stroke={n.r.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.r.hot ? 2 : 1.6} />
+          <text x={cx + 80} y={123} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.r.hot ? "bold" : "normal"}>{n.r.v}</text>
+          <rect x={cx - 162} y={176} width={84} height={32} rx={16}
+            fill={n.ll.hot ? "var(--accent-soft)" : "var(--surface)"} stroke={n.ll.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.ll.hot ? 2 : 1.6} />
+          <text x={cx - 120} y={197} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.ll.hot ? "bold" : "normal"}>{n.ll.v}</text>
+          <text x={cx} y={228} textAnchor="middle" fill="var(--muted)" fontSize={11}>{snap.note}</text>
+        </g>
+      );
+    })}
+    <text x={340} y={244} textAnchor="middle" fill="var(--muted)" fontSize={11}>上浮只碰一条从叶到根的路径：树高几层，最多交换几次</text>
+  </svg>
+</Figure>
+
+出队的下沉是同一条路径的镜像：堆顶离开后，数组末元素临时看家，一路与更小的孩子交换下坠，直到压住两个孩子。上浮修"新来的太小"，下沉修"看家的太大"，两次调整都是局部手术，不动整棵树的其余部分。
+
+## 正确性
+
+不变式是堆序性：**每个父节点的优先级 ≤ 它的孩子**。上浮只在"子比父小"这一处违反发生交换：交换后该处恢复，且不产生新违反——新元素顶替了原父的位置，而原父当年能坐在那里，说明它不小于自己的父，新元素比原父还小，更满足。下沉对称：看家元素与更小的孩子交换后，新父不大于留在原位的另一个孩子，也不大于换下去的那个。
+
+堆顶正确性：任取节点 x，沿父链走到根，堆序性保证这条链上优先级一路不增，故根 ≤ x。x 任意，根就是全局最小。出队取走根、让尾元素下沉，等价于"删根后重建堆序"——不变式先被打破一处，再被一次下沉修好，归纳成立。
+
+## 时间与空间
+
+入队出队都只沿一条根叶路径调整，最坏 O(log n)——完全二叉树的树高是 ⌊log₂ n⌋ + 1。看队首 O(1)。heapify 建堆是 O(n) 而不是想当然的 O(n log n)：自底向上逐层下沉，一半的节点是叶子（下沉 0 步），四分之三的节点离底不超过一层，每层节点数减半而下沉距离加一，级数 Σ (h/2^h) 收敛到常数倍。
+
+对比三种底座：无序数组入队 O(1)、出队 O(n)（扫全数组找最小）；有序数组入队 O(n)（找位插入）、出队 O(1)；堆两头都是 O(log n)。优先队列的生命线是"高频地进出"，堆是那个两头不吃亏的选择。
+
+## 边界情况
+
+空堆上 heappop 抛 IndexError，先判空再出队。相同优先级的行为最值得警惕：Python 元组逐项比较，(1, "a") 与 (1, "b") 比完第一项会继续比第二项——字符串能比，顺序就由字典序决定；若第二项是不支持 < 的对象则直接 TypeError。工程解法是插队时带序列号：(priority, seq, item)，seq 唯一且递增，同优先级时先到先出，第二项永远比不出对象比较。C 版本用结构体加显式比较函数，比较规则完全自控，没有这类暗礁。
+
+## 对照 Python 代码
+
+`heapify` 把乱序 tasks 原地建堆，O(n)；元组比较先看第一项，所以 (1, 交作业) 压过 (2, 整理笔记)。`heappop` 三连弹出得交作业 → 整理笔记 → 休息，每次弹出的都是当前堆顶——堆顶在每次下沉后自动换人。`heappush(tasks, (0, "灭火"))` 是图 6-6 的上浮全程，随后的 heappop 立刻取走灭火。C 版本把这两趟调整手写成 sift_up 与 sift_down，main 里自底向建堆再逐个弹出，输出与 heapq 逐一对齐。
+
+<PythonCode codeId="priority-queue" />
+
+对照运行输出：按优先级出队 ['交作业', '整理笔记', '休息']；插入最高优先级后出队灭火。把图 6-6 的两次交换在纸上重演一遍，再看一眼数组：0 到顶、1 落到它的左孩子位置——位置换了，堆序性始终没破。
+
+## 检查一下理解
+
+先口头推演：为什么堆只保证堆顶最小，却不保证数组整体有序？(0, 灭火) 上浮到顶共交换几次、各与谁交换？heapify 为什么是 O(n) 而不是 O(n log n)？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+优先队列把"谁先出队"的规则从位置改成了优先级，堆用一棵藏在数组里的隐式树，让"取最重要的"降到 O(log n)。至此线性结构四件套——栈、队列、双端、优先——集齐：它们都在回答同一个问题的不同侧面：下一个被服务的元素是谁。下一模块换赛道：函数调用自己。递归的每一层调用都会压进调用栈——栈将以系统级的身份回归。

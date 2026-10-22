@@ -1,0 +1,133 @@
+## 主输入
+
+输入是带权无向图的边表:(A,B,1)、(B,C,2)、(A,C,3)、(C,D,4)。输出是使四个顶点连通、且总权值最小的边集:[(A,B,1), (B,C,2), (C,D,4)],总权值 7。注意权值 3 的边 (A,C) 被跳过了——它是三条便宜边已经连通 A、B、C 之后,那条多余的、只会成环的边。
+
+上一课只要求"连通",边无轻无重;本课给每条边标上成本,要求总成本最小——这就是**最小生成树**(Minimum Spanning Tree, MST)。
+
+## 静态步骤表
+
+Kruskal 的路线是"从最便宜的边开始,能加就加,成环就扔":
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | 把所有边按权值从小到大排序 | 贪心的入口 |
+| 2 | 依次考察每条边 (u, v, w) | 从最便宜的入手 |
+| 3 | 查 u、v 是否已在同一个连通分量(并查集 find) | 同根则加边必成环 |
+| 4 | 不同分量:选中这条边,合并两个分量 | 并查集 union |
+| 5 | 同一分量:跳过这条边 | 成环,丢弃 |
+| 6 | 选够 n−1 条边即停 | 树已长成 |
+
+## 思想讲解
+
+**贪心的胆子来自"割"论证**。Kruskal 每一步都挑当前最便宜又不致环的边,凭什么保证全局最优?关键的**割性质**:把顶点任意分成两组,跨越这两组的最小权边,一定属于某棵最小生成树。Kruskal 每次选中的边,恰恰是"已选点集"与"未选点集"之间最便宜的跨界边(因为已按权值排过序,前面更便宜的要么已在集合内、要么被跳过)——于是每一条都不可能被更优方案替换。
+
+**并查集管住"会不会成环"**。判断一条边能否加入,等价于问:它的两个端点是否已经连通?并查集用一棵"父指针森林"回答这个问题——find 顺着父指针爬到根,同根即同类。union 则把一棵根的父指针接到另一棵上。图 9-1 是并查集在 Kruskal 里的四次判决:前两条边合并不同分量、被选中;第三条 (A,C) 两端已同根、被跳过;第四条 (C,D) 又跨分量、被选中。
+
+<Figure chapter={9} index={1} title="Kruskal 逐边判决(按权值升序)" description="依次考察 (A,B,1)→(B,C,2)→(A,C,3)→(C,D,4):前两条与第四条选中,权值 3 的边因两端已同属一个分量被跳过">
+  <svg viewBox="0 0 680 262" role="img" aria-label="Kruskal 逐边判决过程">
+    <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">按权值排序后的四条边,逐条判决</text>
+    {[
+      { edge: "(A,B,1)", find: "find(A)=A, find(B)=B", verdict: "不同根 → 选中,union(A,B)", ok: true },
+      { edge: "(B,C,2)", find: "find(B)=A, find(C)=C", verdict: "不同根 → 选中,union(A,C)", ok: true },
+      { edge: "(A,C,3)", find: "find(A)=A, find(C)=A", verdict: "同根 → 成环,跳过", ok: false },
+      { edge: "(C,D,4)", find: "find(C)=A, find(D)=D", verdict: "不同根 → 选中,union(A,D)", ok: true },
+    ].map((s, i) => {
+      const y = 38 + i * 48;
+      return (
+        <g key={i}>
+          <rect x={24} y={y} width={632} height={40} rx={8}
+            fill={s.ok ? "var(--accent-soft)" : "var(--surface-muted)"}
+            stroke={s.ok ? "var(--accent)" : "var(--line)"} strokeWidth={s.ok ? 1.7 : 1.1} />
+          <text x={40} y={y + 25} fill="var(--ink)" fontSize={13} fontWeight="bold" fontFamily="monospace">{s.edge}</text>
+          <text x={148} y={y + 25} fill="var(--muted)" fontSize={11} fontFamily="monospace">{s.find}</text>
+          <text x={378} y={y + 25} fill={s.ok ? "var(--accent)" : "var(--danger)"} fontSize={11.5} fontWeight={s.ok ? "bold" : "normal"}>{s.verdict}</text>
+        </g>
+      );
+    })}
+    <text x={24} y={248} fill="var(--muted)" fontSize={10.5}>选满 n−1 = 3 条边即停;总权值 1 + 2 + 4 = 7</text>
+  </svg>
+</Figure>
+
+图 9-2 把四次判决背后的父指针森林画出来:union 挂的是根而不是端点;没有路径压缩时,森林会一路退化成链——这正是"边界情况"里要给 C 版本防的事。
+
+<Figure chapter={9} index={2} title="并查集森林:父指针的四次变化" description="高亮的是各连通分量的根:①初始各自为根;②parent[A]=B;③parent[B]=C,开始成链;④(A,C) 两端同根被跳过,再选 (C,D,4) 后 parent[C]=D——森林退化成一条四节点的链">
+  <svg viewBox="0 0 680 244" role="img" aria-label="并查集父指针森林的四次变化">
+    {[
+      { t: "① 初始:各自为根", links: [], roots: ["A", "B", "C", "D"], skip: false, note1: "4 个连通分量", note2: "find 一步到根" },
+      { t: "② 选中 (A,B,1)", links: [["A", "B"]], roots: ["B"], skip: false, note1: "parent[A] = B", note2: "分量 {A,B}" },
+      { t: "③ 选中 (B,C,2)", links: [["A", "B"], ["B", "C"]], roots: ["C"], skip: false, note1: "parent[B] = C:开始成链", note2: "分量 {A,B,C}" },
+      { t: "④ 跳过 (A,C,3)", links: [["A", "B"], ["B", "C"], ["C", "D"]], roots: ["D"], skip: true, note1: "find(A) 爬到 C:同根", note2: "再选 (C,D,4):链长 4" },
+    ].map((p, i) => {
+      const x0 = 20 + i * 166;
+      const xs = { A: 22, B: 58, C: 94, D: 130 };
+      return (
+        <g key={i}>
+          <text x={x0 + 75} y={24} textAnchor="middle" fill="var(--brand)" fontSize={12} fontWeight="bold">{p.t}</text>
+          {p.links.map(([from, to], j) => {
+            const fx = x0 + xs[from], tx = x0 + xs[to];
+            return (
+              <g key={j}>
+                <path d={`M ${fx} 79 C ${fx + 5} 56, ${tx - 5} 56, ${tx} 79`} fill="none" stroke="var(--brand)" strokeWidth={1.5} />
+                <path d={`M ${tx} 85 l -4.5 -8 l 9 0 z`} fill="var(--brand)" />
+              </g>
+            );
+          })}
+          {p.skip ? (
+            <g>
+              <path d={`M ${x0 + 22} 106 C ${x0 + 34} 128, ${x0 + 82} 128, ${x0 + 94} 106`} fill="none" stroke="var(--danger)" strokeWidth={1.4} strokeDasharray="4 3" />
+              <text x={x0 + 58} y={140} textAnchor="middle" fill="var(--danger)" fontSize={11} fontWeight="bold">✗ 同根</text>
+            </g>
+          ) : null}
+          {["A", "B", "C", "D"].map((v, j) => {
+            const isRoot = p.roots.includes(v);
+            return (
+              <g key={j}>
+                <circle cx={x0 + xs[v]} cy={92} r={13} fill={isRoot ? "var(--accent-soft)" : "var(--surface)"} stroke={isRoot ? "var(--accent)" : "var(--brand)"} strokeWidth={isRoot ? 1.8 : 1.4} />
+                <text x={x0 + xs[v]} y={96.5} textAnchor="middle" fill="var(--ink)" fontSize={12} fontWeight={isRoot ? "bold" : "normal"}>{v}</text>
+              </g>
+            );
+          })}
+          <text x={x0 + 75} y={p.skip ? 162 : 148} textAnchor="middle" fill="var(--muted)" fontSize={10.5}>{p.note1}</text>
+          <text x={x0 + 75} y={p.skip ? 180 : 166} textAnchor="middle" fill="var(--muted)" fontSize={10.5}>{p.note2}</text>
+        </g>
+      );
+    })}
+    <text x={340} y={210} textAnchor="middle" fill="var(--muted)" fontSize={10.5}>find 沿父指针爬到根,同根即同分量;链状退化正是"边界情况"里路径压缩要防的事</text>
+  </svg>
+</Figure>
+
+**与 Prim 的分工**。Kruskal 是"**边**视角":全局按权值扫一遍,靠并查集守环,适合稀疏图(边不多)。下一课的 Prim 是"**点**视角":从一棵苗往外长,每次拉进离树最近的顶点,适合稠密图。两条路线都能得到最小生成树,只是处理顺序相反——一个挑边,一个长点。
+
+## 正确性
+
+**割性质(贪心正确性的核心)**:把顶点集分成 S 与 V−S,设在所有跨越两组的边中 (u,v,w) 权值最小。任取一棵最小生成树 T,若 T 不含 (u,v),则 T 中 u 到 v 的唯一路径上必有一条跨越 S/V−S 的边 (x,y);把 (x,y) 换成 (u,v) 仍是生成树,而总权值不增。故存在一棵含 (u,v) 的最小生成树——Kruskal 选中它不会走错。
+
+**循环不变式**:每轮之后,已选边集是某棵最小生成树的子集,且不含环。初始为空集,平凡成立;每选一条边,由割性质可将其扩充为某棵 MST 的子集;跳过成环的边不破坏不变式。选满 n−1 条时,子集本身已是生成树,且属于某棵 MST,故它就是 MST。
+
+反例检验:若不排序、随便选边,可能先选中一条贵边堵住便宜边的通路,总权变大;若不做成环检查,四点五边会全被收下,不再是树。
+
+## 时间与空间
+
+排序是瓶颈:O(E log E)。并查集一次 find 近似 O(α(V))(α 是增长极慢的反阿克曼函数,实际接近常数)。总时间 O(E log E),空间 O(V+E) 存边表与并查集。稀疏图(E ≈ V)时接近线性,这正是 Kruskal 的舒适区。
+
+## 边界情况
+
+图不连通:扫描完所有边也选不满 n−1 条,输出的是最小生成森林;应显式报告"不连通"。权值相同:排序结果不同会得到不同的 MST,但总权值相同——MST 不唯一。自环:两端同点,find 必然同根,天然被跳过,不必特判。C 版本要固定边数组容量,并给并查集做路径压缩防链状退化。
+
+## 对照 Python 代码
+
+sorted(..., key=lambda e: e[2]) 完成按权值排序;find 沿 parent 指针爬到根;主循环把"同根则跳过、异根则合并"写成四行。注意 parent[ra] = rb 的写法——把 ra 挂到 rb 下面,合并的是根而非端点。对照运行输出:Kruskal 选边 [(A,B,1), (B,C,2), (C,D,4)],总权值 7。C 版本手写排序与 find/union,结构对应。
+
+<PythonCode codeId="kruskal-mst" />
+
+对照输出核对:权值 3 的边确实不在结果里——它对应图 9-1 的第三次判决。
+
+## 检查一下理解
+
+先口头推演:若把 (C,D,4) 换成 (C,D,9),结果变不变?若边表里再加一条 (A,D,5),会选中它吗?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+Kruskal 用"排序 + 并查集"把最小生成树拆成两件成熟工具的组合,贪心在割性质的担保下稳稳命中全局最优。下一课换到点的视角,看 Prim 怎样从一颗种子出发,靠"离树最近"的规则把整张图长成一棵最小生成树。

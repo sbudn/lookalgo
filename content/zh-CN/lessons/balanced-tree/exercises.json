@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "balanced-tree-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "某节点左子树高度为 3、右子树高度为 1,它的平衡因子(左 − 右)是多少?",
+    "answer": 2,
+    "valueKind": "number",
+    "hint": "平衡因子 = 左子树高 − 右子树高。",
+    "explanation": "3 − 1 = 2,绝对值超过 1,已经失衡。",
+    "knowledgePoint": "balance-factor"
+  },
+  {
+    "exerciseId": "balanced-tree-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "在右子树的右子树上插入导致失衡(RR 型),应该怎么处理?",
+    "options": [
+      {
+        "id": "a",
+        "text": "右旋"
+      },
+      {
+        "id": "b",
+        "text": "左旋"
+      },
+      {
+        "id": "c",
+        "text": "先左旋后右旋"
+      },
+      {
+        "id": "d",
+        "text": "先右旋后左旋"
+      }
+    ],
+    "answer": "b",
+    "hint": "哪边重就往反方向转。",
+    "explanation": "RR 型失衡向右倾斜,对失衡节点做一次左旋即可恢复平衡。",
+    "knowledgePoint": "rr-rotation"
+  },
+  {
+    "exerciseId": "balanced-tree-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "为什么二叉查找树经过一次旋转后,中序遍历的结果不变?",
+    "options": [
+      {
+        "id": "a",
+        "text": "旋转会重新排序所有节点"
+      },
+      {
+        "id": "b",
+        "text": "旋转只改变节点的父子装配,不改变节点之间的左右相对次序"
+      },
+      {
+        "id": "c",
+        "text": "旋转只对叶子节点生效"
+      },
+      {
+        "id": "d",
+        "text": "旋转会删除失衡节点"
+      }
+    ],
+    "answer": "b",
+    "hint": "比较旋转前后各节点在中序里的相对位置。",
+    "explanation": "以右旋为例,旋转前后的中序都是“左子树、x、B、y、右子树”,节点集合与相对次序逐字相同,只是树变矮了。",
+    "knowledgePoint": "rotation-inorder"
+  }
+]

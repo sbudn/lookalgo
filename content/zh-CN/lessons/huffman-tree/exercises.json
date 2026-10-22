@@ -1,0 +1,55 @@
+[
+  {
+    "exerciseId": "huffman-tree-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "用权重 {1, 2, 3} 构建哈夫曼树,带权路径长度 WPL 是多少?",
+    "answer": 9,
+    "valueKind": "number",
+    "hint": "先合并 1 和 2,再把 3 与 3 合并。",
+    "explanation": "WPL = (1+2)×2 + 3×1 = 9。",
+    "knowledgePoint": "huffman-wpl"
+  },
+  {
+    "exerciseId": "huffman-tree-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "哈夫曼树中为什么没有度为 1 的节点?",
+    "options": [
+      {
+        "id": "a",
+        "text": "构建时总是两个两个合并"
+      },
+      {
+        "id": "b",
+        "text": "每个节点都有两个孩子"
+      },
+      {
+        "id": "c",
+        "text": "权重都是偶数"
+      },
+      {
+        "id": "d",
+        "text": "叶子不能有孩子"
+      }
+    ],
+    "answer": "a",
+    "hint": "回顾每一步合并的对象。",
+    "explanation": "每次都取两个最小节点合并成一个新节点,所以内部节点度数都是 2。",
+    "knowledgePoint": "huffman-shape"
+  },
+  {
+    "exerciseId": "huffman-tree-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "对权重 {4, 5, 6, 7} 构建哈夫曼树,先合并哪两个节点?请按“较小权值在前”的顺序写出这两个数。",
+    "answer": [
+      4,
+      5
+    ],
+    "valueKind": "integer-array",
+    "hint": "每一步都取当前森林里最小的两棵树。",
+    "explanation": "初始森林 {4, 5, 6, 7},最小的两个是 4 和 5,先合并成 9;森林变为 {6, 7, 9},此后取 6、7 合并成 13,最后 9 与 13 合并成 22。",
+    "knowledgePoint": "huffman-greedy-step"
+  }
+]

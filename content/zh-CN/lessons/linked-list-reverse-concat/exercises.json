@@ -1,0 +1,74 @@
+[
+  {
+    "exerciseId": "linked-list-reverse-concat-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "链表 1→2→3→4 就地反转后，从头到尾的元素依次是什么？",
+    "answer": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "valueKind": "integer-array",
+    "hint": "每个节点的 next 掉头指向前面。",
+    "explanation": "反转后原尾变新头，序列整体倒置。",
+    "knowledgePoint": "reverse"
+  },
+  {
+    "exerciseId": "linked-list-reverse-concat-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "就地反转时，每一步先保存 current.next 的原因是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "让代码更长"
+      },
+      {
+        "id": "b",
+        "text": "防止掉头后丢失后续节点"
+      },
+      {
+        "id": "c",
+        "text": "Python 语法要求"
+      },
+      {
+        "id": "d",
+        "text": "提高运行速度"
+      }
+    ],
+    "answer": "b",
+    "hint": "掉头会覆盖 next。",
+    "explanation": "current.next 被改成指向前驱后，若不先保存就找不到原来的后继了。",
+    "knowledgePoint": "reverse-safety"
+  },
+  {
+    "exerciseId": "linked-list-reverse-concat-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "串接函数 concat(a, b) 在 a 是空链表时应该怎么做？",
+    "options": [
+      {
+        "id": "a",
+        "text": "直接返回 b：空链的尾不存在，b 本身就是结果"
+      },
+      {
+        "id": "b",
+        "text": "返回空链表：a 是空的，串接结果也算空"
+      },
+      {
+        "id": "c",
+        "text": "新建一个节点再挂 b"
+      },
+      {
+        "id": "d",
+        "text": "把 b 反转后返回"
+      }
+    ],
+    "answer": "a",
+    "hint": "空链没有尾节点，走尾循环一次都不会执行。",
+    "explanation": "a 为 NULL 时没有「尾」可指，b 原样就是串接结果，直接返回 b。\n若不检查直接对 a 走尾，第一次解引用 NULL 就会崩溃——退化情形要放在定位之前处理。",
+    "knowledgePoint": "concat-empty"
+  }
+]

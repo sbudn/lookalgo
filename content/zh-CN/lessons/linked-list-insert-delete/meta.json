@@ -1,0 +1,16 @@
+{
+  "lessonId": "linked-list-insert-delete",
+  "locale": "zh-CN",
+  "title": "单向链表：插入与删除",
+  "summary": "插入与删除只改两条指针；画对「先接后断」的顺序，就不会断链丢节点。",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "在头、中、尾三个位置正确插入节点",
+    "删除节点并接回后继避免断链"
+  ],
+  "codeLanguage": "python",
+  "codeId": "linked-list-insert-delete",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

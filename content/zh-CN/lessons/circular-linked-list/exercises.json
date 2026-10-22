@@ -1,0 +1,57 @@
+[
+  {
+    "exerciseId": "circular-linked-list-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "遍历环形链表时的停止条件是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "下一个节点为 None"
+      },
+      {
+        "id": "b",
+        "text": "回到出发时的节点"
+      },
+      {
+        "id": "c",
+        "text": "走了 n 步必须停"
+      },
+      {
+        "id": "d",
+        "text": "遇到最大值"
+      }
+    ],
+    "answer": "b",
+    "hint": "环里没有 None。",
+    "explanation": "环形链表首尾相接，遍历以「回到起点」作为结束标志。",
+    "knowledgePoint": "circular-stop"
+  },
+  {
+    "exerciseId": "circular-linked-list-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "环 1→2→3→1→… 从节点 3 出发移动 7 步后，所在节点的值是多少？",
+    "answer": 1,
+    "valueKind": "number",
+    "hint": "每 3 步绕一圈。",
+    "explanation": "7 = 3 + 3 + 1，绕两圈再多走一步，从 3 走到 1。",
+    "knowledgePoint": "circular-counting"
+  },
+  {
+    "exerciseId": "circular-linked-list-03",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "integer-array",
+    "prompt": "环 1→2→3→1 在节点 1 之后插入 9 后，从 1 出发走一圈的元素依次是？（按顺序写出）",
+    "answer": [
+      1,
+      9,
+      2,
+      3
+    ],
+    "hint": "先接后断：9 握住 2，1 改指 9，环仍闭合。",
+    "explanation": "s.next = p.next 再 p.next = s 后，从 1 出发的遍历是 1 → 9 → 2 → 3，回到 1 停止，得 [1, 9, 2, 3]。\n指针接法与单向链表完全相同，环只是让 3 的 next 指回 1。",
+    "knowledgePoint": "circular-insert"
+  }
+]

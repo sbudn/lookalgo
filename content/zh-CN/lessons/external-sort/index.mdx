@@ -1,0 +1,144 @@
+## 主输入
+
+输入是三个**有序段**:[1, 5, 9]、[2, 6, 10]、[3, 7, 11]——它们可以来自三个已经排好序的数据块。输出是把它们合并成一个全局有序序列 [1, 2, 3, 5, 6, 7, 9, 10, 11],并且给出两种做法:k 路归并(一次合并三段)与两两归并(先合并两段,再与第三段合)。
+
+前面所有排序都假设数据能一次性放进内存。可现实里常见 100 GB 的日志、几百亿条记录——内存只有几个 GB,一次读不完。本课讲的**外部排序**处理的就是这种"数据比内存大"的场景,核心思路只有一句话:让数据分成多次小规模作业,再把小规模的结果合并。
+
+## 静态步骤表
+
+外部排序分两大阶段:
+
+| 阶段 | 步骤 | 说明 |
+| --- | --- | --- |
+| 生成顺串 | 1. 分块读入内存(每块大小 ≤ 可用内存) | 例如每块 1 GB |
+| 生成顺串 | 2. 块内用内存排序算法排好 | 用任意内部排序,如快排 |
+| 生成顺串 | 3. 排好的块写回磁盘,形成一个"顺串" | 磁盘上得到若干有序段 |
+| 多路归并 | 4. 把所有顺串一起做 k 路归并 | 每次从 k 个段首挑最小值输出 |
+| 多路归并 | 5. 顺串数量还是太多时分多趟归并 | 每趟把 k 个合成 1 个,直到只剩一个 |
+
+## 思想讲解
+
+**块内排序 + 段间归并**。第一阶段把大问题切成"能装进内存的小问题",每个小块排好序;第二阶段把这些有序段合并成全局有序。整个过程只要求"两路有序序列能合并成一路有序",不要求任何新算法——它复用前面的内部排序与归并思想。图 10-1 展示三段归并:三个有序段各有一个队首指针,每轮比较三个候选,最小值输出并让该段指针前移。
+
+<Figure chapter={10} index={1} title="三路归并:每轮从三个队首挑最小" description="三个有序段各有指针;每轮比较三个队首,输出最小的那个(高亮),其指针前移——三轮之后 9、10、11 依次输出,得到全局有序">
+  <svg viewBox="0 0 680 254" role="img" aria-label="三路归并过程">
+    <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">三个有序段与各自队首指针</text>
+    {[
+      { arr: [1, 5, 9], label: "段1" },
+      { arr: [2, 6, 10], label: "段2" },
+      { arr: [3, 7, 11], label: "段3" },
+    ].map((seg, si) => (
+      <g key={si}>
+        <text x={24} y={54 + si * 40} fill="var(--muted)" fontSize={11}>{seg.label}</text>
+        {seg.arr.map((v, j) => (
+          <g key={j}>
+            <rect x={70 + j * 50} y={38 + si * 40} width={44} height={30} rx={6}
+              fill={j === 0 ? "var(--accent-soft)" : "var(--surface)"}
+              stroke={j === 0 ? "var(--accent)" : "var(--line)"} strokeWidth={j === 0 ? 1.8 : 1.2} />
+            <text x={92 + j * 50} y={58 + si * 40} textAnchor="middle" fill="var(--ink)" fontSize={12}>{v}</text>
+          </g>
+        ))}
+        <text x={230} y={58 + si * 40} fill="var(--accent)" fontSize={10.5}>↑ 队首</text>
+      </g>
+    ))}
+    <text x={320} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">输出(逐轮挑最小)</text>
+    {[
+      { r: "①", pick: 1, from: "段1" },
+      { r: "②", pick: 2, from: "段2" },
+      { r: "③", pick: 3, from: "段3" },
+      { r: "④", pick: 5, from: "段1" },
+      { r: "⑤", pick: 6, from: "段2" },
+      { r: "⑥", pick: 7, from: "段3" },
+    ].map((s, i) => {
+      const y = 34 + i * 32;
+      return (
+        <g key={i}>
+          <text x={330} y={y + 18} fill="var(--muted)" fontSize={11}>{s.r}</text>
+          <rect x={356} y={y} width={36} height={26} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.1} />
+          <text x={374} y={y + 18} textAnchor="middle" fill="var(--ink)" fontSize={12}>{s.pick}</text>
+          <text x={402} y={y + 18} fill="var(--muted)" fontSize={10.5}>来自 {s.from}</text>
+        </g>
+      );
+    })}
+    <text x={320} y={248} fill="var(--muted)" fontSize={10.5}>剩余 9、10、11 依次输出:[1,2,3,5,6,7,9,10,11]</text>
+  </svg>
+</Figure>
+
+**k 越大多路归并越快,但比较代价上升**。每输出一个元素,朴素做法要比 k−1 次找出最小;k 很大时这个开销可观。用**最小堆**维护 k 个队首,取最小与替换都只要 O(log k)——这正是第 37 课学的堆的又一次实战(也是 heapq.merge 的实现方式)。所以大 k 归并通常配一个堆,归并效率从 O(k) 降到 O(log k)。
+
+**多趟归并控制顺串数量**。若数据太大,一次 k 路归并也放不下全部顺串的缓冲区,就分多趟:每趟合并 k 个顺串成 1 个,顺串数按 k 倍递减。图 10-2 对比"一次三路归并"与"多趟两两归并"两条路线,两者结果相同,但趟数不同——趟数决定磁盘读写次数,是外部排序真正的瓶颈。
+
+<Figure chapter={10} index={2} title="k 路归并 vs 多趟两两归并" description="左:一次合并三段,只需一趟;右:两两归并需要两趟(先合 1+2,再与 3 合)——趟数直接决定磁盘 I/O 次数">
+  <svg viewBox="0 0 680 226" role="img" aria-label="k 路与多趟归并对比">
+    <g>
+      <text x={24} y={22} fill="var(--accent)" fontSize={12.5} fontWeight="bold">k 路归并:一趟搞定</text>
+      {[1, 2, 3].map((i) => (
+        <rect key={i} x={24} y={34 + (i - 1) * 26} width={70} height={22} rx={5} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.1} />
+      ))}
+      {["段1", "段2", "段3"].map((t, i) => (
+        <text key={t} x={50} y={49 + i * 26} textAnchor="middle" fill="var(--muted)" fontSize={10.5}>{t}</text>
+      ))}
+      <path d={`M 104 58 L 160 76`} stroke="var(--accent)" strokeWidth={1.6} fill="none" />
+      <path d={`M 104 84 L 160 78`} stroke="var(--accent)" strokeWidth={1.6} fill="none" />
+      <path d={`M 104 110 L 160 82`} stroke="var(--accent)" strokeWidth={1.6} fill="none" />
+      <rect x={164} y={62} width={100} height={30} rx={7} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.5} />
+      <text x={214} y={82} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight="bold">一次归并</text>
+      <text x={24} y={150} fill="var(--muted)" fontSize={10.5}>1 趟,但需要同时打开 3 个输入缓冲</text>
+      <text x={24} y={172} fill="var(--muted)" fontSize={10.5}>k 越大,缓冲区需求越多</text>
+    </g>
+    <g>
+      <text x={360} y={22} fill="var(--brand)" fontSize={12.5} fontWeight="bold">两两归并:多趟推进</text>
+      <rect x={360} y={34} width={60} height={22} rx={5} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.1} />
+      <rect x={360} y={60} width={60} height={22} rx={5} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.1} />
+      <rect x={360} y={92} width={60} height={22} rx={5} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.1} />
+      <text x={390} y={49} textAnchor="middle" fill="var(--muted)" fontSize={10.5}>段1</text>
+      <text x={390} y={75} textAnchor="middle" fill="var(--muted)" fontSize={10.5}>段2</text>
+      <text x={390} y={107} textAnchor="middle" fill="var(--muted)" fontSize={10.5}>段3</text>
+      <path d={`M 424 45 L 470 55`} stroke="var(--brand)" strokeWidth={1.5} fill="none" />
+      <path d={`M 424 71 L 470 57`} stroke="var(--brand)" strokeWidth={1.5} fill="none" />
+      <rect x={474} y={42} width={86} height={28} rx={7} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.4} />
+      <text x={517} y={61} textAnchor="middle" fill="var(--ink)" fontSize={11}>趟1:合 1+2</text>
+      <path d={`M 560 56 L 606 92`} stroke="var(--brand)" strokeWidth={1.5} fill="none" />
+      <path d={`M 424 103 L 606 96`} stroke="var(--brand)" strokeWidth={1.5} fill="none" />
+      <rect x={566} y={84} width={92} height={28} rx={7} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.4} />
+      <text x={612} y={103} textAnchor="middle" fill="var(--ink)" fontSize={11}>趟2:再合 3</text>
+      <text x={360} y={150} fill="var(--muted)" fontSize={10.5}>2 趟,但每趟只需 2 个输入缓冲</text>
+      <text x={360} y={172} fill="var(--muted)" fontSize={10.5}>趟数多 = 磁盘 I/O 多,是外部排序的瓶颈</text>
+    </g>
+    <text x={24} y={206} fill="var(--muted)" fontSize={10.5}>目标:在缓冲区容量的限制下,尽量减少归并趟数——k 越大趟数越少,但比较代价用堆来化解</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+**归并正确性**:与内部归并一致——k 个有序段各自指针指向当前最小值,全局最小值必在这 k 个队首之中(反证:若在某个段内部,它前面还有更小元素未输出,矛盾),故每轮输出一个队首值即为全局最小;每段按序输出后,合并结果有序。
+
+**完备性**:每轮输出一个元素,顺序处理不丢不重;所有段耗尽时输出完整序列。
+
+反例检验:若某段的指针没在输出后前移,会重复输出同一元素;若比较时用了 `>` 而非 `>=`(对于需要稳定的场景),相等元素的相对次序可能被打乱——外部排序通常也要求稳定,合并时左段优先。
+
+## 时间与空间
+
+生成顺串阶段:每块内部排序 O(B log B),B 为块大小,总 O(n log B)。归并阶段:每趟处理全部 n 个元素,每元素 O(log k) 的堆操作,每趟 O(n log k);总趟数约为 log_k(n/B)。空间:内存只用 O(B + k) 的缓冲区——这正是外部排序存在的理由,内存占用与数据总量 n 无关。
+
+## 边界情况
+
+数据能全部装入内存:退化成普通内部排序,不必走外部流程。只剩一个顺串:已完成,无需归并。某段为空:合并时跳过该段指针,不比较空段。k 超过可打开的缓冲:分多趟归并,不能无限加大 k——操作系统的文件句柄与内存缓冲有上限。重复元素:用 `<=` 优先取左段可保持稳定。
+
+## 对照 Python 代码
+
+`heapq.merge(*runs)` 是标准库提供的 k 路归并——内部正是用最小堆维护各段队首,等价于本课第一个阶段的高效实现。merge_two 手写两路归并,merge 循环里用 `a[i] <= b[j]` 保证相等时左段先出;主程序把它套用到多个段上,实现多趟两两归并。对照运行输出:两条路线结果一致,[1, 2, 3, 5, 6, 7, 9, 10, 11]。C 版本手写两路归并并循环合并多段。
+
+<PythonCode codeId="external-sort" />
+
+对照输出核对两条路线结果相同;再回看图 10-2,数一数两条路线各需几趟——趟数就是磁盘读写次数的量级。
+
+## 检查一下理解
+
+先口头推演:有 10 亿条记录、内存一次只能装 100 万条,先生成多少个顺串?k 路归并要几趟?为什么归并阶段用堆能加速?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+外部排序用"分块排序 + 多路归并"把内存放不下的数据也排好了,瓶颈从"比较次数"转移到"磁盘读写趟数"。排序模块到此收尾:从全景、八种算法、横向对比,到走出内存。下一模块转回内存内,聚焦另一类基础操作——查找:当数据无序时怎么找,当数据有序时又怎么用更少的比较更快地找到。

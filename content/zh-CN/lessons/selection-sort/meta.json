@@ -1,0 +1,16 @@
+{
+  "lessonId": "selection-sort",
+  "locale": "zh-CN",
+  "title": "选择排序：每轮选最小",
+  "summary": "每一轮从未排序区间挑出最小值，放到区间头部；比较很多，交换很少。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "在未排序区间中找最小值并与区间头交换",
+    "数出选择排序的比较与交换次数"
+  ],
+  "codeLanguage": "python",
+  "codeId": "selection-sort",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

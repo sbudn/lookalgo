@@ -1,0 +1,64 @@
+[
+  {
+    "exerciseId": "binary-tree-traversals-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "二叉树根为 1,左孩子 2(其孩子为 4、5),右孩子 3,它的中序遍历序列是什么?",
+    "answer": [
+      4,
+      2,
+      5,
+      1,
+      3
+    ],
+    "valueKind": "integer-array",
+    "hint": "左 → 根 → 右。",
+    "explanation": "先访问 2 的左子树 4,再 2、5,然后根 1,最后右子树 3。",
+    "knowledgePoint": "inorder"
+  },
+  {
+    "exerciseId": "binary-tree-traversals-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "层序遍历依赖哪种数据结构?",
+    "options": [
+      {
+        "id": "a",
+        "text": "栈"
+      },
+      {
+        "id": "b",
+        "text": "队列"
+      },
+      {
+        "id": "c",
+        "text": "堆"
+      },
+      {
+        "id": "d",
+        "text": "哈希表"
+      }
+    ],
+    "answer": "b",
+    "hint": "先被访问的节点的孩子先被访问。",
+    "explanation": "队列先进先出的顺序正好对应逐层从左到右展开。",
+    "knowledgePoint": "level-order"
+  },
+  {
+    "exerciseId": "binary-tree-traversals-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "已知一棵二叉树的前序序列是 [1, 2, 4, 5, 3],中序序列是 [4, 2, 5, 1, 3],它的后序序列是什么?",
+    "answer": [
+      4,
+      5,
+      2,
+      3,
+      1
+    ],
+    "valueKind": "integer-array",
+    "hint": "后序的最后一位一定是根;中序里根把序列切成左、右两段。",
+    "explanation": "根 1 把中序切成左子树 [4, 2, 5] 与右子树 [3]。对左子树递归:它的前序是 [2, 4, 5]、中序是 [4, 2, 5],拆出根 2、左 [4]、右 [5],后序为 [4, 5, 2];右子树只有 3。按“左 + 右 + 根”拼起来就是 [4, 5, 2, 3, 1]。",
+    "knowledgePoint": "postorder-reconstruction"
+  }
+]

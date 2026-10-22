@@ -1,0 +1,52 @@
+[
+  {
+    "exerciseId": "prim-mst-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "Prim 每一轮选择的边必须满足什么条件?",
+    "options": [
+      {
+        "id": "a",
+        "text": "两端都在树内"
+      },
+      {
+        "id": "b",
+        "text": "两端都在树外"
+      },
+      {
+        "id": "c",
+        "text": "一端在树内、一端在树外"
+      },
+      {
+        "id": "d",
+        "text": "权值任意,顶点不限"
+      }
+    ],
+    "answer": "c",
+    "hint": "要给树拉进一个新顶点。",
+    "explanation": "Prim 靠跨过「树内/树外」切割的最短边,把树外的点逐个拉进来。",
+    "knowledgePoint": "prim-cut"
+  },
+  {
+    "exerciseId": "prim-mst-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "Prim 从顶点 A 开始,边 (A,B,1)、(B,C,2)、(A,C,3)、(C,D,4),第二条被选中的边权是多少?",
+    "answer": 2,
+    "valueKind": "number",
+    "hint": "先选 (A,B,1),再看跨切割的边。",
+    "explanation": "B 入树后,跨切割的边中 (B,C,2) 最短,第二条边权为 2。",
+    "knowledgePoint": "prim-steps"
+  },
+  {
+    "exerciseId": "prim-mst-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "接上题:树内已是 {A, B, C},此时跨切割的边里最轻的权重是多少?",
+    "answer": 4,
+    "valueKind": "number",
+    "hint": "树外只剩 D,看 C-D 与 B-D 哪条更轻。",
+    "explanation": "跨切割的边有 (B,D,5) 与 (C,D,4),最轻的是 4,于是第三条选中 C-D。",
+    "knowledgePoint": "prim-relax"
+  }
+]

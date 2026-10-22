@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "tree-forest-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "「左孩子右兄弟」表示法中,节点的 right 指针指向什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "它的第一个孩子"
+      },
+      {
+        "id": "b",
+        "text": "它的下一个兄弟"
+      },
+      {
+        "id": "c",
+        "text": "它的父节点"
+      },
+      {
+        "id": "d",
+        "text": "中序后继"
+      }
+    ],
+    "answer": "b",
+    "hint": "左放下孩子,右放下兄弟。",
+    "explanation": "left 指向第一个孩子,right 指向下一个兄弟,兄弟连成一条右链。",
+    "knowledgePoint": "child-sibling"
+  },
+  {
+    "exerciseId": "tree-forest-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "把森林转换成一棵二叉树的做法是什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "各树的根用 right 指针依次相连"
+      },
+      {
+        "id": "b",
+        "text": "各树的叶子合并"
+      },
+      {
+        "id": "c",
+        "text": "删除各树的根"
+      },
+      {
+        "id": "d",
+        "text": "按树高拼接"
+      }
+    ],
+    "answer": "a",
+    "hint": "根也是兄弟。",
+    "explanation": "把各树根看作互为兄弟,用 right 链依次相连,森林就成了一棵二叉树。",
+    "knowledgePoint": "forest-to-binary"
+  },
+  {
+    "exerciseId": "tree-forest-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "在原树 A(B(D), C) 中,给 A 再加一个排在 C 之后的孩子 E。用左孩子右兄弟表示时,沿从 A 出发的 right 链能否走到 E?若能,E 是链上第几个节点(以 A.left 为第 1 个计)?",
+    "answer": 3,
+    "valueKind": "number",
+    "hint": "A 的孩子顺序是 B、C、E。",
+    "explanation": "A 的三个孩子 B、C、E 依次由 left 与随后的 right 链串起:A.left = B,B.right = C,C.right = E。E 是链上第 3 个节点。",
+    "knowledgePoint": "child-chain"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "lessonId": "spanning-tree",
+  "locale": "zh-CN",
+  "title": "生成树：DFS/BFS 生成树与最小生成树概念",
+  "summary": "n 个顶点用 n−1 条边连通：DFS/BFS 的走边痕迹就是生成树，总权最小的是最小生成树。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "从遍历过程读出 DFS/BFS 生成树",
+    "说明生成树边数为 n−1 的原因"
+  ],
+  "codeLanguage": "python",
+  "codeId": "spanning-tree",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

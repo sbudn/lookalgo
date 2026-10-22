@@ -1,0 +1,16 @@
+{
+  "lessonId": "topological-sort",
+  "locale": "zh-CN",
+  "title": "AOV 网络与拓扑排序",
+  "summary": "把先后依赖排成一条直线：反复摘走入度为零的活动，摘不完就是有环。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用入度表执行 Kahn 算法",
+    "识别有向图存在环时无法完成拓扑排序"
+  ],
+  "codeLanguage": "python",
+  "codeId": "topological-sort",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

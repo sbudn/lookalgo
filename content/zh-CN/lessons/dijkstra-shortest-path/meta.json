@@ -1,0 +1,16 @@
+{
+  "lessonId": "dijkstra-shortest-path",
+  "locale": "zh-CN",
+  "title": "Dijkstra：单源最短路径的贪心扩张",
+  "summary": "每轮敲定距离最小的未定点，松弛它的邻居：边权非负时，敲定就不会再反悔。",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "跟踪 Dijkstra 的敲定与松弛过程",
+    "说明负权边为何会破坏 Dijkstra"
+  ],
+  "codeLanguage": "python",
+  "codeId": "dijkstra-shortest-path",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

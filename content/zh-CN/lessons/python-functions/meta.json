@@ -1,7 +1,7 @@
 {
   "lessonId": "python-functions",
   "locale": "zh-CN",
-  "title": "函数、参数与返回值",
+  "title": "编程基础：函数、参数与返回值",
   "summary": "把一组步骤组织起来，分清“显示”与“返回”。",
   "estimatedMinutes": 15,
   "objectives": [
@@ -12,5 +12,5 @@
   "codeId": "python-functions",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-09-19"
+  "updatedAt": "2026-10-01"
 }

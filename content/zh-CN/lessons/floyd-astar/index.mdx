@@ -1,0 +1,109 @@
+## 主输入
+
+输入是上一课的同一张有向带权图,但这次要求**所有点对**之间的最短距离,而不只是从 A 出发。输出是一张 4×4 的距离矩阵:A 行是 [0, 1, 3, 4],B 行是 [∞, 0, 2, 3],C 行是 [∞, ∞, 0, 1],D 行是 [∞, ∞, ∞, 0]。对角线全是 0,上三角是可达距离,下三角的 ∞ 表示 B、C、D 到 A 都没有通路。
+
+Dijkstra 跑一遍只给一行;要拿到整张矩阵就得跑 V 遍。Floyd 直接一次算出全部——三层循环,代码不到十行,这是最短路家族里性价比最高的暴力美学。
+
+## 静态步骤表
+
+Floyd 的思路是"逐步放开中转点":
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | 初始化矩阵:dist[i][i] = 0,有边则填权值,无边填 ∞ | 只准直连 |
+| 2 | 外层 k 遍历每个顶点 | 本轮允许 k 作中转 |
+| 3 | 内层 i、j 遍历所有点对 | 穷举起点与终点 |
+| 4 | 若 dist[i][k] + dist[k][j] < dist[i][j],更新 | i→k→j 是否比 i→j 更短 |
+| 5 | k 走完所有顶点,矩阵即全源最短路 | 每轮放开一个中转点 |
+
+## 思想讲解
+
+**k 是一步步解锁的"中转许可"**。三层循环的顺序极有讲究:外层是 k,内层是 i、j。为什么 k 必须在最外层?因为算法的语义是"**只允许经过前 k 个顶点作为中转时,i 到 j 的最短距离**"。k = 0 时只能用直连边;k = 1 时允许 1 号点中转,k = 2 时允许 1、2 号点中转……每放开一个新顶点,就可能出现"i→k→j"这条更短的新路径。图 9-1 用 B→D 的距离缩短演示这个机制:k = C 那一轮,dist[B][C] + dist[C][D] = 2 + 1 = 3 < 5,于是 B→D 从 5 更新为 3。
+
+<Figure chapter={9} index={1} title="Floyd 的 k 轮解锁:B→D 从 5 缩到 3" description="外层 k = A、B、C、D 依次放开中转点;当 k = C 时,dist[B][C]+dist[C][D] = 2+1 = 3 击败直连 5,B→D 被更新">
+  <svg viewBox="0 0 680 244" role="img" aria-label="Floyd 中转点逐步放开">
+    <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">允许的中转点逐步扩大(外层 k)</text>
+    {[
+      { k: "k = A", allow: "只准直连", bd: "B→D = 5", hot: false },
+      { k: "k = B", allow: "允许 B 中转", bd: "B→D = 5", hot: false },
+      { k: "k = C", allow: "允许 A、B、C 中转", bd: "dist[B][C]+dist[C][D] = 2+1 = 3 < 5 → B→D = 3", hot: true },
+      { k: "k = D", allow: "允许全部顶点中转", bd: "B→D = 3(不变)", hot: false },
+    ].map((s, i) => {
+      const y = 38 + i * 46;
+      return (
+        <g key={i}>
+          <rect x={24} y={y} width={632} height={38} rx={8}
+            fill={s.hot ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={s.hot ? "var(--accent)" : "var(--line)"} strokeWidth={s.hot ? 1.8 : 1.1} />
+          <text x={40} y={y + 24} fill="var(--ink)" fontSize={13} fontWeight="bold">{s.k}</text>
+          <text x={130} y={y + 24} fill="var(--muted)" fontSize={11.5}>{s.allow}</text>
+          <text x={340} y={y + 24} fill={s.hot ? "var(--accent)" : "var(--ink)"} fontSize={11.5} fontWeight={s.hot ? "bold" : "normal"}>{s.bd}</text>
+        </g>
+      );
+    })}
+    <text x={24} y={232} fill="var(--muted)" fontSize={10.5}>k 必须在最外层:第 k 轮只依赖前 k−1 轮已放开的中间点,环环相扣</text>
+  </svg>
+</Figure>
+
+**一个二维矩阵,吃掉所有中转可能**。矩阵的每个格子 dist[i][j] 记着"目前已知的 i→j 最短距离",初始是直连边。每放开一个中转点 k,就检查一遍"是不是所有点对都能借 k 走近路"。为什么这能穷尽所有路径?因为任何一条 i→j 的路径都可以写成"i→…→j",它的每个中间点都会在某一轮被放开,一旦放开,该路径的组合就被检查过——归纳下去,所有路径都被覆盖。
+
+**A* 是 Dijkstra 的"有方向感"版本**。Dijkstra 定型点时只看"已经走了多远"(g 值);A* 在 g 值之外再加一项启发式估计 h(当前点到终点的直线距离),按 f = g + h 挑下一个点。这就好比导航时不仅看已开的路程,还看"离目的地大概还多远"——h 选得好,A* 能少探很多无关的节点。代价是 h 必须"可采纳"——永远不高估真实距离,否则会错过最短路。图 9-2 并排对比两种策略。
+
+<Figure chapter={9} index={2} title="Dijkstra 的圆墙 vs A* 的方向感" description="Dijkstra 以起点为圆心等距离向外扩,探遍周围;A* 用启发式把搜索压向终点方向,少探弯路">
+  <svg viewBox="0 0 680 218" role="img" aria-label="Dijkstra 与 A* 搜索范围对比">
+    <g>
+      <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">Dijkstra:等距圆墙外扩</text>
+      <circle cx={140} cy={124} r={74} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.4} opacity={0.5} />
+      <circle cx={140} cy={124} r={46} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.2} strokeDasharray="4 3" />
+      <circle cx={140} cy={124} r={14} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.8} />
+      <text x={140} y={129} textAnchor="middle" fill="var(--ink)" fontSize={11} fontWeight="bold">S</text>
+      <circle cx={228} cy={90} r={12} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.3} />
+      <text x={228} y={94} textAnchor="middle" fill="var(--ink)" fontSize={10.5}>T</text>
+      <text x={24} y={208} fill="var(--muted)" fontSize={10.5}>所有点按距离“一视同仁”地冻结,搜索面是个圆</text>
+    </g>
+    <g>
+      <text x={380} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">A*:朝终点方向收窄</text>
+      <ellipse cx={500} cy={118} rx={30} ry={30} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.4} opacity={0.55} />
+      <path d={`M 470 118 L 620 92`} stroke="var(--accent)" strokeWidth={2} strokeDasharray="5 4" fill="none" />
+      <circle cx={470} cy={118} r={14} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.8} />
+      <text x={470} y={123} textAnchor="middle" fill="var(--ink)" fontSize={11} fontWeight="bold">S</text>
+      <circle cx={620} cy={92} r={12} fill="var(--surface)" stroke="var(--accent)" strokeWidth={1.4} />
+      <text x={620} y={96} textAnchor="middle" fill="var(--ink)" fontSize={10.5}>T</text>
+      <text x={380} y={208} fill="var(--muted)" fontSize={10.5}>f = g + h 把搜索偏向终点,少探背离方向的区域</text>
+    </g>
+  </svg>
+</Figure>
+
+## 正确性
+
+**k 轮不变式**:第 k 轮结束时,dist[i][j] ≤ "仅以 `{0,…,k}` 为中间点"的 i→j 最短路径长度。归纳:初始(第 0 轮前)只有直连,成立;第 k 轮加入 k 作中转,任何以 k 为中间点的新路径 i→k→j 被检查并更新,不以 k 为中转的路径保持,不变式递进。k 遍历完所有顶点,dist[i][j] 就是允许所有中转的最短路——即真实最短路。
+
+反例检验:若把 k 放在最内层(顺序为 i、j、k),放开 k 的时机被破坏,某些"i→k→j"的组合可能在 k 已用过之后才被发现,更新不到位,结果偏大。三层循环的顺序不是风格问题,是正确性的一部分。
+
+**A* 的最优性**:若 h(n) ≤ 真实剩余距离(可采纳),则 A* 找到的一定是最短路。直观上,h 只是"乐观估计",它会把搜索引向有希望的方向,但从不低估走的代价,所以真正更短的路不会被它跳过。若 h 高估了(不可采纳),某条看起来"远"的最短路可能被错误地排在后面,A* 提前结束,结果出错。
+
+## 时间与空间
+
+Floyd 三层循环,每层 V 个取值,总 O(V³);空间是距离矩阵 O(V²)。V = 10 时一千次操作,V = 100 时一百万次,V = 1000 时十亿次——立方增长决定了它只适合中小规模。A* 的时间依赖启发式的好坏,最坏退化到 Dijkstra 的 O((V+E) log V),好时快很多;空间 O(V)。
+
+## 边界情况
+
+无边:矩阵填 ∞,中转为 ∞ 的加法会"溢出"——C 版本要特判 `dist[i][k] != INF && dist[k][j] != INF` 再相加,否则 INF+INF 溢出成负数,制造出假的最短路。负权边:Floyd 允许负边(与 Dijkstra 不同),但**负环**会让最短路无意义(可以绕环无限减小),使用前应先用一层检查 dist[i][i] < 0。路径还原:再用一张 next 表记录"i→j 走哪个中转点",就能把距离还原成路径。
+
+## 对照 Python 代码
+
+初始化用字典推导式把"无边"填成 INF、对角填 0;三层 for 顺序是 k、i、j——与步骤表严格一致;`dist[i][k] + dist[k][j] < dist[i][j]` 就是那句核心更新。对照运行输出:A 到 D 的距离 4,以及 4×4 的全源矩阵。C 版本用二维数组与 INF 常量,加"双 ∞ 不相加"的保护。
+
+<PythonCode codeId="floyd-astar" />
+
+对照矩阵逐个格子核对:上三角的 3、3、4 分别来自哪条绕行路径?下三角的 ∞ 说明什么?
+
+## 检查一下理解
+
+先口头推演:n = 20 时三层循环多少次?为什么 Floyd 能把所有点对一次算完,而 Dijkstra 得跑 n 遍?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+Floyd 用 O(V³) 的暴力换来了"一次算全"的简洁,A* 则把启发式引入搜索、让最短路带上了方向感。至此最短路家族(Dijkstra、Floyd、A*)齐备。下一课换一类完全不同的图问题——不再问距离,而是问"谁必须先于谁":有向无环图上的拓扑排序。

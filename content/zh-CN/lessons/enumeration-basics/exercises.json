@@ -1,0 +1,65 @@
+[
+  {
+    "exerciseId": "enumeration-basics-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "用试除法判断 97 是否为质数，只需试除到多少即可下结论？",
+    "answer": 9,
+    "valueKind": "number",
+    "hint": "平方根约为 9.8。",
+    "explanation": "若 97 有大于 9 的因数，必有对应小于 10 的因数，试除到 9 即可。",
+    "knowledgePoint": "trial-division"
+  },
+  {
+    "exerciseId": "enumeration-basics-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "枚举法适用的问题有什么特点？",
+    "options": [
+      {
+        "id": "a",
+        "text": "候选答案可以列举，且容易验证是否正确"
+      },
+      {
+        "id": "b",
+        "text": "答案有无限多个"
+      },
+      {
+        "id": "c",
+        "text": "必须用递归求解"
+      }
+    ],
+    "answer": "a",
+    "hint": "枚举 = 列举 + 验证。",
+    "explanation": "范围有限、验证成本低的问题才适合枚举。",
+    "knowledgePoint": "enumeration-fit"
+  },
+  {
+    "exerciseId": "enumeration-basics-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "试除判断质数时，循环条件写成 d*d <= n 而不是 d*d < n，是为了什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "让循环跑得更多次"
+      },
+      {
+        "id": "b",
+        "text": "不漏掉完全平方数的平方根因子（如 9 的因子 3）"
+      },
+      {
+        "id": "c",
+        "text": "排除偶数"
+      },
+      {
+        "id": "d",
+        "text": "没有区别，两种写法等价"
+      }
+    ],
+    "answer": "b",
+    "hint": "9 = 3 × 3。",
+    "explanation": "若用严格小于，n=9 时 d 只到 2 就停，会漏掉因子 3，把 9 误判为质数；用 <= 才能试到 d=3。",
+    "knowledgePoint": "trial-loop-bound"
+  }
+]

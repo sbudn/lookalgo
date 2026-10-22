@@ -1,0 +1,16 @@
+{
+  "lessonId": "dynamic-programming-basics",
+  "locale": "zh-CN",
+  "title": "动态规划入门：斐波那契与帕斯卡三角形",
+  "summary": "子问题会重复出现时，把答案存进表格：算一次，反复用。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用表格保存子问题的答案",
+    "区分重叠子问题与最优子结构"
+  ],
+  "codeLanguage": "python",
+  "codeId": "dynamic-programming-basics",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

@@ -1,12 +1,14 @@
 # algo-path
 
-面向零基础学习者的中文 Python 算法课程网站。课程正文使用 MDX，本地保存学习进度；当前不需要账号、后端服务或在线执行 Python。
+以算法思想为主线的中文数据结构与算法教程网站：正文讲思想、复杂度与正确性，代码是思想的载体，提供 Python / C 多语言标签页。课程正文使用 MDX，本地保存阅读与练习记录；当前不需要账号、后端服务或在线执行 Python。
 
-当前已发布 18 节课程，预计学习时长 480 分钟，共 50 道即时练习。第 05—18 课各有可操作面板与预测反馈，覆盖复杂度、线性结构、排序查找、递归、树和图。
+课程按 13 个模块规划共 73 节：已发布 18 节（预计 480 分钟、50 道即时练习，其中 14 节有可操作面板与预测反馈），另有 55 节草稿占位课按《目录细化方案 v3》逐步填充。
 
 ## 本地启动
 
 前提：Bun `1.4.x`，以及用于示例检查的 Python 3。
+
+开发模式（先生成课程数据，再启动开发服务器）：
 
 ```powershell
 bun install --frozen-lockfile
@@ -14,6 +16,15 @@ bun run dev
 ```
 
 开发服务启动后访问 [http://127.0.0.1:3010/zh-CN](http://127.0.0.1:3010/zh-CN)。`bun run dev` 会先生成本地课程数据；生成文件位于 `src/generated/`，已被忽略，不应手工编辑或提交。
+
+生产模式（构建只含已发布课程）：
+
+```powershell
+bun run build
+bun run start
+```
+
+生产服务同样监听 [http://127.0.0.1:3010/zh-CN](http://127.0.0.1:3010/zh-CN)。
 
 ## 常用命令
 
@@ -33,13 +44,19 @@ bun run dev
 
 ## 当前功能
 
-- `/zh-CN`：首屏引导、18 节已发布课程列表、完整路线预览。
-- `/zh-CN/learn`：按模块展示学习路线；只有已发布课程可点击。
-- `/zh-CN/lessons/[lessonId]`：课程正文、Python 示例、练习、本地完成状态、课程目录和相邻课程导航。
+- `/zh-CN`：留白首页、二分查找示意与六个图解主题入口。
+- `/zh-CN/learn`：13 章图解目录，按需展开课程；只有已发布课程可点击。
+- `/zh-CN/lessons/[lessonId]`：限宽阅读正文、多语言代码标签栏（Python / C）、练习、折叠课程目录、本页锚点目录和相邻课程导航；手机默认收起课程目录。手动标记完成已移除，旧浏览器记录兼容保留。
 - 14 个课内面板：修改输入、预测与重试、单步与回看、结构编辑与撤销、BFS/DFS 对照；面板不执行任意 Python，不写入正式题目统计。
+- 教学插图：原有 55 节课的内联图继续使用，18 节基础课新增 `ConceptDiagram` 图解；部分状态表和重复说明已由图解替代。首页与章节目录使用一致的 SVG 主题插图。
 - 无障碍基础：跳到正文链接、可见焦点、语义导航、响应式目录和减少动画偏好支持。
 
 尚未实现：独立演示页、汇总学习进度页、账号、云端同步、数据库、支付和在线执行 Python。
+
+
+## 2026-10-18 阅读界面调整
+
+参考 Hello 算法的阅读布局，采用白底、留白和较窄正文。首页集中提供主题入口，完整路线按章折叠；课程页只展开当前章，宽屏显示正文锚点目录，手机用按钮按需展开课程目录。新增 18 幅基础课图解；删除手动完成按钮及对应写入方法，阅读与答题记录继续保存。
 
 ## 项目结构
 
@@ -52,7 +69,7 @@ examples/
   registry.json                    # 课程示例的稳定 ID 映射
 scripts/
   content.mjs                      # 内容校验与生成
-  check_examples.py                # 19 个 Python 示例及图契约检查
+  check_examples.py                # Python 示例及图契约检查
 src/
   app/                             # 路由和全局样式
   components/                      # 课程、练习、进度和导航组件
@@ -61,9 +78,72 @@ src/
 tests/                             # 单元测试与浏览器流程测试
 ```
 
+## 技术栈与实现说明
+
+> 更新日期：2026-09-22。依据当前源码核对，验证数字来自本地实跑。公开部署未配置。
+
+### 技术组成
+
+| 范围 | 实现 |
+| --- | --- |
+| 页面框架 | Next.js 16.3.5（App Router）、React 19.3.0、TypeScript 6.0.3 |
+| 内容 | MDX（`@next/mdx` 16.3.5、`@mdx-js/loader|react` 3.1.1）+ JSON；`remark-gfm` 4.0.1、`remark-math` 6.0.0、`rehype-katex` 7.0.1、`rehype-slug` 6.0.0、`katex` 0.18.7 负责表格、公式与标题锚点 |
+| 样式 | Tailwind CSS 4.3.3 + `src/app/globals.css`（约 400 行，设计令牌与布局手写） |
+| 学习进度 | 浏览器 `localStorage`，自建 store 配合 `useSyncExternalStore` |
+| 构建与运行 | Bun 1.4.0，`bun.lock` 已提交，各命令以 `bun --bun` 运行；Webpack 与 SWC 均由 Next 内置，未启用 Turbopack，无 Babel 配置 |
+| 质量与测试 | ESLint 9.39.5（`eslint-config-next` 扁平配置）、Vitest 5.0.1、Playwright 1.63.0、Python 3 |
+
+直接依赖共 23 个，版本即上表实际安装值：框架 `next`、`react`、`react-dom`、`server-only`；内容 `@next/mdx`、`@mdx-js/loader`、`@mdx-js/react`、`remark-gfm`、`remark-math`、`rehype-katex`、`rehype-slug`、`katex`；样式 `tailwindcss` 4.3.3、`@tailwindcss/postcss` 4.3.3、`postcss` 8.5.28；类型与质量 `typescript` 6.0.3、`@types/mdx` 2.0.14、`@types/node` 24.13.5、`@types/react`/`@types/react-dom` 19.3.0、`eslint`、`eslint-config-next`、`vitest`、`@playwright/test`。
+
+两点补充：Tailwind 目前只提供 `@import "tailwindcss"` 的基础重置，JSX 中无工具类，也没有 `@apply` 或 `@theme`；`server-only` 已声明但未被引用。
+
+**未使用的技术**：未使用 axios，也未使用任何 HTTP 客户端——`src/` 中没有 `fetch`、XHR 或 WebSocket，课程数据在构建时从本地 `content/` 读取。同样没有 UI 组件库、CSS-in-JS、表单与动画库、数据请求库（SWR、React Query）、图表库、日期库、ORM 或数据库、Jest/Testing Library/Cypress，以及 CI、容器与托管配置。
+
+### 内容数据流
+
+`content/curriculum.json` 定义模块顺序、`totalLessons`、课程顺序与前置关系；每课目录提供 `meta.json`、`index.mdx` 和 `exercises.json`，校验逻辑写在 `scripts/validate-lesson.mjs` 并由 `scripts/content.mjs` 复用。
+
+生成或校验时确保：顺序唯一、模块课程数之和等于总数；目录名与 `lessonId` 一一对应且在路线中声明；前置课程存在、非自环、无循环；已发布课程不依赖未发布课程；元数据、练习字段与答案合法；正文引用的 Python 示例已登记且必须引用本课主 `codeId`；演示已登记、归属本课并与 `meta.demoIds` 一致；带演示的新课恰有三道练习。
+
+通过后生成 `src/generated/content.ts`（课程与 MDX 引用、模块统计、总时长、练习数、示例源码），该文件是构建产物，已被忽略。
+
+### 页面与客户端边界
+
+路由共 5 个：`/`（重定向到 `/zh-CN`）、`/zh-CN`、`/zh-CN/learn`、`/zh-CN/lessons/[lessonId]`、`not-found`。课程页按已发布课程预渲染并逐课生成元信息。页面在服务端读取生成数据；练习提交、进度与交互面板为客户端组件，正文仍可静态阅读。
+
+进度键 `algo-path:progress:v1`（`schemaVersion: 1`）逐字段校验：损坏、超 500 KB 或版本不符时保留原记录并降级为内存态提示；写入失败排队重试，多标签页靠 `storage` 事件同步。它只属于当前浏览器，不是账号数据。
+
+`catalog.ts` 提供 14 个演示入口；`input.ts` 校验输入，`trace.ts`、`merge.ts`、`graphs.ts` 生成确定性快照，`structures.ts` 处理结构操作，撤销依靠保存修改前状态。非法输入保留原运行，预测与步骤绑定，重置清除反馈，面板不写学习记录。外壳与共用控件在 `shared.tsx`，面板分在序列、结构、图三组组件中。
+
+两处约束：校验使用固定正则，只识别 `<PythonCode codeId="..." />` 与 `<LessonDemo demoId="..." />` 自闭合写法，改写法必须同步改解析；判定层已支持 `sequence`/`order`，但校验层拒绝，当前 50 题只用单选、数值与整数数组。
+
+### 运行与验证
+
+dev 先生成含 `draft`/`review` 的预览数据并监听 `127.0.0.1:3010`；生产构建只含 `published`，顺序为 `bun run build` → `bun run start`。
+
+Playwright 在独立 3011 端口新起生产服务（不复用已有服务、强制减少动画），因此需先完成构建。完整验收为：
+
+```powershell
+bun run check
+bun run test:e2e
+```
+
+`check` 依次执行内容校验、示例检查、ESLint、类型检查（先 `next typegen` 再 `tsc --noEmit`）、单元测试和生产构建。
+
+### 当前验证现状
+
+2026-10-01 实跑（目录细化 v3 后）：内容检查 73 节课程通过；74 个 Python 示例执行与 19 个 C 示例编译、图契约通过；ESLint、TypeScript 通过；Vitest 34 项（3 文件）通过；生产构建通过；Playwright 27 项（2 文件）通过。已发布规模不变：18 节课程、480 分钟、50 道正式练习、14 个课内面板。
+
+### 范围边界
+
+不含后端、数据库、账号、支付、统计、在线执行 Python 或部署配置：`src/` 内没有 `process.env` 读取，也没有 sitemap、robots、canonical 或 `metadataBase`；根目录 `.env.local` 留有 `SITE_URL`、`FEEDBACK_URL`、`ICP_NUMBER`、`ICP_URL` 占位但未被代码使用（`.env*` 已忽略，`.env.example` 尚未创建）。`types.ts` 的旧 `headings` 字段无引用；宽屏正文目录由渲染后的标题锚点生成。
+
+### 后续方向
+
+`docs/课程规划/07-章小结与图解教学修改意见.md`（2026-09-21）建议把模块呈现为章、新增章小结页与正文教学图；该建议未实施，落地时需把章小结作为独立内容类型接入 `content.mjs` 与 `validate-lesson.mjs`，并与正式课程完成率分开计算。目录粒度已按 `目录细化方案v3.md` 细化为 13 模块 73 课，下一步是逐课填充 55 节 draft 正文并按每课"2 幅插图 + 3 道练习"的深度规格补齐。
+
 ## 文档
 
-- [后续14节课开发规划.md](./后续14节课开发规划.md)：第 05—18 课的内容、交互与验收基线，已完成实施。
-- [技术栈.md](./技术栈.md)：实际架构、数据流和验证边界。
-- [内容.md](./内容.md)：当前课程、完整路线和新增课程标准。
-- [网站改版方案.md](./网站改版方案.md)：改版完成情况与后续工作。
+- [目录细化方案v3.md](./目录细化方案v3.md)：现行目录方案（13 模块 73 课）与前置关系。
+- [重构目录方案.md](./重构目录方案.md)：上一轮方案（v2.2），保留作历史参考。
+- [网页内容.md](./网页内容.md)：当前课程事实（73 课全表、发布规则、检查方式）。

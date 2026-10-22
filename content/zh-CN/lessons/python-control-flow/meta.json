@@ -1,7 +1,7 @@
 {
   "lessonId": "python-control-flow",
   "locale": "zh-CN",
-  "title": "条件与循环",
+  "title": "编程基础：条件与循环",
   "summary": "跟踪每一次判断和重复，弄清变量如何一步步变化。",
   "estimatedMinutes": 15,
   "objectives": [
@@ -12,5 +12,5 @@
   "codeId": "python-control-flow",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-09-19"
+  "updatedAt": "2026-10-01"
 }

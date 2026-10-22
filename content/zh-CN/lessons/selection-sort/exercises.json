@@ -1,0 +1,65 @@
+[
+  {
+    "exerciseId": "selection-sort-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "对 5 个元素做选择排序,一共需要进行多少轮\"选最小\"?",
+    "answer": 4,
+    "valueKind": "number",
+    "hint": "最后一个元素自动就位。",
+    "explanation": "前 n−1 轮每轮确定一个位置,最后一轮只剩一个元素无需选择。",
+    "knowledgePoint": "selection-rounds"
+  },
+  {
+    "exerciseId": "selection-sort-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "与冒泡排序相比,选择排序的特点是什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "交换次数明显更少,每轮最多一次"
+      },
+      {
+        "id": "b",
+        "text": "比较次数更少"
+      },
+      {
+        "id": "c",
+        "text": "总是更快"
+      }
+    ],
+    "answer": "a",
+    "hint": "它只做必要的交换。",
+    "explanation": "选择排序每轮最多交换一次,交换总次数 O(n),但比较次数仍是 O(n²)。",
+    "knowledgePoint": "selection-vs-bubble"
+  },
+  {
+    "exerciseId": "selection-sort-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "对 [5a, 5b, 2] 做一趟选择排序(找出最小值并与首元素交换),结果里两个 5 的先后次序会怎样?",
+    "options": [
+      {
+        "id": "a",
+        "text": "仍是 5a 在 5b 前面(稳定)"
+      },
+      {
+        "id": "b",
+        "text": "变成 5b 在 5a 前面(不稳定)"
+      },
+      {
+        "id": "c",
+        "text": "两个 5 都被删除"
+      },
+      {
+        "id": "d",
+        "text": "次序无法确定"
+      }
+    ],
+    "answer": "b",
+    "hint": "本轮最小值 2 与首元素 5a 交换,5a 被换到了 2 原来的位置。",
+    "explanation": "交换后序列为 [2, 5b, 5a],两个 5 的先后次序被颠倒——这正是选择排序不稳定的原因。",
+    "knowledgePoint": "selection-unstable"
+  }
+]

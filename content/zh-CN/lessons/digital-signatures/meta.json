@@ -1,0 +1,16 @@
+{
+  "lessonId": "digital-signatures",
+  "locale": "zh-CN",
+  "title": "认证与数字签名",
+  "summary": "私钥签名、公钥验证：签名保证「是我发的、没被改过」，哈希摘要让签名更快。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "说出数字签名的验证流程",
+    "解释摘要与防篡改的关系"
+  ],
+  "codeLanguage": "python",
+  "codeId": "digital-signatures",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

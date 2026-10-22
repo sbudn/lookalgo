@@ -1,0 +1,124 @@
+## 主输入
+
+本课的输入仍是上一课的 Node 链表，做两件事。其一，把 1 → 2 → 3 → 4 **就地反转**成 4 → 3 → 2 → 1：不新建节点、不换内存位置，只把每条 next 掉头。其二，把两条独立的链 1 → 2 与 3 → 4 **串接**成 1 → 2 → 3 → 4：让第一条的尾巴指向第二条的头。
+
+反转的难点在于「掉头会先失忆」：你刚把 current 的 next 改回指前面，就再也找不到后面的节点了。解法是用三个指针接力，每一步先抢救后继，再掉头，再整体右移，如图 4-3。串接则几乎是上一课删除操作的镜像——一条指针的事，但要先走到尾巴。
+
+<Figure chapter={4} index={3} title="三指针法就地反转：每步先抢救后继，再掉头，再右移" description="prev / current / nxt 三指针接力，循环 n 轮后 prev 就是新头">
+  <svg viewBox="0 0 680 240" role="img" aria-label="三指针反转过程图">
+    {[
+      { y: 40, arrows: [[210, 360], [370, 520]], labels: "初始：1 -> 2 -> 3，prev 悬空" },
+      { y: 140, arrows: [[210, 60], [370, 210], [520, 370]], labels: "一轮后：1 掉头指向 prev，2 -> 3 尚未动" },
+    ].map((row, idx) => (
+      <g key={idx}>
+        <text x={340} y={row.y - 22} textAnchor="middle" fill="var(--brand)" fontSize={13} fontWeight="bold">{row.labels}</text>
+        {idx === 1 ? <text x={40} y={row.y + 34} fill="var(--danger)" fontSize={12}>NULL</text> : null}
+        {[[60, "1"], [210, "2"], [370, "3"]].map(([x, label]) => (
+          <g key={`${idx}-${x}`}>
+            <rect x={x} y={row.y} width={80} height={50} rx={8} fill="var(--surface)" stroke="var(--brand)" strokeWidth={2} />
+            <text x={x + 40} y={row.y + 31} textAnchor="middle" fill="var(--ink)" fontSize={17}>{label}</text>
+          </g>
+        ))}
+        {row.arrows.map(([x1, x2], a) => (
+          <g key={`a-${idx}-${a}`}>
+            {x2 > x1 ? (
+              <g>
+                <line x1={x1 + 60} y1={row.y + 25} x2={x2 - 8} y2={row.y + 25} stroke="var(--brand)" strokeWidth={2.5} />
+                <polygon points={`${x2 - 8},${row.y + 20} ${x2},${row.y + 25} ${x2 - 8},${row.y + 30}`} fill="var(--brand)" />
+              </g>
+            ) : (
+              <g>
+                <line x1={x1 - 5} y1={row.y + 25} x2={x2 + 88} y2={row.y + 25} stroke="var(--accent)" strokeWidth={2.5} />
+                <polygon points={`${x2 + 88},${row.y + 20} ${x2 + 80},${row.y + 25} ${x2 + 88},${row.y + 30}`} fill="var(--accent)" />
+              </g>
+            )}
+          </g>
+        ))}
+        <text x={600} y={row.y + 31} fill="var(--muted)" fontSize={12}>{idx === 0 ? "next 全向右" : "橙箭头已反向"}</text>
+      </g>
+    ))}
+    <text x={340} y={222} textAnchor="middle" fill="var(--ink)" fontSize={13}>nxt = current.next（抢救）→ current.next = prev（掉头）→ prev、current 各右移一格</text>
+  </svg>
+</Figure>
+
+## 静态步骤表
+
+反转（三指针法）与串接的语言无关步骤：
+
+| 步骤 | 动作 | 产出 |
+| --- | --- | --- |
+| 1 初始化 | prev = NULL，current = head | 两个游标就位 |
+| 2 抢救 | nxt = current.next | 后继暂存，防止掉头后失联 |
+| 3 掉头 | current.next = prev | 当前节点的指向反转 |
+| 4 右移 | prev = current，current = nxt | 处理下一节点 |
+| 5 收尾 | current 为 NULL 时返回 prev | prev 即新头 |
+
+| 步骤 | 串接 a 与 b | 产出 |
+| --- | --- | --- |
+| 1 空链检查 | a 为空直接返回 b（反之同理） | 退化情形先行处理 |
+| 2 走到尾 | 从 a 的头逐个 next 直到 next 为空的节点 | a 的尾指针 |
+| 3 接头 | 尾.next = b | 两条链合为一条 |
+
+## 思想讲解
+
+反转的本质是**逐个改写指向**：链表的顺序完全由 next 决定，把每个节点的 next 从「指后」改成「指前」，整条链自然倒过来。三指针各自职责分明：current 是正在处理的工作指针，prev 记录已反转段落的头，nxt 是尚未处理段落的头。三段性——已反转、处理中、未处理——正是它正确性的骨架，也是把大改动切成安全小步骤的示范。
+
+抢救步骤（nxt = current.next）是链表操作通用思想的又一次出现：**改写指向之前，先保住唯一的联系方式**。上一课插入的「先接后断」、本课的「先抢救再掉头」，说的都是同一件事——链表里一个节点一旦没人指着就永久失联，所以每个改指动作前都要确认后路已留。
+
+串接则展示了另一面：链表的拼接不需要搬动任何节点，找到 a 的尾、把它的 next 改指 b 的头就完成了，如图 4-4。数组串接要新建一块能装下两段的总空间再整体复制；链表串接只付「走到尾巴」的定位成本。这也解释了为什么很多链表实现会额外维护一个尾指针——把 O(n) 的「找尾」降成 O(1)。
+
+<Figure chapter={4} index={4} title="串接：找到 a 的尾，把它的 next 指向 b 的头" description="一条指针完成拼接；a 为空时直接返回 b">
+  <svg viewBox="0 0 680 140" role="img" aria-label="链表串接图">
+    {[[80, "1"], [200, "2"], [400, "3"], [520, "4"]].map(([x, label], i) => (
+      <g key={i}>
+        <rect x={x} y={40} width={80} height={50} rx={8} fill={i < 2 ? "var(--surface)" : "var(--accent-soft)"} stroke={i < 2 ? "var(--brand)" : "var(--accent)"} strokeWidth={2} />
+        <text x={x + 40} y={71} textAnchor="middle" fill="var(--ink)" fontSize={17}>{label}</text>
+      </g>
+    ))}
+    <line x1={160} y1={65} x2={192} y2={65} stroke="var(--brand)" strokeWidth={2.5} />
+    <polygon points="192,60 200,65 192,70" fill="var(--brand)" />
+    <line x1={280} y1={65} x2={392} y2={65} stroke="var(--danger)" strokeWidth={3} strokeDasharray="7 5" />
+    <polygon points="392,59 402,65 392,71" fill="var(--danger)" />
+    <text x={336} y={45} textAnchor="middle" fill="var(--danger)" fontSize={12} fontWeight="bold">尾.next = b 的头</text>
+    <line x1={480} y1={65} x2={512} y2={65} stroke="var(--accent)" strokeWidth={2.5} />
+    <polygon points="512,60 520,65 512,70" fill="var(--accent)" />
+    <text x={180} y={122} textAnchor="middle" fill="var(--brand)" fontSize={12}>链 a（走到尾）</text>
+    <text x={460} y={122} textAnchor="middle" fill="var(--accent)" fontSize={12}>链 b（整个挂上）</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+反转的不变式：每轮循环开始时，prev 是已反转段落的头，current 是未反转段落的头，两段之间无指针相连、互不丢失。每轮三步——抢救后继保住未反转段，掉头把 current 归入已反转段，右移恢复三段格局——循环 n 轮后未反转段为空，prev 恰好是原尾节点，即新头。出口判断 current == NULL 而不是 current.next == NULL，因为最后一个节点也要掉头。
+
+反例检验两条：漏掉抢救步骤，掉头后 current.next 已回指 prev，后段全链失联，返回的链只有 1 个节点；把 prev 初始化成某个「哨兵节点」而不是 NULL，反转后尾巴会多出一个假节点，遍历到它就出错。串接的正确性更简单：a 非空时尾.next = b 恰使遍历序列为 a 的全部元素接 b 的全部元素；a 为空时返回 b，b 为空时（走到尾后）尾.next = NULL 无害——两个退化情形都被静态步骤表的第 1 步或末步自然覆盖。
+
+## 时间与空间
+
+反转扫描全链一遍，每轮常数工作，O(n) 时间；三个指针是 O(1) 辅助空间——**就地**反转的含义就在这：不新建节点、不用 O(n) 的辅助数组，n 个节点内存纹丝不动。对照做法是「摘下来重装」：遍历取值重建一条新链，时间同为 O(n) 但多用 O(n) 空间，还放弃了原链。
+
+串接的时间主要是找尾的 O(len(a))；挂接本身 O(1)。若维护尾指针则整体 O(1)。空间 O(1)，同样不复制任何节点。两个操作合起来给出链表的一张能力清单：改形态（反转、拼接）便宜，随机定位（走到第 k 个）昂贵——下一章哈希表会用另一条思路补定位这块短板。
+
+## 边界情况
+
+空链反转：current 一开始就是 NULL，循环不执行，返回 prev 即 NULL，天然正确——这是三指针写法的意外奖励。单节点反转：一轮后返回它自己，next 已指向 NULL，无恙。空链串接：a 空返回 b、b 空时 a 不变，两者都要显式考虑，「走尾」代码在 a 为 NULL 时会立刻解引用崩溃。
+
+C 特有的边界：反转完成后**原 head 变成了尾**，若还按旧 head 使用会拿到整条链的最后一截；被串接的 b 归入 a 之后不得再单独使用 b——两个头指针现在指向同一条链的两个位置，重复释放会造成二次 free 错误。所有权与「谁负责释放」是 C 链表永久的话题，Python 版本没有这一层负担。
+
+## 对照 Python 代码
+
+reverse 的循环体正是静态步骤表 2~4 步的逐行翻译：`nxt = current.next` 抢救，`current.next = prev` 掉头，`prev, current = current, nxt` 右移。build 用「头插法」建链（每次把新节点插在头上），所以传入顺序与链序相反——这也是一种天然的反转。concat 先处理 a 为空，再走尾、挂接。
+
+<PythonCode codeId="linked-list-reverse-concat" />
+
+输出三行可对拍：反转 a 得 3 → 2 → 1；串接 build([1,2]) 与 build([3,4]) 得 1 → 2 → 3 → 4。C 版本结构完全对应，反转函数返回新头 prev，串接返回 a——返回值就是调用方应更新成的头指针，这是 C 处理「头会变化」的惯用法。
+
+## 检查一下理解
+
+先口头推演：反转 1 → 2 → 3 的第二轮循环里，prev、current、nxt 各指着谁？漏掉抢救步骤后链会丢哪一段？串接 a 为空时函数返回什么？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+三指针反转：抢救、掉头、右移，O(n) 时间 O(1) 空间就地完成；串接只是找尾挂头一条指针。至此单向链表的三件套——建立、增删、重排——已经齐全。下一课给链表加上一个环：尾节点指回头部，判停条件从「走到 NULL」变成「回到起点」，遍历、插入、删除都要重新适配这条新规则。

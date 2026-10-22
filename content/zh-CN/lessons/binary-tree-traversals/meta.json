@@ -1,0 +1,16 @@
+{
+  "lessonId": "binary-tree-traversals",
+  "locale": "zh-CN",
+  "title": "二叉树遍历：前序、中序、后序与层序",
+  "summary": "前序、中序、后序是根的三个到访时机，层序换成队列逐层展开。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用递归实现三种深度优先遍历",
+    "用队列完成层序遍历"
+  ],
+  "codeLanguage": "python",
+  "codeId": "binary-tree-traversals",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

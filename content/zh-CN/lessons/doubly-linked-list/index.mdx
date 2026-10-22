@@ -1,0 +1,126 @@
+## 主输入
+
+本课的输入是三个双向节点 1、2、3，把它们接成链 1 ↔ 2 ↔ 3：每个节点有两条指针，next 指向后继，prev 指向前驱。要完成的操作是：从头部正向遍历一遍、从尾部反向遍历一遍（这是单向链表做不到的），再在中间完成一次插入。
+
+买一送一的代价要算清楚：单向链表接一条边，双向链表接**两条**（本例接边时 prev 与 next 成对赋值）；单向插入改两条指针，双向插入改**四条**。多出来的 prev 让「给定任意节点，找它的前驱」从 O(n) 降为 O(1)——这是双向链表存在的根本理由，如图 4-7。
+
+<Figure chapter={4} index={7} title="双向链表：prev 与 next 成对维护，两个方向都能走" description="正向沿 next，反向沿 prev；每条边都由一对指针共同保证">
+  <svg viewBox="0 0 680 190" role="img" aria-label="双向链表结构图">
+    {[
+      { x: 110, label: "1" },
+      { x: 300, label: "2" },
+      { x: 490, label: "3" },
+    ].map((n) => (
+      <g key={n.label}>
+        <rect x={n.x} y={60} width={80} height={56} rx={8} fill="var(--surface)" stroke="var(--brand)" strokeWidth={2} />
+        <text x={n.x + 40} y={82} textAnchor="middle" fill="var(--ink)" fontSize={16}>{n.label}</text>
+        <text x={n.x + 20} y={106} textAnchor="middle" fill="var(--muted)" fontSize={9}>prev</text>
+        <text x={n.x + 60} y={106} textAnchor="middle" fill="var(--muted)" fontSize={9}>next</text>
+      </g>
+    ))}
+    <text x={70} y={42} fill="var(--danger)" fontSize={11}>NULL</text>
+    <line x1={196} y1={74} x2={292} y2={74} stroke="var(--brand)" strokeWidth={2.5} />
+    <polygon points="292,69 300,74 292,79" fill="var(--brand)" />
+    <text x={244} y={66} textAnchor="middle" fill="var(--brand)" fontSize={10}>next</text>
+    <line x1={300} y1={104} x2={204} y2={104} stroke="var(--accent)" strokeWidth={2.5} />
+    <polygon points="204,99 196,104 204,109" fill="var(--accent)" />
+    <text x={248} y={120} textAnchor="middle" fill="var(--accent)" fontSize={10}>prev</text>
+    <line x1={386} y1={74} x2={482} y2={74} stroke="var(--brand)" strokeWidth={2.5} />
+    <polygon points="482,69 490,74 482,79" fill="var(--brand)" />
+    <text x={434} y={66} textAnchor="middle" fill="var(--brand)" fontSize={10}>next</text>
+    <line x1={490} y1={104} x2={394} y2={104} stroke="var(--accent)" strokeWidth={2.5} />
+    <polygon points="394,99 386,104 394,109" fill="var(--accent)" />
+    <text x={438} y={120} textAnchor="middle" fill="var(--accent)" fontSize={10}>prev</text>
+    <text x={560} y={42} fill="var(--danger)" fontSize={11}>NULL</text>
+    <text x={340} y={158} textAnchor="middle" fill="var(--ink)" fontSize={13}>正向：1 → 2 → 3　　反向：3 → 2 → 1</text>
+    <text x={340} y={180} textAnchor="middle" fill="var(--muted)" fontSize={12}>一条逻辑边 = 一对指针：b.prev = a 与 a.next = b 必须同时成立</text>
+  </svg>
+</Figure>
+
+## 静态步骤表
+
+双向链表的语言无关操作（a、b 为相邻节点，s 为新节点）：
+
+| 步骤 | 动作 | 产出 |
+| --- | --- | --- |
+| 1 建链接边 | a.next = b 与 b.prev = a **成对**执行 | 双向链成立 |
+| 2 正向遍历 | node = head，沿 next 直到 NULL | 头到尾序列 |
+| 3 反向遍历 | node = tail，沿 prev 直到 NULL | 尾到头序列 |
+| 4 插入 | s.prev = p；s.next = p.next；p.next.prev = s；p.next = s | s 挂进 p 之后 |
+| 5 删除 | p.next.prev = p.prev（若存在）；p.prev.next = p.next（若存在） | 节点双向摘除 |
+
+步骤 4 的四条指针**谁先谁后都行**——与单向链表「先接后断」不同，这里新节点先把自己的两条指针填好，再让左右邻居指向它，任何顺序都不会断链，因为 s 尚未入链时改它毫无风险。
+
+## 思想讲解
+
+双向链表的核心交易是：**用空间换「反向可达」**。单向链表里知道某节点却回不到它的前驱，删除它必须从头发 O(n) 去找；双向链表里 node.prev 一步到位。凡「给定节点就地操作」频繁的场景——编辑器的光标行、浏览器的前进后退、播放器的上一首下一首——prev 都立刻值回票价。
+
+维护的纪律也随之升级：**每条逻辑边是一对指针的契约**。a.next = b 说「a 认得 b」，b.prev = a 说「b 认得 a」，两条同时成立链才健康；只改一条，链进入「单侧失明」状态——正向走还能过，反向走就断。图 4-8 的插入四步就是同时履行两对新契约：s 与 p、s 与原后继各一对。检查代码健康度的口诀：正向走一遍、反向走一遍，两条序列互为倒序则契约完好。
+
+<Figure chapter={4} index={8} title="双向插入：四条指针，两对新契约" description="先把 s 的 prev、next 填好，再让 p 与原后继回指 s；顺序自由，缺一不可">
+  <svg viewBox="0 0 680 210" role="img" aria-label="双向插入四步图">
+    {[
+      { x: 90, label: "p", hl: false },
+      { x: 300, label: "s", hl: true },
+      { x: 510, label: "q", hl: false },
+    ].map((n) => (
+      <g key={n.label}>
+        <rect x={n.x} y={50} width={80} height={56} rx={8} fill={n.hl ? "var(--accent-soft)" : "var(--surface)"} stroke={n.hl ? "var(--accent)" : "var(--brand)"} strokeWidth={2} />
+        <text x={n.x + 40} y={84} textAnchor="middle" fill="var(--ink)" fontSize={17}>{n.label}</text>
+      </g>
+    ))}
+    <line x1={170} y1={64} x2={292} y2={64} stroke="var(--brand)" strokeWidth={2.5} />
+    <polygon points="292,59 300,64 292,69" fill="var(--brand)" />
+    <line x1={300} y1={94} x2={178} y2={94} stroke="var(--accent)" strokeWidth={2.5} />
+    <polygon points="178,89 170,94 178,99" fill="var(--accent)" />
+    <line x1={380} y1={64} x2={502} y2={64} stroke="var(--brand)" strokeWidth={2.5} />
+    <polygon points="502,59 510,64 502,69" fill="var(--brand)" />
+    <line x1={510} y1={94} x2={388} y2={94} stroke="var(--accent)" strokeWidth={2.5} />
+    <polygon points="388,89 380,94 388,99" fill="var(--accent)" />
+    {[
+      { t: "① s.prev = p", x: 105 },
+      { t: "② s.next = q", x: 305 },
+      { t: "③ q.prev = s", x: 452 },
+      { t: "④ p.next = s", x: 155 },
+    ].map((lbl, i) => (
+      <text key={i} x={lbl.x} y={150 + (i % 2) * 22} fill={i < 2 ? "var(--accent)" : "var(--brand)"} fontSize={12} fontWeight="bold">{lbl.t}</text>
+    ))}
+    <text x={340} y={200} textAnchor="middle" fill="var(--muted)" fontSize={12}>①②填 s 自己的两侧（此时 s 不在链上，随便改）；③④让邻居回指 s，缺一条就是单侧失明</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+结构正确性的统一判据是**双向一致性**：对链上任意相邻节点对 (x, y)，恒有 x.next = y 且 y.prev = x；两个端点的 prev / next 为 NULL。插入四步完成后逐条核对：s.prev = p、s.next = q、p.next = s、q.prev = s——两对新契约全部签署，结构判据保持。反向遍历与正向遍历输出互为倒序，是判据的直接推论，也是最便宜的自动化检查。
+
+删除的正确性同样回到判据：把 s 摘除后，p.next 应改为 q、q.prev 应改为 p，两处各一条指针。反例检验：只改 p.next = q 而忘了 q.prev = p，正向遍历完全正常、反向遍历却仍会经过已删的 s——「单侧失明」正是这样溜进代码的。空链与端点情形（s 的前驱或后继不存在）在判据里表现为 prev/next 为 NULL，赋值前必须判断，否则对 NULL 解引用。
+
+## 时间与空间
+
+时间上，双向链表保留了单向链表全部的复杂度结论：遍历 O(n)、给定位置插入删除改指针 O(1)、按值或按序定位 O(n)。它改写的是一类特殊定位的成本：**给定节点找前驱**从 O(n) 变 O(1)，于是「就地删除给定节点」整体 O(1)——单向链表办不到。删除尾部同理：有 tail 指针时 O(1) 摘除，单向链表必须先走完整条链。
+
+空间上是实打实的开销翻倍：每个节点从一条指针变两条，n 个节点多付 n 条指针的内存。这是典型的以空间换能力，值不值取决于业务里「反向可达」出现得多不多——教材把它与环形链表并列一章，正是因为两者是「改结构换能力」的两种路线：环换「无终点轮转」，prev 换「反向行走」。
+
+## 边界情况
+
+空链：head 与 tail 都是 NULL，插入第一个节点时它同时是头和尾，prev 与 next 都为 NULL。单节点：头尾相同，删除它要把 head 与 tail **都**置 NULL，漏一个就留下悬空指针。端点插入：在头之前插入要同步更新 head，在尾之后插入要同步更新 tail——双向链表若维护 tail，这两处都是 O(1)，否则「找尾」仍要 O(n)。
+
+删除端点节点是判据最容易漏的地方：删除头节点时新头的 prev 必须置 NULL（否则反向遍历多走一步进野指针），删除尾节点时新尾的 next 同理。C 版本还要记得 free 被删节点，且双向链的释放与单向相同——沿一个方向走一遍逐个 free 即可，另一个方向的 prev 随节点一起消亡，不需要额外处理。
+
+## 对照 Python 代码
+
+示例四段：三个节点建链，注意接边都是成对赋值（`a.next, b.prev = b, a` 一行同时履行一对契约）；正向沿 next、反向沿 prev 各遍历一次，验证 1 → 2 → 3 与 3 → 2 → 1 互为倒序；插入 9 的四条指针与图 4-8 逐字对应。
+
+<PythonCode codeId="doubly-linked-list" />
+
+读代码时体会与单向版本的第一个差异：建链不再能一次赋值到底，因为每条边要写两个方向。C 版本结构相同，额外多了 malloc/free 与 NULL 判断——prev/next 每一处解引用前都要确认非 NULL，这是 C 双向链表比 Python 版本长得多的原因。
+
+## 检查一下理解
+
+先口头推演：在 p 之后插入 s 的四条指针各写成什么？删除 s 时两端各要改哪条？为什么删除单节点链表的唯一节点要同时清 head 和 tail？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+双向链表：prev + next 成对维护，双向 O(n) 遍历、就地 O(1) 删除给定节点，代价是每节点多一条指针。链表的形态至此三足鼎立：单向、环形、双向——它们不是三种新算法，而是同一套指针术的三种结构取舍。下一课回到应用：用链表节点存多项式的 (系数, 指数) 对，让上一章数组版多项式里「零也占一格」的遗憾彻底消失。

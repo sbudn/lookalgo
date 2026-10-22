@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "collision-open-addressing-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "表长为 10 的哈希表插入键 23，用除留余数法计算的初始下标是多少？",
+    "answer": 3,
+    "valueKind": "number",
+    "hint": "23 % 10。",
+    "explanation": "23 % 10 = 3，若被占用则从 3 开始向后探测。",
+    "knowledgePoint": "probe-start"
+  },
+  {
+    "exerciseId": "collision-open-addressing-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "线性探测法的「聚集」问题指的是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "数据分布过散"
+      },
+      {
+        "id": "b",
+        "text": "连续占用的格子让后续探测越走越远"
+      },
+      {
+        "id": "c",
+        "text": "哈希函数失效"
+      },
+      {
+        "id": "d",
+        "text": "键无法删除"
+      }
+    ],
+    "answer": "b",
+    "hint": "一次撞车牵连后面的车。",
+    "explanation": "连续的占用块越长，后续键落进来的探测序列就越长，性能随之下降。",
+    "knowledgePoint": "clustering"
+  },
+  {
+    "exerciseId": "collision-open-addressing-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "开放寻址中删除一个键时，为什么不能直接把该位置置空？",
+    "options": [
+      {
+        "id": "a",
+        "text": "会浪费一个格子"
+      },
+      {
+        "id": "b",
+        "text": "会切断探测序列，导致后面同序列的键查不到"
+      },
+      {
+        "id": "c",
+        "text": "会让哈希函数改变"
+      },
+      {
+        "id": "d",
+        "text": "可以直接置空，没有影响"
+      }
+    ],
+    "answer": "b",
+    "hint": "查找遇到空位本应停止。",
+    "explanation": "查找遇空位即判不存在；若删除直接置空，会让原本探测链中更靠后的键被误判为不存在，故要用墓碑标记。",
+    "knowledgePoint": "tombstone"
+  }
+]

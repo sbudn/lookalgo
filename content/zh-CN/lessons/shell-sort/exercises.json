@@ -1,0 +1,65 @@
+[
+  {
+    "exerciseId": "shell-sort-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "希尔排序的最后一轮增量是多少?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1,等价于一次普通插入排序"
+      },
+      {
+        "id": "b",
+        "text": "0"
+      },
+      {
+        "id": "c",
+        "text": "元素个数"
+      }
+    ],
+    "answer": "a",
+    "hint": "增量序列最后收敛到 1。",
+    "explanation": "最后一轮增量为 1,此时数据已大致有序,插入排序接近线性完成。",
+    "knowledgePoint": "shell-final-gap"
+  },
+  {
+    "exerciseId": "shell-sort-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "用增量序列 4、2、1 给 8 个元素排序,共进行几轮分组插入?",
+    "answer": 3,
+    "valueKind": "number",
+    "hint": "数一数增量个数。",
+    "explanation": "增量序列 4、2、1 共 3 个值,即 3 轮。",
+    "knowledgePoint": "shell-rounds"
+  },
+  {
+    "exerciseId": "shell-sort-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "希尔排序为什么能比直接插入排序快?",
+    "options": [
+      {
+        "id": "a",
+        "text": "因为它使用了更少的比较次数"
+      },
+      {
+        "id": "b",
+        "text": "因为大增量让元素一次跨越很远,提前消掉长距离逆序对,最后一轮插入排序时数据已大致有序"
+      },
+      {
+        "id": "c",
+        "text": "因为它把数组分成了独立的小数组,彼此不再比较"
+      },
+      {
+        "id": "d",
+        "text": "因为它是稳定排序"
+      }
+    ],
+    "answer": "b",
+    "hint": "插入排序的代价与逆序对数量成正比。",
+    "explanation": "大步长先把远离正确位置的元素搬近,逆序对大幅减少;最后一轮 gap = 1 时插入排序近似线性。",
+    "knowledgePoint": "shell-why-faster"
+  }
+]

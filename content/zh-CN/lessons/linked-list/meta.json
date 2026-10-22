@@ -1,7 +1,7 @@
 {
   "lessonId": "linked-list",
   "locale": "zh-CN",
-  "title": "链表：节点与连接",
+  "title": "链表：节点与连接（单向链表）",
   "summary": "沿着 next 找到下一个节点，理解插入、删除和头节点变化。",
   "estimatedMinutes": 34,
   "objectives": [
@@ -15,5 +15,5 @@
     "linked-list"
   ],
   "status": "published",
-  "updatedAt": "2026-09-21"
+  "updatedAt": "2026-10-01"
 }

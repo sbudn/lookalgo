@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "spanning-tree-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "6 个顶点的连通图的生成树有多少条边?",
+    "answer": 5,
+    "valueKind": "number",
+    "hint": "每加一条边多连通一个新顶点。",
+    "explanation": "n 个顶点连通且无环恰好需要 n−1 = 5 条边。",
+    "knowledgePoint": "spanning-edge-count"
+  },
+  {
+    "exerciseId": "spanning-tree-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "最小生成树的「最小」指什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "顶点数最少"
+      },
+      {
+        "id": "b",
+        "text": "各边权值之和最小"
+      },
+      {
+        "id": "c",
+        "text": "边数最少"
+      },
+      {
+        "id": "d",
+        "text": "树的深度最小"
+      }
+    ],
+    "answer": "b",
+    "hint": "最小是针对权值总和而言。",
+    "explanation": "在所有生成树中,边权总和最小的那棵叫最小生成树。",
+    "knowledgePoint": "mst-definition"
+  },
+  {
+    "exerciseId": "spanning-tree-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "为什么遍历图时记录下来的 n−1 条边一定不含环?",
+    "options": [
+      {
+        "id": "a",
+        "text": "因为边权都是最小的"
+      },
+      {
+        "id": "b",
+        "text": "因为每次只在“发现未访问顶点”时记录,该顶点此前与已访问部分无通路"
+      },
+      {
+        "id": "c",
+        "text": "因为图一定是树形结构"
+      },
+      {
+        "id": "d",
+        "text": "因为边的数量被限制了"
+      }
+    ],
+    "answer": "b",
+    "hint": "环需要一条“多出来的”边连接两个已连通的部分。",
+    "explanation": "记录边时另一端从未被访问过,说明它与已有树部分此前不通,这条边不可能闭合环。",
+    "knowledgePoint": "spanning-acyclic"
+  }
+]

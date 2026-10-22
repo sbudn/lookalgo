@@ -1,0 +1,16 @@
+{
+  "lessonId": "special-matrices",
+  "locale": "zh-CN",
+  "title": "稀疏矩阵与特殊矩阵",
+  "summary": "对角线一侧全为零的上/下三角、宽度受限的带状矩阵，以及大量为零的稀疏矩阵如何省空间。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "把三角矩阵压缩存进一维数组",
+    "用三元组只存稀疏矩阵的非零项"
+  ],
+  "codeLanguage": "python",
+  "codeId": "special-matrices",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

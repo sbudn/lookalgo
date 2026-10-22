@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "sorting-overview-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "「稳定排序」指的是什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "排序时间稳定"
+      },
+      {
+        "id": "b",
+        "text": "相等元素的相对次序保持不变"
+      },
+      {
+        "id": "c",
+        "text": "结果一定有序"
+      },
+      {
+        "id": "d",
+        "text": "不会内存溢出"
+      }
+    ],
+    "answer": "b",
+    "hint": "稳定针对相等元素。",
+    "explanation": "排序前后,值相等的元素之间的先后关系不变,称为稳定。",
+    "knowledgePoint": "stability"
+  },
+  {
+    "exerciseId": "sorting-overview-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "n = 100 时,n² 量级的排序大约要进行多少次比较操作(数量级)?",
+    "answer": 10000,
+    "valueKind": "number",
+    "hint": "平方量级。",
+    "explanation": "100² = 10000 次。",
+    "knowledgePoint": "quadratic-scale"
+  },
+  {
+    "exerciseId": "sorting-overview-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "为什么基于比较的排序算法不可能优于 O(n log n)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "因为计算机一次只能比较两个数"
+      },
+      {
+        "id": "b",
+        "text": "因为 n 个元素有 n! 种排列,判定树至少有 n! 个叶子,树高至少 log(n!) ≈ n log n"
+      },
+      {
+        "id": "c",
+        "text": "因为内存不够"
+      },
+      {
+        "id": "d",
+        "text": "因为不存在这样的算法,但也没有证明"
+      }
+    ],
+    "answer": "b",
+    "hint": "把每次比较想成判定树上的一个分叉。",
+    "explanation": "判定树必须能区分全部 n! 种排列,叶子数 ≥ n!,树高 ≥ log₂(n!) ≈ n log n,这是问题的物理下限。",
+    "knowledgePoint": "comparison-lower-bound"
+  }
+]

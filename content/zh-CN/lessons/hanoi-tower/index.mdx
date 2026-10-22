@@ -1,0 +1,122 @@
+## 主输入
+
+输入是塔的层数 n 和三根柱子：n 层圆盘按大小叠在起点柱 A 上，目标是整塔挪到终点柱 C，可借助辅助柱 B。规则只有一条：**每次移动顶端的盘，大盘不得压在小盘上**。输出是完整的移动序列与总步数——3 层塔恰好 7 步，第一步是 (1, A, C)：最小的盘先去 C 等着。
+
+手工推演三层很快就会迷路：哪一步才是对的？分治的回答出人意料——不用逐盘操心，只需回答"最大盘怎么过去"，其余自动展开。
+
+## 静态步骤表
+
+把 n 层从 source 挪到 target、以 spare 为辅助的递归解法：
+
+| 步骤 | 动作 | 含义 |
+| --- | --- | --- |
+| 1 | hanoi(n−1, source, spare, target) | 上面 n−1 层整体让路到辅助柱 |
+| 2 | 移动 n 号盘：source → target | 最大盘一步到位，落在空柱上 |
+| 3 | hanoi(n−1, spare, target, source) | n−1 层从辅助柱整体压上来 |
+
+基例：n = 0 什么都不做。三个步骤顺序固定，规则"大盘不压小盘"由结构自动保证，无需逐步检查。
+
+## 思想讲解
+
+汉诺塔是分治的极端形态：**分解本身写进了游戏规则**。想动 n 号盘，它必须处于某柱顶端——也就是上面 n−1 层必须先离开；大盘不压小盘又禁止 n−1 层落在空着的 target 上挡路（n 号盘就没地方去了），所以 n−1 层只能整体去 spare。这两条不是算法的偏好，是规则逼出来的唯一选择。最大盘落定后，n−1 层在 spare 上完好如初，"从 spare 挪到 target"是与原问题完全同构的子问题。
+
+图 7-1 把 3 层塔的解完整展开：hanoi(3) 拆成两遍 hanoi(2) 夹着一次 3 号盘的移动，hanoi(2) 再拆成两遍 hanoi(1)。沿着序号①到⑦读下来，正是程序输出的 7 步移动——**递归的展开顺序就是移动顺序**。
+
+<Figure chapter={7} index={1} title="hanoi(3)：递归树即移动序列" description="分解两遍 hanoi(2) 夹一次 3 号盘移动；按序号①~⑦读叶子与中间节点，恰是 7 步移动">
+  <svg viewBox="0 0 680 264" role="img" aria-label="汉诺塔三层递归树">
+    {[
+      { x: 340, y: 34, label: "移动 3 层：A → C", step: null, parent: null, big: true },
+      { x: 140, y: 104, label: "移动 2 层：A → B", step: null, parent: 0, big: true },
+      { x: 340, y: 104, label: "3 号盘：A → C", step: "④", parent: 0, big: false, hot: true },
+      { x: 540, y: 104, label: "移动 2 层：B → C", step: null, parent: 0, big: true },
+      { x: 60, y: 178, label: "1 号盘：A → C", step: "①", parent: 1, big: false },
+      { x: 170, y: 178, label: "2 号盘：A → B", step: "②", parent: 1, big: false },
+      { x: 280, y: 178, label: "1 号盘：C → B", step: "③", parent: 1, big: false },
+      { x: 410, y: 178, label: "1 号盘：B → A", step: "⑤", parent: 3, big: false },
+      { x: 520, y: 178, label: "2 号盘：B → C", step: "⑥", parent: 3, big: false },
+      { x: 630, y: 178, label: "1 号盘：A → C", step: "⑦", parent: 3, big: false },
+    ].map((node, idx) => {
+      const parents = { 0: { x: 340, y: 34 }, 1: { x: 140, y: 104 }, 3: { x: 540, y: 104 } };
+      const p = node.parent !== null ? parents[node.parent] : null;
+      const w = node.big ? 132 : 118;
+      return (
+        <g key={idx}>
+          {p ? <line x1={node.x} y1={node.y - 14} x2={p.x} y2={p.y + 14} stroke="var(--line)" strokeWidth={1.6} /> : null}
+          <rect x={node.x - w / 2} y={node.y - 14} width={w} height={28} rx={14}
+            fill={node.hot ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={node.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={node.hot ? 2 : 1.5} />
+          <text x={node.x} y={node.y + 4} textAnchor="middle" fill="var(--ink)" fontSize={11}>{node.label}</text>
+          {node.step ? (
+            <g>
+              <circle cx={node.x - w / 2 - 12} cy={node.y} r={11} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.2} />
+              <text x={node.x - w / 2 - 12} y={node.y + 4} textAnchor="middle" fill="var(--brand-dark)" fontSize={11} fontWeight="bold">{node.step}</text>
+            </g>
+          ) : null}
+        </g>
+      );
+    })}
+    {[
+      { y: 226, text: "①~③ 是左子树 hanoi(2, A→B) 的完整 3 步；④ 是最大盘的唯一一次移动；⑤~⑦ 是右子树 hanoi(2, B→C) 的 3 步" },
+      { y: 248, text: "2 层塔的解（3 步）被原样使用两遍：同一份代码，不同的柱子参数" },
+    ].map((t, i) => (
+      <text key={i} x={340} y={t.y} textAnchor="middle" fill="var(--muted)" fontSize={11}>{t.text}</text>
+    ))}
+  </svg>
+</Figure>
+
+步数为什么是 2ⁿ − 1？递归结构直接给出递推：t(n) = 2·t(n−1) + 1，那个 +1 是最大盘的唯一一次移动。逐代展开得 1, 3, 7, 15, 31——每层翻倍再减一，闭合式正是 2ⁿ − 1，如图 7-2。
+
+<Figure chapter={7} index={2} title="步数翻倍：t(n) = 2·t(n−1) + 1" description="1, 3, 7, 15, 31——每加一层步数翻倍加一，闭合式 2ⁿ − 1；柱状图直观呈现指数增长">
+  <svg viewBox="0 0 680 246" role="img" aria-label="汉诺塔步数指数增长">
+    {[
+      { n: 1, t: 1 }, { n: 2, t: 3 }, { n: 3, t: 7 }, { n: 4, t: 15 }, { n: 5, t: 31 },
+    ].map((row, idx) => {
+      const x = 120 + idx * 108;
+      const h = row.t * 5.4;
+      const hot = row.n === 3;
+      return (
+        <g key={idx}>
+          <rect x={x - 26} y={210 - h} width={52} height={h} rx={4}
+            fill={hot ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={hot ? "var(--accent)" : "var(--brand)"} strokeWidth={1.6} />
+          <text x={x} y={206 - h} textAnchor="middle" fill={hot ? "var(--accent)" : "var(--ink)"} fontSize={13} fontWeight="bold">{row.t}</text>
+          <text x={x} y={230} textAnchor="middle" fill="var(--muted)" fontSize={11}>n = {row.n}</text>
+        </g>
+      );
+    })}
+    <line x1={60} y1={210} x2={640} y2={210} stroke="var(--line)" strokeWidth={1.5} />
+    <text x={340} y={244} textAnchor="middle" fill="var(--muted)" fontSize={11}>3 层 = 7 步（本课示例）；每加一层，步数翻倍再加一 → 2ⁿ − 1</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+正确性靠归纳：n = 1 显然一步到位；假设 hanoi(n−1) 正确，那么步骤 1 把 n−1 层完好搬到 spare（大盘仍在大盘之下），步骤 2 时 n 号盘所在柱顶空且 target 空（n−1 层不在那儿），移动合法；步骤 3 把 n−1 层从 spare 搬到 target，压在更大的 n 号盘上，同样合法。三层结束，整塔在 target 且有序。
+
+最少步数的下界也能从规则推出：n 号盘至少动一次；它动之前 n−1 层必须全部在 spare（否则无处安放），把 n−1 层挪到 spare 至少 t(n−1) 步；它动之后 n−1 层必须从 spare 到 target，又是至少 t(n−1) 步。加起来 t(n) ≥ 2t(n−1) + 1，而上面的解法恰好取等——**结构没有一步浪费**。
+
+## 时间与空间
+
+移动次数 2ⁿ − 1，指数爆炸：n = 30 就要十亿次移动。传说僧侣移 64 层金塔，移完世界终结——2⁶⁴ − 1 次哪怕每秒移一次也要五千多亿年。这不是算法笨：任何解法都至少要这么多步，递归只是把不可避免的数量如实呈现出来。空间开销却是温和的 O(n)：递归深度 n，同一时刻栈里最多 n 层调用。
+
+## 边界情况
+
+n = 0 直接返回，一步不动——这是比 n = 1 更基础的基例，让 hanoi(1) 的两个递归调用落在 n = 0 上。n = 1 一步直达。C 实现中递归深度为 n，即使 64 层也远够不着栈上限；真正越界的是步数本身：n ≥ 63 时 2ⁿ − 1 已超出 signed 64 位整数，计数要换更宽的类型或干脆不数——反正移不完。
+
+## 对照 Python 代码
+
+`hanoi` 函数五行，就是步骤表的三行加基例与记录。`moves.append((n, source, target))` 抓住每一次真实移动——盘号 n 与这层递归的规模对应，所以序列里能看出"小盘频繁动、大盘只动一次"。对照输出：7 步、前两步 [(1, A, C), (2, A, B)]——正是图 7-1 序号①②。C 版本用两个静态变量记录步数与前两步，递归结构与 Python 逐字对应；打印格式把元组写作 (1, A, C)。
+
+<PythonCode codeId="hanoi-tower" />
+
+对照运行输出：3 层移动次数 7，前两步 1 号盘 A→C、2 号盘 A→B。把图 7-1 的①②与输出对上，再手动补③~⑦——能一口气写出 7 步，递归展开就真正长在了脑子里。
+
+## 检查一下理解
+
+先口头推演：2 层塔从 A 到 C 的 3 步是什么？hanoi(3) 的第 4 步为什么必须是 3 号盘 A→C，而不是别的盘？64 层塔如果每秒移一次，为什么说"移不完"？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+汉诺塔展示了分治的另一面：分解不由我们选择，而是被问题结构唯一确定；步数 2ⁿ − 1 的指数爆炸是规则本身的代价，算法只是忠实执行。它也让"递归 = 调用栈"第一次有了重量——每层调用记住自己欠着的后半程。下一课没有天然分解结构的问题来了：老鼠走迷宫，走不通就退回来，让调用栈充当路径记录器。

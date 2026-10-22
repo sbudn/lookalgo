@@ -1,0 +1,16 @@
+{
+  "lessonId": "multilang-reading-guide",
+  "locale": "zh-CN",
+  "title": "如何阅读本书代码：多语言对照约定",
+  "summary": "认识本书的多语言标签栏：同一份思想，多种语言实现，只显示已提供的语言。",
+  "estimatedMinutes": 10,
+  "objectives": [
+    "说出标签栏只显示已提供语言的原因",
+    "把同一算法的 Python 与 C 写法对应起来"
+  ],
+  "codeLanguage": "python",
+  "codeId": "multilang-reading-guide",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

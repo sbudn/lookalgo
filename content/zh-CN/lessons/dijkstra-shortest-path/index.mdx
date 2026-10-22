@@ -1,0 +1,115 @@
+## 主输入
+
+输入是一个带权**有向**图:A→B(1)、A→C(4)、B→C(2)、B→D(5)、C→D(1),起点是 A。输出是 A 到各点的最短距离:`{A: 0, B: 1, C: 3, D: 4}`。注意 A→D 的三条候选:A→B→D = 6、A→C→D = 5、A→B→C→D = 4——**绕远路的组合反而最短**,这正是本课要解决的问题,单看一条边或一步比较根本判断不出来。
+
+上两课的最小生成树问"如何把全体连起来最省";本课问"从一个点到另一个点如何走得最短"。两个问题长得很像,但目标不同:MST 要连通全体、不在乎两点间距离;最短路只关心指定两点之间的路径。
+
+## 静态步骤表
+
+Dijkstra 的核心是"**定一个点,松一圈边**":
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | distance[起点] = 0,其余 = ∞;settled 为空 | 初始只有起点可达 |
+| 2 | 在未定型的点里选 distance 最小的 current | 这是本轮的"确定点" |
+| 3 | 把 current 加入 settled(定型) | 它的最短距离已锁定 |
+| 4 | 松弛:对 current 的每条边,若 distance[current] + w < distance[邻居] 则更新 | 用新点缩短邻居 |
+| 5 | 全部定型后结束 | 每个点的 distance 即最短距离 |
+
+## 思想讲解
+
+**先定型,再松弛——"贪心 + 松弛"的组合**。Dijkstra 每一轮挑出"当前距离最小的未定点",把它敲定,然后用它去更新邻居。为什么敲定的这个点不会再被更短路径超越?关键在**边权非负**:任何经过尚未定型的点、再回到这个点的路径,长度都不会比当前已知距离更短(因为要额外走非负的边)。图 9-1 把这个定型过程逐步展开:A 先定型(0),用它的边把 B、C 更新为 1、4;B 定型(1),把 C 从 4 缩到 3、D 从∞缩到 6;C 定型(3),把 D 从 6 缩到 4;D 定型(4)。
+
+<Figure chapter={9} index={1} title="Dijkstra 四轮定型与松弛" description="每轮挑未定点中距离最小的定型并用它松弛邻居;注意 C 的 4→3、D 的 ∞→6→4 两次收缩">
+  <svg viewBox="0 0 680 254" role="img" aria-label="Dijkstra 逐轮定型过程">
+    <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">每轮:挑最近未定点定型 → 松弛它的出边</text>
+    {[
+      { round: "① 定型 A(0)", update: "B: ∞→1,C: 4", hot: 0 },
+      { round: "② 定型 B(1)", update: "C: 4→3,D: ∞→6", hot: 1 },
+      { round: "③ 定型 C(3)", update: "D: 6→4", hot: 2 },
+      { round: "④ 定型 D(4)", update: "无出边,结束", hot: -1 },
+    ].map((s, i) => {
+      const y = 36 + i * 34;
+      return (
+        <g key={i}>
+          <rect x={24} y={y} width={632} height={28} rx={6}
+            fill={s.hot >= 0 ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={s.hot >= 0 ? "var(--accent)" : "var(--line)"} strokeWidth={s.hot >= 0 ? 1.6 : 1.1} />
+          <text x={40} y={y + 19} fill="var(--ink)" fontSize={12} fontWeight="bold">{s.round}</text>
+          <text x={250} y={y + 19} fill="var(--muted)" fontSize={11.5}>{s.update}</text>
+        </g>
+      );
+    })}
+    <text x={24} y={196} fill="var(--accent)" fontSize={11}>最终:{'{A:0, B:1, C:3, D:4}'}——D 靠 C 从 6 缩到 4,绕路反而更短</text>
+    <text x={24} y={218} fill="var(--muted)" fontSize={10.5}>反面教材:A→B→D 的 6 从一开始就在表里,却并不是最短——只看一步会看错</text>
+    <text x={24} y={240} fill="var(--muted)" fontSize={10.5}>定型价格:每个点恰好定型一次,每次松弛它的所有出边,总工作量 O(V²) 或堆版 O(E log V)</text>
+  </svg>
+</Figure>
+
+**"定型"是这套算法最反直觉的一步**。一般松弛算法会反复更新所有点的距离,直到不再变化。Dijkstra 的大胆之处是:一旦挑出当前最近的未定点,就宣布"它的距离永远不会再变"。这个断言成立的条件是边权非负——若存在负边,某条绕经负边的路可能比"当前已知最短"还短,定型就错了。图 9-2 用一个负边反例把这个边界钉死。
+
+<Figure chapter={9} index={2} title="负边为什么会让定型出错" description="左:A、B 之间加一条 B→A(-2) 的边,Dijkstra 会先定型 A(0),但 B 定型后又可以通过 B→A 把 A 缩到负——已定型的点被推翻">
+  <svg viewBox="0 0 680 220" role="img" aria-label="负边反例">
+    <g>
+      <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">无负边:定型安全</text>
+      <line x1={100} y1={86} x2={220} y2={86} stroke="var(--accent)" strokeWidth={2.2} />
+      <text x={150} y={76} fill="var(--accent)" fontSize={11}>1</text>
+      <circle cx={90} cy={86} r={17} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.9} />
+      <text x={90} y={91} textAnchor="middle" fill="var(--ink)" fontSize={12.5} fontWeight="bold">A</text>
+      <circle cx={230} cy={86} r={17} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.4} />
+      <text x={230} y={91} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>B</text>
+      <text x={24} y={150} fill="var(--muted)" fontSize={10.5}>所有边 ≥ 0:A 定型后,任何绕路回到 A 都比 0 长</text>
+      <text x={24} y={172} fill="var(--muted)" fontSize={10.5}>定型 = 宣布"不会再变",结论稳</text>
+    </g>
+    <g>
+      <text x={360} y={22} fill="var(--danger)" fontSize={13} fontWeight="bold">有负边:定型被推翻</text>
+      <line x1={430} y1={86} x2={560} y2={86} stroke="var(--line)" strokeWidth={1.6} />
+      <line x1={560} y1={106} x2={430} y2={106} stroke="var(--danger)" strokeWidth={2.2} />
+      <text x={492} y={76} fill="var(--muted)" fontSize={11}>1</text>
+      <text x={492} y={126} fill="var(--danger)" fontSize={11}>−2</text>
+      <circle cx={420} cy={86} r={17} fill="var(--surface-muted)" stroke="var(--danger)" strokeWidth={1.6} />
+      <text x={420} y={91} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>A</text>
+      <circle cx={570} cy={86} r={17} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.4} />
+      <text x={570} y={91} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>B</text>
+      <text x={360} y={150} fill="var(--danger)" fontSize={10.5}>A 定型为 0 后,B 定型为 1,再经 B→A 把 A 缩到 −1</text>
+      <text x={360} y={172} fill="var(--danger)" fontSize={10.5}>已定型却被改写 → Dijkstra 失效,需 Bellman-Ford</text>
+    </g>
+    <text x={24} y={206} fill="var(--muted)" fontSize={10.5}>结论:非负权是 Dijkstra 的硬前提,不是可选优化——边权含负时换 Bellman-Ford 或 Johnson 算法</text>
+  </svg>
+</Figure>
+
+**与 MST 的本质区别**。Prim 每次都拉"离树最近的点",目标是连通;Dijkstra 每次都定型"离起点最近的点",目标是距离。两者代码骨架惊人相似(都是"挑最小 + 松弛"),可距离的定义与累计方式不同——Prim 累加单条边权,关心的是把点接进来的代价;Dijkstra 累加的是整条路径的权,关心的是从起点走到这里的总长。别把两者记混,这是考试与实战里的高频混淆点。
+
+## 正确性
+
+**定型不变式**:每个被加入 settled 的点,其 distance 就是真正的最短路长度。归纳:第一个定型的点(起点)距离为 0,无更短路径。假设已定型点的距离都正确,本轮挑出的 current 是所有未定点中 distance 最小者。若存在一条更短的 s→current 路径,它第一次跨出 settled 区域时经过某条边 (x,y)(x 已定型、y 未定型),而 x 定型时已把这条边松弛过,故 distance[y] ≤ distance[x] + w(x,y) < 真实最短路 ≤ distance[current]。这与 current 是未定点里最小者矛盾——故不存在更短路径。这就证明了定型正确。**注意这一步用到了 w ≥ 0**:路径后续部分非负,才能断言"到 y 的距离 ≤ 到 current 的距离"。
+
+**松弛正确性**:distance[v] 始终是"仅使用已定型点与 v 自身作为中转"的最短路径长度,随着定型点增多单调收紧,最终等于真实最短路。
+
+反例检验:若不挑最小点而定型任意未定点,上面的论证失效,结果可能错误;若边权含负,论证里的非负性被破坏,反例见图 9-2。
+
+## 时间与空间
+
+朴素实现:每轮扫 V 个点找最小 O(V),共 V 轮,松弛合计 O(E),总 O(V²+E) = O(V²)。优先队列实现:把候选距离塞进堆,总 O((V+E) log V)——稀疏图显著更快。空间:distance、settled 各 O(V),邻接表 O(V+E)。
+
+## 边界情况
+
+起点不可达的点:distance 保持 ∞,应在输出里显式处理而非当作数字。自环与平行边:自环非负无害,平行边取最小者。负权边:算法失效,必须换算法。无向图:每条边当作两条有向边处理,算法照样可用。C 版本用 INF 常量表示不可达,并与所有候选距离比较时避免整型溢出。
+
+## 对照 Python 代码
+
+distance 字典初始化为 ∞,起点为 0;主循环每轮用 `min(..., key=lambda v: distance[v])` 挑最近的未定点,定型后遍历它的边做松弛。对照运行输出:A 到各点的最短距离 `{A: 0, B: 1, C: 3, D: 4}`。C 版本用距离数组 + settled 数组,手动扫最小、手动松弛,逻辑与 Python 一一对应。
+
+<PythonCode codeId="dijkstra-shortest-path" />
+
+对照输出核对四个距离:尤其是 C = 3 与 D = 4——它们都不是"一步到达"的距离,而是绕路组合出来的结果。
+
+## 检查一下理解
+
+先口头推演:若把 C→D 的权从 1 改成 3,A 到 D 的最短路与长度会不会变?为什么负权边会让"定型"这一步失效?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+Dijkstra 解决"单源、非负权"的最短路径,靠的是"挑最近的点定型 + 松弛出边"这套组合拳。但它要求非负权,也算不出所有点对之间的距离。下一课的 Floyd 用三层循环暴力更新全源最短路,顺便认识一个 Dijkstra 的启发式近亲 A*。

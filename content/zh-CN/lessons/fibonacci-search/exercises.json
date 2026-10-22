@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "fibonacci-search-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "与二分查找相比，斐波那契查找的一个特点是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "平均比较次数一定更少"
+      },
+      {
+        "id": "b",
+        "text": "分割点计算只涉及加减法"
+      },
+      {
+        "id": "c",
+        "text": "只能用于无序数据"
+      },
+      {
+        "id": "d",
+        "text": "必须使用递归"
+      }
+    ],
+    "answer": "b",
+    "hint": "想想分割点怎么算出来。",
+    "explanation": "分割点由斐波那契数相加减得到，避免了二分的除法运算。",
+    "knowledgePoint": "fib-no-division"
+  },
+  {
+    "exerciseId": "fibonacci-search-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "斐波那契数列 1, 1, 2, 3, 5, 8 的下一项是多少？",
+    "answer": 13,
+    "valueKind": "number",
+    "hint": "前两项之和。",
+    "explanation": "5 + 8 = 13。",
+    "knowledgePoint": "fib-sequence"
+  },
+  {
+    "exerciseId": "fibonacci-search-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "代码里 index = min(offset + fib[k-1], n-1) 中的 min 起什么作用？",
+    "options": [
+      {
+        "id": "a",
+        "text": "让比较点保持为偶数"
+      },
+      {
+        "id": "b",
+        "text": "当估算位置超出数组末尾时压回最后一个下标，防止越界"
+      },
+      {
+        "id": "c",
+        "text": "把 offset 归零"
+      },
+      {
+        "id": "d",
+        "text": "加速斐波那契数的生成"
+      }
+    ],
+    "answer": "b",
+    "hint": "offset + fib[k-1] 可能大于 n-1。",
+    "explanation": "当区间右端越过数组边界时，min 把探测点限制在 n-1，保证下标合法。",
+    "knowledgePoint": "fib-min-guard"
+  }
+]

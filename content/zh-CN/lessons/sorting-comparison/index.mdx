@@ -1,0 +1,126 @@
+## 主输入
+
+输入是同一组数据 [9, 3, 7, 1, 5, 3, 8],交给三种排序(冒泡、插入、快排)分别处理;输出是三份完全一致的升序结果 [1, 3, 3, 5, 7, 8, 9]。再用 100 个随机数交叉验证,三种实现与 Python 内置 sorted 结果一致(True)。
+
+前面八课逐个拆解了各种排序,本课不写新算法,只做一件事:把它们放到同一张表上,看清每种的适用边界。数据只有一个元素互不相同、也没有重复,选择哪一种是"效率账",不是"对错题"。
+
+## 静态步骤表
+
+八种经典排序的横向对比:
+
+| 算法 | 平均 | 最坏 | 空间 | 稳定 |
+| --- | --- | --- | --- | --- |
+| 冒泡 | O(n²) | O(n²) | O(1) | 是 |
+| 插入 | O(n²) | O(n²) | O(1) | 是 |
+| 选择 | O(n²) | O(n²) | O(1) | 否 |
+| 希尔 | ~O(n^1.3) | O(n²) | O(1) | 否 |
+| 归并 | O(n log n) | O(n log n) | O(n) | 是 |
+| 快排 | O(n log n) | O(n²) | O(log n) | 否 |
+| 堆排 | O(n log n) | O(n log n) | O(1) | 否 |
+| 基数 | O(d(n+r)) | O(d(n+r)) | O(n+r) | 是 |
+
+## 思想讲解
+
+**没有"最好"的排序,只有"最合适"的排序**。评价一把尺子是错的,得同时看四件事:**平均速度、最坏保证、内存开销、要不要稳定**。冒泡、插入、选择都是 O(n²),简单到可以手写、适合小规模;归并、快排、堆排是 O(n log n) 主力,各有取舍;基数排序跳出比较下界,但限定整数与定长键。
+
+**初始有序度是一把隐藏的钥匙**。插入排序的代价正比于逆序对数,近乎有序时接近 O(n);冒泡(优化提前退出)同理;但选择排序与堆排序的代价几乎与输入无关——它们"不领情",无论数据多有序都要做完该做的比较。图 10-1 用一个对比矩阵把这四种对"有序度"的敏感度画出来。
+
+<Figure chapter={10} index={1} title="排序算法对比矩阵" description="按平均时间、最坏时间、空间、稳定性四维对比八种排序;最后一列标出对“近乎有序输入”的敏感度">
+  <svg viewBox="0 0 680 272" role="img" aria-label="排序算法对比矩阵">
+    <rect x={24} y={30} width={632} height={26} rx={5} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.2} />
+    {[
+      { t: "算法", x: 40 },
+      { t: "平均", x: 180 },
+      { t: "最坏", x: 320 },
+      { t: "空间", x: 450 },
+      { t: "稳定", x: 545 },
+      { t: "有序敏感", x: 600 },
+    ].map((h) => (
+      <text key={h.t} x={h.x} y={48} fill="var(--ink)" fontSize={11.5} fontWeight="bold">{h.t}</text>
+    ))}
+    {[
+      { name: "冒泡", avg: "O(n²)", worst: "O(n²)", sp: "O(1)", st: "是", sens: "高", hot: false },
+      { name: "插入", avg: "O(n²)", worst: "O(n²)", sp: "O(1)", st: "是", sens: "高", hot: true },
+      { name: "选择", avg: "O(n²)", worst: "O(n²)", sp: "O(1)", st: "否", sens: "无", hot: false },
+      { name: "希尔", avg: "~n^1.3", worst: "O(n²)", sp: "O(1)", st: "否", sens: "中", hot: false },
+      { name: "归并", avg: "n log n", worst: "n log n", sp: "O(n)", st: "是", sens: "无", hot: false },
+      { name: "快排", avg: "n log n", worst: "O(n²)", sp: "log n", st: "否", sens: "中", hot: false },
+      { name: "堆排", avg: "n log n", worst: "n log n", sp: "O(1)", st: "否", sens: "无", hot: false },
+      { name: "基数", avg: "O(d(n+r))", worst: "O(d(n+r))", sp: "O(n+r)", st: "是", sens: "无", hot: false },
+    ].map((r, i) => {
+      const y = 60 + i * 25;
+      return (
+        <g key={i}>
+          <rect x={24} y={y} width={632} height={24} rx={5} fill={r.hot ? "var(--accent-soft)" : i % 2 ? "var(--surface-muted)" : "var(--surface)"} stroke="var(--line)" strokeWidth={0.8} />
+          <text x={40} y={y + 17} fill="var(--ink)" fontSize={11} fontWeight="bold">{r.name}</text>
+          <text x={180} y={y + 17} fill="var(--ink)" fontSize={11}>{r.avg}</text>
+          <text x={320} y={y + 17} fill={r.worst === "O(n²)" && r.avg !== "O(n²)" ? "var(--danger)" : "var(--ink)"} fontSize={11}>{r.worst}</text>
+          <text x={450} y={y + 17} fill="var(--ink)" fontSize={11}>{r.sp}</text>
+          <text x={545} y={y + 17} fill={r.st === "是" ? "var(--accent)" : "var(--muted)"} fontSize={11}>{r.st}</text>
+          <text x={600} y={y + 17} fill="var(--muted)" fontSize={11}>{r.sens}</text>
+        </g>
+      );
+    })}
+    <text x={24} y={266} fill="var(--muted)" fontSize={10.5}>“有序敏感”指数据接近有序时能否变快;插入排序高敏感,选择、归并、堆排完全不敏感</text>
+  </svg>
+</Figure>
+
+**工程实践里的"混合策略"**。真实的排序库很少只用一种算法:标准库的 Timsort 把归并与插入混合(小块用插入、大块用归并,并利用已有的有序段);C++ 的 introsort 把快排、堆排、插入混合(快排为主,递归过深时切堆排保底,小段切插入)。这背后的逻辑正是前几课的取舍:快排平均快但最坏危险,用堆排兜底;小规模时 O(n²) 的常数比 O(n log n) 更低,所以切成插入。
+
+<Figure chapter={10} index={2} title="混合排序:各取所长" description="左:Timsort = 识别有序段 + 小块插入 + 大块归并;右:Introsort = 快排主力 + 递归过深切堆排 + 小段切插入">
+  <svg viewBox="0 0 680 210" role="img" aria-label="混合排序策略">
+    <g>
+      <text x={24} y={22} fill="var(--brand)" fontSize={12.5} fontWeight="bold">Timsort(稳定,用于 Python/Java 对象排序)</text>
+      <rect x={24} y={36} width={300} height={30} rx={7} fill="var(--surface-muted)" stroke="var(--line)" strokeWidth={1.2} />
+      <text x={40} y={56} fill="var(--ink)" fontSize={11}>识别天然有序段(run)</text>
+      <rect x={24} y={72} width={300} height={30} rx={7} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.3} />
+      <text x={40} y={92} fill="var(--ink)" fontSize={11}>短 run → 插入排序补齐</text>
+      <rect x={24} y={108} width={300} height={30} rx={7} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.3} />
+      <text x={40} y={128} fill="var(--ink)" fontSize={11}>长 run → 归并合并(稳定)</text>
+      <text x={24} y={164} fill="var(--muted)" fontSize={10.5}>真实数据常带部分有序,识别出来就能省大量工作</text>
+    </g>
+    <g>
+      <text x={360} y={22} fill="var(--brand)" fontSize={12.5} fontWeight="bold">Introsort(原地,用于 C++ std::sort)</text>
+      <rect x={360} y={36} width={300} height={30} rx={7} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.3} />
+      <text x={376} y={56} fill="var(--ink)" fontSize={11}>快排为主(分区 + 递归)</text>
+      <rect x={360} y={72} width={300} height={30} rx={7} fill="var(--surface-muted)" stroke="var(--line)" strokeWidth={1.2} />
+      <text x={376} y={92} fill="var(--ink)" fontSize={11}>递归过深 → 切堆排(防 O(n²))</text>
+      <rect x={360} y={108} width={300} height={30} rx={7} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.2} />
+      <text x={376} y={128} fill="var(--ink)" fontSize={11}>小段(如 &lt; 16)→ 切插入</text>
+      <text x={360} y={164} fill="var(--muted)" fontSize={10.5}>快排的速度 + 堆排的最坏保证 + 插入的小规模常数优势</text>
+    </g>
+    <text x={24} y={196} fill="var(--muted)" fontSize={10.5}>结论:没有单一最优算法,真实实现都在做“分情况挑最优”</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+对比表里的每一格都能在对应课时找到依据:O(n²) 来自双重循环;O(n log n) 来自每层 O(n)、共 log n 层(或 n 次 O(log n) 的堆操作);稳定性来自"相等元素是否会被跨越交换"。校验一致性时,用一组随机数据同时跑多种实现,比较结果是否与内置排序一致——这是最实用的验证手段。
+
+反例检验:三种排序对 [9,3,7,1,5,3,8] 的结果必须完全一致;若某个实现有 bug(如边界写错),随机数据交叉验证会立刻暴露。
+
+## 时间与空间
+
+小规模(n ≲ 16):插入排序的常数最小,往往最快。中等规模:快排。大规模 + 要求稳定:归并或 Timsort。内存紧张:堆排。整数且范围窄:基数。最坏情况敏感的实时场景:堆排或归并。这张"决策清单"比记住复杂度排名更有用。
+
+## 边界情况
+
+数据近乎有序:插入排序、Timsort 大赢;快排若基准选得不好会退化。数据全部相等:快排的三路分区、基数排序都很稳;示例版的快排(首元素基准)会退化。超大 n:归并的 O(n) 空间可能吃不消,堆排或快排原地更合适。带多重键、要求稳定:必须用归并或基数,不能用快排、堆排、选择。
+
+## 对照 Python 代码
+
+bubble、insertion、quick 三个函数都做了"不改原数组"的保护(`values[:]` 或返回新列表);quick 用列表推导式分区。最后一行用 random.seed(1) 生成 100 个随机数,断言三种实现与 sorted 结果一致——这是**差分测试**,比单看一组固定数据更能暴露 bug。对照运行输出:三种排序结果一致,百级随机数据结果一致 True。
+
+<PythonCode codeId="sorting-comparison" />
+
+对照输出里的 True 是关键:它意味着三种实现互不矛盾、且都符合内置语义。自己改动某个算法后重跑,这个断言就是安全网。
+
+## 检查一下理解
+
+先口头推演:要排 100 万个带时间戳的日志并要求稳定,选哪个算法?为什么选择排序对近乎有序的输入没有任何加速?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+八种排序的对比与选型清单到手,混合策略也揭示了真实库的做法。但所有讨论都建立在一个前提上:数据小到能一次放进内存。当数据大到装不下——几十 GB 的日志、上百亿条记录——排序就不只是"选算法"的问题了。下一课走出内存,看外部排序怎样用"分块排序 + 多路归并"处理和内存一样大的数据。

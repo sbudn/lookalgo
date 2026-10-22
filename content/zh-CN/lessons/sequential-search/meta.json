@@ -1,0 +1,16 @@
+{
+  "lessonId": "sequential-search",
+  "locale": "zh-CN",
+  "title": "顺序查找与哨兵技巧",
+  "summary": "从头到尾逐个比较是最朴素的查找；哨兵让循环省掉越界判断。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "实现朴素的顺序查找",
+    "用哨兵减少每次循环的边界判断"
+  ],
+  "codeLanguage": "python",
+  "codeId": "sequential-search",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

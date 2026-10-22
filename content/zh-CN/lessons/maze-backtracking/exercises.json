@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "maze-backtracking-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "回溯时「恢复现场」（取消走过的标记）的目的是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "让路径更短"
+      },
+      {
+        "id": "b",
+        "text": "让其他路线仍能经过该格"
+      },
+      {
+        "id": "c",
+        "text": "增加尝试次数"
+      },
+      {
+        "id": "d",
+        "text": "防止数组越界"
+      }
+    ],
+    "answer": "b",
+    "hint": "这条路线失败不代表格子永远不能走。",
+    "explanation": "撤销标记后，换一条路线尝试时该格子仍可用，保证穷举所有可能。",
+    "knowledgePoint": "backtrack-restore"
+  },
+  {
+    "exerciseId": "maze-backtracking-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "3×3 迷宫从 (0,0) 走到 (2,2)，每次只能向下或向右一格，最短路径共经过多少个格子？",
+    "answer": 5,
+    "valueKind": "number",
+    "hint": "数一数步数。",
+    "explanation": "需要 2 次向下、2 次向右共 4 步，加上起点共 5 个格子。",
+    "knowledgePoint": "maze-path-length"
+  },
+  {
+    "exerciseId": "maze-backtracking-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "escape 找到出口、逐层返回 True 的路上，为什么不再恢复标记、也不弹出路径？",
+    "options": [
+      {
+        "id": "a",
+        "text": "True 短路：成功路径上的标记与路径正是最终答案，要原样保留"
+      },
+      {
+        "id": "b",
+        "text": "标记会随函数返回自动消失"
+      },
+      {
+        "id": "c",
+        "text": "出口格子比较特殊，不需要清理"
+      },
+      {
+        "id": "d",
+        "text": "其实也需要恢复，只是示例偷懒了"
+      }
+    ],
+    "answer": "a",
+    "hint": "对比返回 False 的分支：恢复动作恰好只写在失败的那条路上。",
+    "explanation": "恢复与弹出的分界线就是返回值：False 分支撤销本层修改、让父层换路重试；\nTrue 分支逐层上抛时，path 里剩下的正是入口到出口的完整路径，maze 里的标记也是这条路的痕迹——它们就是答案本身。",
+    "knowledgePoint": "backtrack-keep-on-success"
+  }
+]

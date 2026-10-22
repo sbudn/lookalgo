@@ -1,0 +1,128 @@
+## 主输入
+
+输入是一个**均匀分布的有序数组** `[10, 20, 30, 40, 50]` 和目标值 `40`。输出是目标的下标 `3`。若目标不存在(比如找 `35`),输出 `-1`。
+
+二分查找每次都从正中间切开。但如果你要查一本按页码排序的书里的第 800 页,你不会从中间(第 500 页)开始,而是**直接翻到大约 800/1000 的位置**——你用了"页码分布均匀"这个常识。插值查找把这个直觉写成公式:根据目标值在区间两端之间的位置,按比例估算它该在哪。
+
+## 静态步骤表
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | 取全区间 `low=0, high=n−1` | 目标需落在 `values[low]` 与 `values[high]` 之间 |
+| 2 | 计算插值位置 `pos = low + (target−values[low])×(high−low)/(values[high]−values[low])` | 按数值比例定位 |
+| 3 | 若 `values[pos] == target`,返回 `pos` | 一步命中 |
+| 4 | 若 `values[pos] < target`,`low = pos+1`;否则 `high = pos−1` | 排除 pos 及一侧 |
+| 5 | 区间为空或目标越出两端时,返回 `-1` | 失败 |
+
+## 思想讲解
+
+插值查找的核心是**用一个线性模型预测位置**。它假设 `values` 是等差的:数值和下标成正比。于是目标落在区间内的相对位置,就是它的值在两端值之间的相对比例:
+
+```
+比例 k = (target − values[low]) / (values[high] − values[low])     ∈ [0, 1]
+位置 pos = low + k × (high − low)
+```
+
+在 `[10,20,30,40,50]` 中查 `40`:`k = (40−10)/(50−10) = 30/40 = 0.75`,`pos = 0 + 0.75×4 = 3`——**一步命中**,而二分要找 2 次。图 11-3 把这个"按比例尺定位"的过程画了出来:目标值在数值轴上所处的位置,直接映射成数组下标轴上的位置。
+
+<Figure chapter={11} index={3} title="插值查找:按数值比例直接定位" description="数组均匀分布时,值轴与下标轴是同一把尺子的两个刻度:target=40 处在 [10,50] 的 75% 处,对应下标轴 0.75×4=3,一步命中;下方画出同一次查找二分要找两次">
+  <svg viewBox="0 0 680 250" role="img" aria-label="插值查找按比例定位">
+    <text x={24} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">在均匀数组 [10, 20, 30, 40, 50] 中查 40</text>
+    {[10, 20, 30, 40, 50].map((v, j) => (
+      <g key={j}>
+        <rect x={40 + j * 120} y={44} width={100} height={40} rx={8}
+          fill={j === 3 ? "var(--success)" : "var(--surface)"}
+          stroke={j === 3 ? "var(--success)" : "var(--line)"} strokeWidth={j === 3 ? 2 : 1.2} />
+        <text x={90 + j * 120} y={70} textAnchor="middle"
+          fill={j === 3 ? "#fff" : "var(--ink)"} fontSize={16}>{v}</text>
+        <text x={90 + j * 120} y={100} textAnchor="middle" fill="var(--muted)" fontSize={10.5}>下标 {j}</text>
+      </g>
+    ))}
+    <line x1={40} y1={126} x2={640} y2={126} stroke="var(--line)" strokeWidth={1.4} />
+    <text x={40} y={146} fill="var(--muted)" fontSize={10.5}>值 10</text>
+    <text x={610} y={146} textAnchor="end" fill="var(--muted)" fontSize={10.5}>值 50</text>
+    <text x={340} y={146} textAnchor="middle" fill="var(--muted)" fontSize={10.5}>值 30 在下标 2(50% 处)</text>
+    <path d="M 406 140 L 406 88" stroke="var(--accent)" strokeWidth={1.8} fill="none" />
+    <text x={414} y={160} fill="var(--accent)" fontSize={11}>40 在 75% 处 ⇒ 下标 3</text>
+    <text x={24} y={188} fill="var(--muted)" fontSize={10.5}>公式：pos = 0 + (40−10)×(4−0)/(50−10) = 3</text>
+    <text x={24} y={208} fill="var(--success)" fontSize={10.5}>插值查找：比较 1 次命中</text>
+    <text x={24} y={228} fill="var(--danger)" fontSize={10.5}>二分查找：先比下标 2(值 30)，再比下标 3(值 40)，2 次命中</text>
+  </svg>
+</Figure>
+
+**为什么它更快?** 因为它在"猜测"而非"折半"。二分把候选砍一半,与数据的分布无关;插值则利用"数值→下标"近似线性的规律,一步就跳到很接近的位置。在**均匀数据**上,插值查找的平均比较次数约 log log n——比二分的 log n 还要少一个 log,几乎可以说是"接近常数"。
+
+**但它的假设很脆弱**。一旦数据分布不均匀,线性模型的预测就会失准。图 11-4 展示一个极端例子:数据 `[1, 2, 3, 100, 101, 102, 103]` 中查 103,插值公式会因为前段密集而对位置估计不足,探测点反复在右侧小幅挪动,退化到接近线性查找。所以插值查找的"快"是有条件的:数据越接近均匀,它越神;越偏态,它越糟。
+
+<Figure chapter={11} index={4} title="分布不均时插值查找会退化" description="数据 [1,2,3,100,101,102,103] 中查 103:前半段密集使得按比例估算的位置总是偏左,探测点被一步步推向右端,逐步逼近线性查找;右图对比均匀数据上一步命中的情形">
+  <svg viewBox="0 0 680 262" role="img" aria-label="插值查找退化对比">
+    <g>
+      <text x={24} y={22} fill="var(--danger)" fontSize={12} fontWeight="bold">偏态数据：探测点一步步右挪</text>
+      {[1, 2, 3, 100, 101, 102, 103].map((v, j) => (
+        <rect key={j} x={24 + j * 44} y={38} width={38} height={30} rx={5}
+          fill={j >= 3 ? "var(--accent-soft)" : "var(--surface)"}
+          stroke={j >= 3 ? "var(--accent)" : "var(--line)"} strokeWidth={1.1} />
+      ))}
+      {[1, 2, 3, 100, 101, 102, 103].map((v, j) => (
+        <text key={j} x={43 + j * 44} y={58} textAnchor="middle" fill="var(--ink)" fontSize={10}>{v}</text>
+      ))}
+      {[2, 3, 4, 5, 6].map((idx, k) => (
+        <g key={k}>
+          <path d={`M ${43 + idx * 44} ${k === 0 ? 34 : 76 + k * 16} L ${43 + idx * 44} ${72 + k * 16}`} stroke="var(--danger)" strokeWidth={1.4} fill="none" />
+          <text x={52 + idx * 44} y={80 + k * 16} fill="var(--danger)" fontSize={9.5}>第{k + 1}次:下标{idx}</text>
+        </g>
+      ))}
+      <text x={24} y={176} fill="var(--danger)" fontSize={10.5}>5 次探测才命中，几乎等于从右端逐个试</text>
+    </g>
+    <line x1={344} y1={16} x2={344} y2={244} stroke="var(--line)" strokeWidth={1} strokeDasharray="4 3" />
+    <g>
+      <text x={360} y={22} fill="var(--success)" fontSize={12} fontWeight="bold">均匀数据：一步命中</text>
+      {[10, 20, 30, 40, 50].map((v, j) => (
+        <rect key={j} x={360 + j * 56} y={38} width={48} height={30} rx={5}
+          fill={j === 3 ? "var(--success)" : "var(--surface)"}
+          stroke={j === 3 ? "var(--success)" : "var(--line)"} strokeWidth={j === 3 ? 1.8 : 1.1} />
+      ))}
+      {[10, 20, 30, 40, 50].map((v, j) => (
+        <text key={j} x={384 + j * 56} y={58} textAnchor="middle"
+          fill={j === 3 ? "#fff" : "var(--ink)"} fontSize={10.5}>{v}</text>
+      ))}
+      <path d="M 528 34 L 528 72" stroke="var(--success)" strokeWidth={1.6} fill="none" />
+      <text x={536} y={80} fill="var(--success)" fontSize={10}>1 次命中</text>
+      <text x={360} y={176} fill="var(--success)" fontSize={10.5}>查 40 时 pos 直接算到下标 3</text>
+    </g>
+    <text x={24} y={212} fill="var(--muted)" fontSize={10.5}>插值查找的加速来自"数据近似均匀"这一假设：假设成立则 O(log log n)，假设破灭则退化到 O(n)</text>
+    <text x={24} y={236} fill="var(--muted)" fontSize={10.5}>工程做法：先检查数据是否近似均匀（或设探测次数上限），不满足就退回二分</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+和二分一样,插值查找依赖**循环不变式**:目标若存在,必在当前区间 `[low, high]` 内。关键在排除逻辑——`values` 有序且各元素互不相等时,若 `values[pos] < target`,则下标 ≤ pos 的元素都 ≤ `values[pos]` < target,可安全地把 `low` 提到 `pos+1`;反之把 `high` 降到 `pos−1`。每轮区间严格收缩,故不会漏掉答案,也不会死循环。
+
+有一个容易踩的坑:`pos` 是**估算**出来的,可能落在区间外(当目标恰好等于 `values[high]` 或逼近两端,或数据分布不均导致整数除法截断偏离)。所以循环条件必须同时检查 `values[low] <= target <= values[high]`——一旦目标越出数值范围就立即判负,否则 `pos` 可能越界访问。
+
+## 时间与空间
+
+均匀分布下平均 O(log log n),最坏仍 O(n)(退化情形)。空间 O(1),只用了几个下标和临时变量。注意它要求**有序 + 数值型键**(能算比例);字符串这类不能做插值,只能二分。它也不改变输入。
+
+## 边界情况
+
+`values[high] == values[low]`(区间内所有值相同):分母为零,必须先特判退出——代码里 `if values[high] == values[low]: break` 就是防这个。目标等于区间端点:直接命中,`pos` 会落在 `low` 或 `high`。目标越出 [min, max]:循环条件的第一项挡住,返回 `-1`。空列表:`high = −1 < low`,不进循环。整数除法向下取整可能让 `pos` 比精确值偏左一格,但只要排除逻辑对,只是多走一两轮,不影响正确性。
+
+## 对照 Python 代码
+
+`interpolation_search(values, target)` 的 while 条件一眼看穿了两个前提:区间非空(`low <= high`)且目标落在两端值之间(`values[low] <= target <= values[high]`)。对照运行输出:找 `40` 得下标 `3`(一步),找 `35` 得 `-1`(越界判负)。C 版本用同样的整数公式,注意除法前把乘积算成整型以避免截断误差。
+
+<PythonCode codeId="interpolation-search" />
+
+对照输出核对第二步:找 `35` 时,虽然 `35` 在 `[10,50]` 内,但数组里没有这个值,插值会先命中 `30` 或 `40` 然后逐步收缩,最终区间变空返回 `-1`——多走几步,但这正是正确性的体现。
+
+## 检查一下理解
+
+先口头推演:在 `[10,20,30,40,50]` 里查 `20`,`pos` 算出来是几?查 `5` 呢,循环进得去吗?再想:插值查找对"数据必须均匀"的依赖,能不能通过先统计分布来规避?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+插值查找把"按比例猜测"引入了查找:在均匀数据上它比二分更快,但它把"有序"的前提升级成了"有序且分布均匀",代价是分布不均时的退化。下一课换一个思路——不求最快命中,而是求**用最简单的运算**切分区间:如何只用加减法(不用除法)完成类似二分的效果?斐波那契查找给出的答案,是黄金分割。

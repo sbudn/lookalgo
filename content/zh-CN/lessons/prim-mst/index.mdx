@@ -1,0 +1,120 @@
+## 主输入
+
+输入是同一张带权无向图,但用邻接表给出:A→`{B:1, C:3}`,B→`{A:1, C:2, D:5}`,C→`{A:3, B:2, D:4}`,D→`{B:5, C:4}`。输出是与上一课相同的最小生成树边集——[(A,B,1), (B,C,2), (C,D,4)],总权值 7。路径一模一样,但走法完全不同。
+
+上一课的 Kruskal 以"边"为中心,排序一次、扫一遍;本课的 Prim 以"点"为中心,从一颗种子出发不断长大。两条路殊途同归,这正是最小生成树问题最迷人的地方。
+
+## 静态步骤表
+
+Prim 有三样状态,缺一不可:
+
+| 状态 | 含义 |
+| --- | --- |
+| in_tree | 已经在生成树里的顶点集合(起点先放进去) |
+| best | 记录每个树外顶点"到树内的最短边权重" |
+| parent | 记录那条最短边的树内端点,用来还原选边 |
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | 把起点放进 in_tree,best 初始化为 ∞ | 树的种子 |
+| 2 | 重复直到 in_tree 覆盖所有顶点 | 每次拉进一个点 |
+| 3 | 在树外顶点中找 best 最小的那个 v | 离树最近的点 |
+| 4 | 把 (parent[v], v, best[v]) 加入树;v 入 in_tree | 命中一条跨界最轻边 |
+| 5 | 用 v 的所有边更新邻居的 best | 松弛:树长大了,别人的距离变近了 |
+
+## 思想讲解
+
+**每一步都跨过一次切割**。树内是一组点 A,树外是另一组 B。要把树连通到外面,必须有一条边跨越 A 与 B。由割性质,A、B 之间最轻的那条边一定在最小生成树里。Prim 每一步就做这件事:在所有跨界边里挑最轻的,然后把新的顶点拉进树——图 9-1 把"跨界最轻边"画成加粗线,每一步都恰好选中它。
+
+<Figure chapter={9} index={1} title="Prim:每一步跨一次切割,拉进最近的点" description="三步快照:① 树内 {A},跨界最轻边 A-B(1);② 树内 {A,B},跨界最轻边 B-C(2);③ 树内 {A,B,C},跨界最轻边 C-D(4)">
+  <svg viewBox="0 0 680 248" role="img" aria-label="Prim 三步选边">
+    {[
+      { inTree: ["A"], pick: "A-B(1)", nodes: [{ k: "A", x: 96, y: 76, in: true }, { k: "B", x: 176, y: 176, in: false }, { k: "C", x: 296, y: 176, in: false }, { k: "D", x: 376, y: 76, in: false }], edges: [[96, 76, 176, 176, true], [96, 76, 296, 176, false], [176, 176, 296, 176, false], [176, 176, 376, 76, false], [296, 176, 376, 76, false]], title: "① 树内 {A}" },
+      { inTree: ["A", "B"], pick: "B-C(2)", nodes: [{ k: "A", x: 96, y: 76, in: true }, { k: "B", x: 176, y: 176, in: true }, { k: "C", x: 296, y: 176, in: false }, { k: "D", x: 376, y: 76, in: false }], edges: [[96, 76, 176, 176, true], [96, 76, 296, 176, false], [176, 176, 296, 176, true], [176, 176, 376, 76, false], [296, 176, 376, 76, false]], title: "② 树内 {A, B}" },
+      { inTree: ["A", "B", "C"], pick: "C-D(4)", nodes: [{ k: "A", x: 96, y: 76, in: true }, { k: "B", x: 176, y: 176, in: true }, { k: "C", x: 296, y: 176, in: true }, { k: "D", x: 376, y: 76, in: false }], edges: [[96, 76, 176, 176, true], [96, 76, 296, 176, false], [176, 176, 296, 176, true], [176, 176, 376, 76, false], [296, 176, 376, 76, true]], title: "③ 树内 {A, B, C}" },
+    ].map((snap, si) => (
+      <g key={si} transform={`translate(${si * 224}, 0)`}>
+        <text x={16} y={22} fill="var(--brand)" fontSize={12} fontWeight="bold">{snap.title}</text>
+        {snap.edges.map(([x1, y1, x2, y2, hot], i) => (
+          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={hot ? "var(--accent)" : "var(--line)"} strokeWidth={hot ? 2.6 : 1.4} />
+        ))}
+        {snap.nodes.map((n) => (
+          <g key={n.k}>
+            <circle cx={n.x} cy={n.y} r={16} fill={n.in ? "var(--accent-soft)" : "var(--surface)"} stroke={n.in ? "var(--accent)" : "var(--line)"} strokeWidth={n.in ? 1.9 : 1.4} />
+            <text x={n.x} y={n.y + 4.5} textAnchor="middle" fill="var(--ink)" fontSize={12} fontWeight={n.in ? "bold" : "normal"}>{n.k}</text>
+          </g>
+        ))}
+        <text x={16} y={220} fill="var(--accent)" fontSize={11} fontWeight="bold">选中 {snap.pick}</text>
+      </g>
+    ))}
+    <text x={24} y={240} fill="var(--muted)" fontSize={10.5}>加粗 = 本步跨越「树内 / 树外」的最轻边;实心高亮顶点 = 已在树内</text>
+  </svg>
+</Figure>
+
+**"松弛"是 Prim 的灵魂**。每拉进一个新顶点 v,树外每个顶点 w 到树的距离都可能因为 v 的加入而变短——原来只能绕远的路径,现在可以经由 v 走近路。所以第 5 步要用 v 的每条边去"试探"邻居:w 目前记的 best 若比 w 到 v 的边更大,就更新 best 与 parent。图 9-2 把第 5 步单独拆开:C 的 best 原本是 3(直接 A-C),B 入树后变成 2(经 B),于是 parent 从 A 改成 B。
+
+<Figure chapter={9} index={2} title="松弛:B 入树后,C 的最近距离更新" description="左:树内 {A} 时 C 只能走 A-C(3);右:B 入树后出现更近的 B-C(2),C 的 best 与 parent 一并更新">
+  <svg viewBox="0 0 680 200" role="img" aria-label="Prim 松弛过程">
+    <g>
+      <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">B 入树前:C 的候选只有 A-C(3)</text>
+      <line x1={90} y1={78} x2={230} y2={140} stroke="var(--accent)" strokeWidth={2.4} />
+      <text x={130} y={98} fill="var(--accent)" fontSize={11}>3</text>
+      <line x1={90} y1={78} x2={90} y2={150} stroke="var(--line)" strokeWidth={1.4} strokeDasharray="4 3" />
+      <circle cx={90} cy={78} r={17} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.9} />
+      <text x={90} y={83} textAnchor="middle" fill="var(--ink)" fontSize={12.5} fontWeight="bold">A</text>
+      <circle cx={230} cy={148} r={17} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.4} />
+      <text x={230} y={153} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>C</text>
+      <text x={24} y={186} fill="var(--muted)" fontSize={10.5}>best[C] = 3,parent[C] = A</text>
+    </g>
+    <g>
+      <text x={360} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">B 入树后:发现更近的 B-C(2)</text>
+      <line x1={420} y1={78} x2={420} y2={148} stroke="var(--line)" strokeWidth={1.6} />
+      <text x={428} y={118} fill="var(--muted)" fontSize={11}>1</text>
+      <line x1={420} y1={148} x2={560} y2={148} stroke="var(--accent)" strokeWidth={2.4} />
+      <text x={486} y={166} fill="var(--accent)" fontSize={11}>2</text>
+      <circle cx={420} cy={78} r={17} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.9} />
+      <text x={420} y={83} textAnchor="middle" fill="var(--ink)" fontSize={12.5} fontWeight="bold">A</text>
+      <circle cx={420} cy={148} r={17} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.9} />
+      <text x={420} y={153} textAnchor="middle" fill="var(--ink)" fontSize={12.5} fontWeight="bold">B</text>
+      <circle cx={560} cy={148} r={17} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.4} />
+      <text x={560} y={153} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>C</text>
+      <text x={360} y={186} fill="var(--accent)" fontSize={10.5}>best[C]:3 → 2,parent[C]:A → B</text>
+    </g>
+  </svg>
+</Figure>
+
+**与 Kruskal 的取舍**。Prim 用 best 数组找"离树最近的点",朴素实现每轮 O(V)、共 V 轮,总 O(V²)——与边数无关,稠密图(E ≈ V²)反而更快;用堆优化可降到 O(E log V),适合稀疏图。Kruskal 的排序 O(E log E) 天然偏向稀疏图。一句话:边多选 Prim,边少选 Kruskal。
+
+## 正确性
+
+**割性质**再次是基石。每轮选中的跨界最轻边,由割性质必属于某棵最小生成树;把它的树外端点拉进来后,树仍是某棵 MST 的子树部分。归纳到 V−1 条边时,树覆盖全部顶点且是某棵 MST 的子图,即 MST 本身。
+
+**松弛为什么不破坏正确性**:best[w] 始终记录"w 到当前树内所有点的最短边"——初始化为 ∞,每有新点入树就更新一次。只要新点 v 入树,任何经过 v 的更短连接都被算进 best[w],不漏。
+
+反例检验:若忘了松弛,C 会一直记着 A-C(3),最后选中贵边,总权 8 而非 7;若每轮不从"树外"选点,可能把树内点又拉一次造成环。
+
+## 时间与空间
+
+朴素版:V 轮,每轮在 V 个点中扫 best(O(V))并更新邻居(O(V)),总 O(V²)。堆优化版:把 (连到树内点的距离, 点) 放进优先队列,总 O(E log V)。空间是 best、parent、in_tree 各 O(V),邻接表 O(V+E)。
+
+## 边界情况
+
+单顶点图:不进循环,生成树空集。图不连通:树长到某个顶点后 best 全为 ∞,算法选不出点,应报告不连通(此时得到的是生成森林的一棵)。负权边:Prim 允许负权,与 Kruskal 一样只要求"无向"——但 Dijkstra 不允许负权,这是两课常被混淆的分界。C 版本用二维矩阵存稠密图,朴素 O(V²) 实现最小巧。
+
+## 对照 Python 代码
+
+graph 用嵌套字典存邻接表;外层 while 循环直到 in_tree 覆盖全部顶点;内层双重 for 在所有"树内点 → 树外邻居"的边里挑最轻。注意 best 这里用 best 变量按值比较,不显式维护数组——小规模下这样写最直观。对照运行输出:Prim 选边 [(A,B,1), (B,C,2), (C,D,4)],总权值 7,与 Kruskal 完全一致。C 版本用 best/parent/in_tree 三个数组显式实现,结构更贴近教科书。
+
+<PythonCode codeId="prim-mst" />
+
+对照输出与上一课的结果逐条比对——两条完全不同的路线撞出同一棵树,这就是割性质的力气。
+
+## 检查一下理解
+
+先口头推演:从 D 出发做 Prim,结果会变吗?权值全正与含负权,Prim 会出问题吗?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+Prim 从一颗种子向外长,每一步跨过"树内 / 树外"的切割,用松弛让最近的点浮现。最小生成树的两种经典解法到此收齐。下一课换一个完全不同的问题:不是"怎么把全体连起来最省",而是"从一个点到另一个点怎么走最短"——最短路径算法登场,先看 Dijkstra。

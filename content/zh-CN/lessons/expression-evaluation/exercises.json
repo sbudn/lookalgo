@@ -1,0 +1,52 @@
+[
+  {
+    "exerciseId": "expression-evaluation-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "后序表达式 3 4 + 的值是多少？",
+    "answer": 7,
+    "valueKind": "number",
+    "hint": "遇到运算符就弹出两个操作数。",
+    "explanation": "3 与 4 相加得 7。",
+    "knowledgePoint": "postfix-evaluate"
+  },
+  {
+    "exerciseId": "expression-evaluation-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "前序表达式 + 3 * 4 2 的值是多少？",
+    "answer": 11,
+    "valueKind": "number",
+    "hint": "前序求值从右往左扫，见运算符就弹出两个操作数。",
+    "explanation": "从右往左：4 与 2 入栈，遇到 * 算得 8；再入栈 3，遇到 + 得 3 + 8 = 11。",
+    "knowledgePoint": "prefix-evaluate"
+  },
+  {
+    "exerciseId": "expression-evaluation-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "后序 10 4 - 求值时，若把弹出顺序写反（把先弹出的当作左操作数），结果会变成多少？",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "-6"
+      },
+      {
+        "id": "c",
+        "text": "14"
+      },
+      {
+        "id": "d",
+        "text": "程序报错"
+      }
+    ],
+    "answer": "b",
+    "hint": "后序先弹出的是右操作数，写反后先弹的 4 被当成了左操作数。",
+    "explanation": "正确顺序先弹 4（右），再弹 10（左），算 10 − 4 = 6。\n写反后先弹的 4 当左操作数，算成 4 − 10 = −6。加法乘法有交换律察觉不到这种错，减法立刻暴露。",
+    "knowledgePoint": "operand-order"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "lessonId": "circular-linked-list",
+  "locale": "zh-CN",
+  "title": "环形链表：建立、插入、删除与串接",
+  "summary": "尾节点指回头部形成环：从任何节点出发都能遍历全表，判停条件变成「回到起点」。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "建立环形链表并从任意节点出发遍历",
+    "在环上完成插入与删除"
+  ],
+  "codeLanguage": "python",
+  "codeId": "circular-linked-list",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

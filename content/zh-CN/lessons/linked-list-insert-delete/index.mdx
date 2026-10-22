@@ -1,0 +1,119 @@
+## 主输入
+
+本课的输入是一条已建好的链表 1 → 2 → 3（沿用上一课的 Node 结构：值加一个 next 指针），要做两件事：把新节点 9 插进链表中间，再把 9 删掉恢复原样。每一步都打印整条链，让你亲眼确认指针改动后的形态。
+
+数组的插入要把后面所有元素整体后移，删除要整体前移；链表完全不用搬动任何已有节点——插入与删除只改**两条指针**。代价是必须按顺序走到目标位置。本课的核心口诀是**先接后断**：让新节点先握住右侧，再让左侧改指新节点。顺序反了就断链，如图 4-1。
+
+<Figure chapter={4} index={1} title="在 p 之后插入 s：先接后断，两步两条指针" description="第一步 s.next = p.next；第二步 p.next = s。顺序颠倒会丢失 2 所在的整段">
+  <svg viewBox="0 0 680 240" role="img" aria-label="链表插入两步图">
+    <text x={340} y={22} textAnchor="middle" fill="var(--danger)" fontSize={13} fontWeight="bold">第 0 步（禁止）：先让 p 指向 s，2 从此无人指向，整段丢失</text>
+    {[
+      { y: 50, tag: "第 1 步：s.next = p.next（先接）", hot: "s->2" },
+      { y: 150, tag: "第 2 步：p.next = s（后断）", hot: "p->s" },
+    ].map((row, idx) => (
+      <g key={idx}>
+        <text x={340} y={row.y - 12} textAnchor="middle" fill="var(--brand)" fontSize={13} fontWeight="bold">{row.tag}</text>
+        {[
+          { x: 120, label: "1", hl: idx === 1 },
+          { x: 280, label: "9", hl: true },
+          { x: 440, label: "2", hl: false },
+          { x: 590, label: "3", hl: false },
+        ].map((n, i) => {
+          const skip = idx === 0 && i === 1;
+          if (skip) return null;
+          return (
+            <g key={i}>
+              <rect x={n.x} y={row.y} width={90} height={56} rx={8} fill={n.hl ? "var(--accent-soft)" : "var(--surface)"} stroke={n.hl ? "var(--accent)" : "var(--brand)"} strokeWidth={2} />
+              <text x={n.x + 45} y={row.y + 35} textAnchor="middle" fill="var(--ink)" fontSize={18}>{n.label}</text>
+            </g>
+          );
+        })}
+        <line x1={210} y1={row.y + 28} x2={idx === 0 ? 280 : 280} y2={row.y + 28} stroke="var(--brand)" strokeWidth={2.5} />
+        <polygon points={idx === 0 ? "280,23 288,28 280,33" : "280,23 288,28 280,33"} fill="var(--brand)" />
+        <line x1={370} y1={row.y + 28} x2={idx === 0 ? 440 : 440} y2={row.y + 28} stroke={idx === 0 ? "var(--accent)" : "var(--brand)"} strokeWidth={2.5} />
+        <polygon points={idx === 0 ? "440,23 448,28 440,33" : "440,23 448,28 440,33"} fill={idx === 0 ? "var(--accent)" : "var(--brand)"} />
+        {idx === 1 ? (
+          <g>
+            <line x1={530} y1={row.y + 28} x2={590} y2={row.y + 28} stroke="var(--line)" strokeWidth={2} />
+            <polygon points="590,23 598,28 590,33" fill="var(--line)" />
+          </g>
+        ) : null}
+      </g>
+    ))}
+    <text x={340} y={228} textAnchor="middle" fill="var(--muted)" fontSize={12}>虚线框为尚未接入的 9；两条箭头改完，插入才成立</text>
+  </svg>
+</Figure>
+
+## 静态步骤表
+
+三种位置统一成一套语言无关的步骤（head 为链表头，pos 为目标位置）：
+
+| 步骤 | 动作 | 产出 |
+| --- | --- | --- |
+| 1 定位 | 从 head 出发逐个 next，走到目标前驱节点 p | 指向插入/删除点左侧的指针 |
+| 2 插入 | s.next = p.next；p.next = s | 新节点挂进链中 |
+| 3 删除 | p.next = p.next.next（被删节点从此无人指向） | 目标节点移出链中 |
+| 4 校验 | 从 head 遍历到 NULL，数一遍元素 | 确认不断链、不丢节点 |
+
+尾部插入 = 定位到最后一个节点后执行步骤 2；头部插入最特殊——没有前驱，直接 `s.next = head; head = s`，头指针本身要更新。整张表没有数组搬移的字样，这正是链表与数组的分水岭。
+
+## 思想讲解
+
+链表插入删除的全部秘密在于：**节点之间的关系只由指针决定，与内存位置无关**。数组靠「位置相邻」表达顺序，动一个元素就得挪动后面全部；链表靠「谁指向谁」表达顺序，只要把两条指针接到正确目标，新节点在内存里住哪里都行。所以插入 9 的两步本质上是重新签署两份「指向协议」：9 签下 2，1 改签 9。
+
+**先接后断**的正确性可以一句话说清：任意时刻，2 这段链表都必须至少被一个指针指着。先让 9 握住 2，2 有了新主人，1 才敢放手改指 9；反过来先改 1，1 与 2 之间的唯一联系被剪断，2 起的整段链从此不可达——数据没有立刻消失（内存还在），但从此找不到，等于丢失。删除同理：让 p 直接指向被删节点的后继，被删节点就自然脱离链条，如图 4-2。
+
+<Figure chapter={4} index={2} title="删除节点 s：p 跨过 s 直接指向后继" description="p.next = s.next 一条指针完成；s 此后不可达，C 中还需 free 释放">
+  <svg viewBox="0 0 680 150" role="img" aria-label="链表删除图">
+    {[
+      { x: 100, label: "1", hl: false },
+      { x: 280, label: "9", hl: true, dead: true },
+      { x: 460, label: "2", hl: false },
+    ].map((n) => (
+      <g key={n.label}>
+        <rect x={n.x} y={45} width={90} height={56} rx={8} fill={n.dead ? "var(--surface-muted)" : "var(--surface)"} stroke={n.dead ? "var(--danger)" : "var(--brand)"} strokeWidth={n.dead ? 2 : 2} strokeDasharray={n.dead ? "6 4" : undefined} />
+        <text x={n.x + 45} y={80} textAnchor="middle" fill={n.dead ? "var(--danger)" : "var(--ink)"} fontSize={18}>{n.label}</text>
+      </g>
+    ))}
+    <line x1={190} y1={73} x2={460} y2={73} stroke="var(--brand)" strokeWidth={2.5} />
+    <polygon points="460,68 468,73 460,78" fill="var(--brand)" />
+    <text x={325} y={60} textAnchor="middle" fill="var(--brand)" fontSize={12} fontWeight="bold">p.next = s.next（跨过 9）</text>
+    <text x={325} y={130} textAnchor="middle" fill="var(--muted)" fontSize={12}>9 的 next 仍指着 2，但已无人指向 9：虚线框表示脱离链条</text>
+  </svg>
+</Figure>
+
+## 正确性
+
+插入的正确性论证：步骤 2 完成后，从 head 出发的遍历序列恰好是「原序列在 p 之后多一个 s」。两个方向的证据——s.next 指向原后继，保证 s 之后的段落原封不动；p.next 改指 s，保证 s 之前的段落汇入新节点。两条指针都改过且只改过一次，序列恰好多出一项。顺序不可交换的原因已在图 4-1 说明：第二步依赖第一步保存下来的「原后继」信息。
+
+删除的正确性：p.next = s.next 后，p 的后继直接是 s 的原后继，遍历序列恰好少一项。反例检验两条：其一，只写 p.next = s.next 却在之后还试图访问 s.next 做别的操作，C 中 s 已 free 就成了悬空指针；其二，删除头节点时若忘记更新 head 本身，遍历仍从旧头开始，被删的「头」还在链上——头指针是唯一没有前驱的特殊节点，必须单独处理。
+
+## 时间与空间
+
+定位是主要成本：从 head 走到第 k 个节点要 k 步 next，O(n)。真正改指针的部分是常数工作，O(1)。所以「在第 k 个位置插入/删除」总时间 O(k)；若已持有前驱指针（如本课示例），只需 O(1)。与数组对照：数组定位 O(1) 但搬移 O(n)，链表定位 O(n) 但改指针 O(1)——两者在「随机改」场景下打平，在「已知位置批量改」场景下链表占优。
+
+空间上两种操作都不新增持续开销：插入多一个节点（这是数据的正常增长），删除后 C 需要 free 释放节点（Python 由垃圾回收代办，这正是图 4-2 语言差异清单上的一行）。操作本身的辅助空间是 O(1)，只有定位用的临时指针。
+
+## 边界情况
+
+空链表：没有前驱可言，插入就是「建第一个节点并令 head 指向它」，删除则无事可做且不能假装成功。单节点链表：插入在头之后与在尾之后是同一位置；删除头节点必须把 head 置为 NULL，漏了就会悬空。
+
+头部插入/删除是最高频的出错点：head 本身要更新，函数若按值传 head，调用方的 head 不会变——C 的经典解法是返回新头，或用指向指针的指针（上一课 linked_list.c 的 `Node **cursor` 就是这个技法）。越界定位：数到 NULL 还没走到目标位置，说明请求越出了链长，应当报错而不是硬解引用。C 版本还多一条：被删节点 free 之后绝不再读它的字段。
+
+## 对照 Python 代码
+
+示例三段：建链 1 → 2 → 3；插入 9 用「先接后断」两行——`node.next = head.next` 是图 4-1 第 1 步，`head.next = node` 是第 2 步；删除 9 一行 `head.next = head.next.next`，即图 4-2 的跨过式写法。`to_list` 每次把链转回列表打印，充当「校验」步骤的人工对拍。
+
+<PythonCode codeId="linked-list-insert-delete" />
+
+读代码时注意 Python 没有 free——9 的节点删除后被垃圾回收，不需要、也没有办法手动释放；C 版本结尾必须补上 free 循环。插入只演示了「头节点之后」这一种中间位置，头插入与尾插入请对照静态步骤表自己推一遍指针顺序，本课练习会检查这一点。
+
+## 检查一下理解
+
+先口头推演：在 2 之后插入 9，两条指针各改成了什么？删除 2 呢？如果把插入两步顺序对调，哪一段链会丢失？
+
+<LessonExercises />
+
+## 回顾与下一步
+
+插入与删除只改两条指针，口诀先接后断；定位 O(n)、改指针 O(1)；头节点与空链是需要单独照顾的边界。下一课把指针操作推进一步：反转整条链——每个节点的 next 都要掉头，需要三个指针接力才不会断链；顺带完成两条链的首尾串接。

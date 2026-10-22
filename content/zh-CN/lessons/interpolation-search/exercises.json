@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "interpolation-search-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "在 [10, 20, 30, 40, 50] 中查找 40，插值公式算出的探测下标是多少？",
+    "answer": 3,
+    "valueKind": "number",
+    "hint": "pos = 0 + (40−10)×4 ÷ 40。",
+    "explanation": "(40−10)×(4−0)//(50−10) = 3，一步命中。",
+    "knowledgePoint": "interpolation-pos"
+  },
+  {
+    "exerciseId": "interpolation-search-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "当数据分布很不均匀时，插值查找会怎样？",
+    "options": [
+      {
+        "id": "a",
+        "text": "一定比二分快"
+      },
+      {
+        "id": "b",
+        "text": "可能退化到接近线性查找"
+      },
+      {
+        "id": "c",
+        "text": "自动切换成哈希"
+      },
+      {
+        "id": "d",
+        "text": "无法运行"
+      }
+    ],
+    "answer": "b",
+    "hint": "估算的位置可能离目标很远。",
+    "explanation": "估算依赖均匀分布假设，分布不均时探测点反复偏移，接近逐个查找。",
+    "knowledgePoint": "interpolation-degrade"
+  },
+  {
+    "exerciseId": "interpolation-search-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "插值查找的 while 循环为什么要额外判断 values[low] <= target <= values[high]？",
+    "options": [
+      {
+        "id": "a",
+        "text": "为了让代码更短"
+      },
+      {
+        "id": "b",
+        "text": "防止目标越出数值范围时 pos 越界，同时尽早判负"
+      },
+      {
+        "id": "c",
+        "text": "为了保持数组有序"
+      },
+      {
+        "id": "d",
+        "text": "插值查找不需要这个判断"
+      }
+    ],
+    "answer": "b",
+    "hint": "pos 是估算值，可能落在 [low, high] 之外。",
+    "explanation": "目标小于最小值或大于最大值时按比例估出的 pos 可能越界；先检查数值范围可直接判定失败。",
+    "knowledgePoint": "interpolation-guard"
+  }
+]

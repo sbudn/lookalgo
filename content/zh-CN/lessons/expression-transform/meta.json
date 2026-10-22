@@ -1,0 +1,16 @@
+{
+  "lessonId": "expression-transform",
+  "locale": "zh-CN",
+  "title": "表达式的表示法：中序转前序与后序",
+  "summary": "运算符写中间是中序、写前面是前序、写后面是后序；用栈按优先级完成转换。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "写出表达式的前序与后序形式",
+    "用栈把中序表达式转换成后序"
+  ],
+  "codeLanguage": "python",
+  "codeId": "expression-transform",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

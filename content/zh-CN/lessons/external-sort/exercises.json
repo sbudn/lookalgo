@@ -1,0 +1,69 @@
+[
+  {
+    "exerciseId": "external-sort-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "外部排序的第一阶段做什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "把数据分块读入内存,块内排序成有序段"
+      },
+      {
+        "id": "b",
+        "text": "直接全量排序"
+      },
+      {
+        "id": "c",
+        "text": "随机打乱数据"
+      },
+      {
+        "id": "d",
+        "text": "统计数据总数"
+      }
+    ],
+    "answer": "a",
+    "hint": "内存一次放不下全部数据。",
+    "explanation": "先分块读入、块内排序成有序段(顺串),再进入多路归并阶段。",
+    "knowledgePoint": "external-stage1"
+  },
+  {
+    "exerciseId": "external-sort-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "3 个有序段做 k 路归并时,每挑一个最小值需要从几个段的队首中比较?",
+    "answer": 3,
+    "valueKind": "number",
+    "hint": "每段都有一个候选。",
+    "explanation": "每段队首各出一个候选,共比较 3 个段首挑出最小。",
+    "knowledgePoint": "k-way-candidates"
+  },
+  {
+    "exerciseId": "external-sort-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "为什么外部排序的归并阶段常用最小堆维护各段队首?",
+    "options": [
+      {
+        "id": "a",
+        "text": "因为堆能自动排序全部元素"
+      },
+      {
+        "id": "b",
+        "text": "因为每次挑最小从 O(k) 降到 O(log k),k 很大时优势明显"
+      },
+      {
+        "id": "c",
+        "text": "因为堆占用的磁盘空间更小"
+      },
+      {
+        "id": "d",
+        "text": "为了减少顺串的数量"
+      }
+    ],
+    "answer": "b",
+    "hint": "朴素做法要把 k 个队首全比一遍。",
+    "explanation": "用堆维护 k 个段首,取最小与替换都只要 O(log k),把每元素的比较代价从 O(k) 降到 O(log k)。",
+    "knowledgePoint": "k-way-heap"
+  }
+]

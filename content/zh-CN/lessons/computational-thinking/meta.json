@@ -1,0 +1,16 @@
+{
+  "lessonId": "computational-thinking",
+  "locale": "zh-CN",
+  "title": "计算思维：分解、模式识别与抽象",
+  "summary": "分解、模式识别、抽象与算法设计四步走，把模糊的大问题变成可执行的步骤。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "用分解把大问题拆成可处理的小问题",
+    "从重复现象中识别模式并抽象成通用步骤"
+  ],
+  "codeLanguage": "python",
+  "codeId": "computational-thinking",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

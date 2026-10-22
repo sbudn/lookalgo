@@ -1,0 +1,57 @@
+[
+  {
+    "exerciseId": "eight-queens-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "棋盘上 (r1, c1) 与 (r2, c2) 位于同一条对角线上的条件是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "|r1 − r2| == |c1 − c2|"
+      },
+      {
+        "id": "b",
+        "text": "r1 == c2"
+      },
+      {
+        "id": "c",
+        "text": "r1 × c1 == r2 × c2"
+      },
+      {
+        "id": "d",
+        "text": "r1 + c1 == r2"
+      }
+    ],
+    "answer": "a",
+    "hint": "对角线上步横竖相等。",
+    "explanation": "行差与列差的绝对值相等时两点同在一条对角线上。",
+    "knowledgePoint": "diagonal-check"
+  },
+  {
+    "exerciseId": "eight-queens-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "4×4 棋盘上放 4 个互不攻击的皇后，共有多少种摆法？",
+    "answer": 2,
+    "valueKind": "number",
+    "hint": "逐行回溯数一数。",
+    "explanation": "只有 [1,3,0,2] 与 [2,0,3,1] 两种。",
+    "knowledgePoint": "four-queens-count"
+  },
+  {
+    "exerciseId": "eight-queens-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "把解 [1, 3, 0, 2] 沿棋盘竖直中线镜像（每行列号变为 3 − c），得到的另一个解是？",
+    "answer": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "valueKind": "integer-array",
+    "hint": "逐行做 3 − c 变换。",
+    "explanation": "镜像后各行列号为 [3−1, 3−3, 3−0, 3−2] = [2, 0, 3, 1]。\n镜像不产生任何冲突（列差只变号、对角线行差列差仍相等），所以它是合法解——这正是 4 皇后的第二个、也是最后一个解。",
+    "knowledgePoint": "queen-mirror"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "lessonId": "linked-list-reverse-concat",
+  "locale": "zh-CN",
+  "title": "单向链表：反转与串接",
+  "summary": "三指针逐个掉头完成就地反转；串接只是把尾指针指向另一条链的头。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用三指针法就地反转链表",
+    "把两条链表首尾相接串成一条"
+  ],
+  "codeLanguage": "python",
+  "codeId": "linked-list-reverse-concat",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

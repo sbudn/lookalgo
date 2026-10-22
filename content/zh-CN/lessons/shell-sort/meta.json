@@ -1,0 +1,16 @@
+{
+  "lessonId": "shell-sort",
+  "locale": "zh-CN",
+  "title": "希尔排序：分组插入",
+  "summary": "先按较大间隔分组做插入排序让数据\"大致有序\"，最后一趟小间隔收尾。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "解释增量序列如何分组",
+    "说明最后一趟插入排序为何变快"
+  ],
+  "codeLanguage": "python",
+  "codeId": "shell-sort",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

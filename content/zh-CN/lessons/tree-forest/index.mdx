@@ -1,0 +1,126 @@
+## 主输入
+
+输入是一棵普通的有根树:根 A 有孩子 B 和 C,B 又有孩子 D。它的孩子数不受限,不是"最多两个"。输出是一棵用二叉树节点装下的等价结构——每个节点只留 left、right 两个指针,却要表达"任意多个孩子"。
+
+难点在于:二叉树只有两个位置,而树的孩子数不限。上一课的线索化改的是空指针的用途,本课改的是指针的含义——left 不再单纯指"左孩子",right 指"右兄弟",一套表示法让家族关系完整住进二叉骨架。
+
+## 静态步骤表
+
+左孩子右兄弟(child-sibling)表示法:
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | node.left ← 它的第一个孩子 | 孩子中最靠左的那个 |
+| 2 | node.right ← 它的下一个兄弟 | 同一父节点下、排在它右边的那个 |
+| 3 | 遍历孩子:从 node.left 出发,沿 right 链逐个走 | right 链即孩子序列 |
+| 4 | 深度遍历:先 node.left 下探,再 node.right 平移到兄弟 | 递归结构不变 |
+| 5 | 森林:各树根互为兄弟,用 right 依次相连 | 森林 → 一棵二叉树 |
+
+## 思想讲解
+
+**一个节点的所有孩子,拉成一条右链**。A 的孩子是 B、C,表示法把 B 挂成 A.left,C 挂成 B.right——孩子关系藏进了"左指针 + 沿右链走"。要遍历 A 的所有孩子,只需从 A.left 开始沿 right 链一路走到底,走完就是所有孩子。孩子有顺序,右链的顺序天然保留了这个顺序。
+
+<Figure chapter={8} index={1} title="左孩子右兄弟:树与二叉骨架的对应" description="左:原树 A(B(D), C);右:同一结构的二叉树表示——实线 left 指向第一个孩子,虚线 right 指向下一个兄弟">
+  <svg viewBox="0 0 680 250" role="img" aria-label="左孩子右兄弟表示法">
+    <g>
+      <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">原树 A(B(D), C)</text>
+      {[[150, 68, 95, 138], [150, 68, 215, 138], [95, 138, 95, 202]].map(([x1, y1, x2, y2], i) => (
+        <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--line)" strokeWidth={1.6} />
+      ))}
+      {[
+        { x: 150, y: 68, v: "A", hot: true },
+        { x: 95, y: 138, v: "B" },
+        { x: 215, y: 138, v: "C" },
+        { x: 95, y: 202, v: "D" },
+      ].map((n) => (
+        <g key={n.v}>
+          <circle cx={n.x} cy={n.y} r={20} fill={n.hot ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={n.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.hot ? 2 : 1.6} />
+          <text x={n.x} y={n.y + 5} textAnchor="middle" fill="var(--ink)" fontSize={14} fontWeight="bold">{n.v}</text>
+        </g>
+      ))}
+      <text x={24} y={242} fill="var(--muted)" fontSize={10.5}>A 有两个孩子 B、C;B 有一个孩子 D</text>
+    </g>
+    <g>
+      <text x={360} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">二叉骨架:A(B(右兄弟 C, 左孩子 D))</text>
+      <line x1={400} y1={68} x2={340} y2={132} stroke="var(--brand)" strokeWidth={2} />
+      <line x1={340} y1={132} x2={470} y2={132} stroke="var(--accent)" strokeWidth={2} strokeDasharray="6 4" />
+      <line x1={340} y1={132} x2={340} y2={200} stroke="var(--brand)" strokeWidth={2} />
+      {[
+        { x: 400, y: 68, v: "A", hot: true },
+        { x: 340, y: 132, v: "B" },
+        { x: 470, y: 132, v: "C" },
+        { x: 340, y: 200, v: "D" },
+      ].map((n) => (
+        <g key={n.v}>
+          <circle cx={n.x} cy={n.y} r={20} fill={n.hot ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={n.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.hot ? 2 : 1.6} />
+          <text x={n.x} y={n.y + 5} textAnchor="middle" fill="var(--ink)" fontSize={14} fontWeight="bold">{n.v}</text>
+        </g>
+      ))}
+      <text x={286} y={112} fill="var(--brand)" fontSize={10.5}>left = 第一个孩子</text>
+      <text x={360} y={116} fill="var(--accent)" fontSize={10.5}>right = 下一个兄弟</text>
+      <text x={360} y={242} fill="var(--muted)" fontSize={10.5}>孩子数不限:几个孩子就是多长的右链</text>
+    </g>
+  </svg>
+</Figure>
+
+**深度遍历的写法几乎不变**。上一课二叉树遍历的递归骨架照抄即可,只是"进入 left"不再表示"深入左子树",而是"下探到第一个孩子";"进入 right"从"走右子树"变成"平移到下一个兄弟"。图 8-2 的缩进输出 A、B、D、C 就是这么走出来的:从 A 下探到 B(孩子),从 B 下探到 D(孩子),D 无孩子无兄弟则回弹,再平移到 C(兄弟)。
+
+<Figure chapter={8} index={2} title="深度遍历:下探加深、平移不变深" description="缩进输出 A、B、D、C 四个节点的行走轨迹:left 边走 depth+1,right 边走 depth 不变,靠一行深度参数的加减区分孩子与兄弟">
+  <svg viewBox="0 0 680 244" role="img" aria-label="左孩子右兄弟的深度遍历轨迹">
+    <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">输出与缩进(depth 变化)</text>
+    {[
+      { line: "A", depth: 0, act: "起点:根 A,depth = 0", hot: true },
+      { line: "  B", depth: 1, act: "A.left → B,下探孩子:depth = 1" },
+      { line: "    D", depth: 2, act: "B.left → D,继续下探:depth = 2" },
+      { line: "  C", depth: 1, act: "D 无孩子无兄弟,回弹;B.right → C 平移兄弟:depth 不变 = 1" },
+    ].map((r, i) => {
+      const y = 40 + i * 32;
+      return (
+        <g key={i}>
+          <rect x={24} y={y} width={632} height={26} rx={6} fill={r.hot ? "var(--accent-soft)" : "var(--surface)"}
+            stroke={r.hot ? "var(--accent)" : "var(--line)"} strokeWidth={r.hot ? 1.6 : 1.1} />
+          <text x={40} y={y + 18} fill="var(--ink)" fontSize={12} fontFamily="monospace">{r.line}</text>
+          <text x={150} y={y + 18} fill="var(--muted)" fontSize={11}>{r.act}</text>
+        </g>
+      );
+    })}
+    <text x={24} y={216} fill="var(--muted)" fontSize={10.5}>同一份递归骨架,只把 "进入 left/right" 的含义从子树换成孩子/兄弟,输出就从序列变成了缩进树</text>
+    <text x={24} y={234} fill="var(--muted)" fontSize={10.5}>森林:把各树根也用 right 串起来,同一套遍历直接把整片森林走完</text>
+  </svg>
+</Figure>
+
+**这套表示法让树、森林、二叉树在同一种节点里统一**。森林是多棵树的集合,把各棵树的根看作互为兄弟、用 right 依次连成一条右链,森林就装进了单棵二叉树;反过来,任意一棵二叉树的 right 链一拆,就还原成一族树。由此,树的任何算法只要在二叉骨架上实现一次,森林与多叉树自动共享——遍历、求高、找父,一套代码通吃。
+
+## 正确性
+
+对应关系是一一的双射:原树里"u 是 v 的第一个孩子" ⟺ 二叉树里 v.left = u;原树里"u 是 v 的下一个兄弟" ⟺ 二叉树里某节点.right = u。原树的每条"父子"边被拆成"父的左指针 + 一条右链",而右链的每个节点恰好是父的一个孩子,不重不漏。
+
+反例检验:若把 A 的第二个孩子 C 直接挂成 A 的另一个位置,二叉树没有第三个位置可选,结构立刻塌陷;若遍历时把 B.right(=C)当成 B 的孩子而非兄弟,缩进会算错层级——图 8-2 的缩进正是靠"下探加深、平移不变深"两个规则共同维持的。
+
+## 时间与空间
+
+表示法不改工作量:原树有 n 个节点 m 条父子边,二叉骨架同样 n 个节点、m 条 left 边、与"孩子数−1"之和相等的 right 边。遍历 O(n)。空间上每个节点仍是两个指针加一份数据,与普通二叉树一致——这也是它的价值:任意多叉树不必为"孩子数组"预留空间,孩子多就右链长,孩子少就右链短,存储按需伸缩。
+
+## 边界情况
+
+单节点树:left、right 皆空,遍历只输出根。叶子节点:left 空(无孩子)但可能有 right(有兄弟)——"叶子"在原树语境下指无孩子,在二叉骨架里它仍可能牵着一条兄弟链,这个差别是理解表示法的关键,别把二叉语义的"叶"直接搬过来。森林为空(零棵树):根为空,任何遍历都返回空序列。
+
+## 对照 Python 代码
+
+Node 复用上一课的结构,只是 left、right 的语义换了。建树的四行 `a.left, b.right, b.left = b, c, d` 对应"孩子"与"兄弟"两类指针;show 函数用 `depth + 1` 表示下探孩子、`depth` 不变表示平移兄弟——一行深度参数的加减,把两条边区分得清清楚楚。对照运行输出依次是 A、B、D、C 四行缩进,以及"A 的左孩子是 B;B 的右兄弟是 C"。C 版本结构照抄,层级靠传参 depth 控制缩进。
+
+<PythonCode codeId="tree-forest" />
+
+对照输出的缩进层级:为什么 D 比 C 深、却排在 C 之前?答不上来就重看 show 的两个递归调用参数。
+
+## 检查一下理解
+
+先口头推演:给 A 再加一个孩子 E(排在 C 之后),二叉骨架里 E 挂在哪里?森林里独立的三棵树,若把它们的根连成右链,哪条遍历序列不变?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+左孩子右兄弟把任意多叉树与森林统一进二叉骨架,存储按需伸缩、算法一套通吃——树结构的表示问题至此收口。下一课换一条完全不同的主线:不再研究树的形状,而是让树为数据压缩服务,用"高频短码、低频长码"造出最优前缀码,哈夫曼树登场。

@@ -1,0 +1,156 @@
+## 主输入
+
+输入是一组权值:1、2、3,可以理解成三个字符各自出现的频次。输出是两样东西:合并步骤 [(1, 2, 3), (3, 3, 6)]——先取最小的 1 和 2 合成节点 3,再取新节点 3 与原权值 3 合成根 6;以及根的权值 6,即全部权值之和。
+
+哈夫曼树要解决的问题是压缩:给每个字符分配一个二进制码,高频字符用短码、低频字符用长码,让一段文本的总编码长度最短。它把"怎么分配"变成"怎么长一棵树"——字符是叶子,从根到叶的路径(左 0 右 1)就是它的码。
+
+## 静态步骤表
+
+每轮都做同一个动作,直到只剩一个节点:
+
+| 步骤 | 动作 | 说明 |
+| --- | --- | --- |
+| 1 | 把所有权值当作 n 棵单节点树 | 初始森林 |
+| 2 | 取出权值最小的两棵树 | 用最小堆保证每次都能快速取到 |
+| 3 | 合成新树:新增一个根,权值 = 两者之和 | 两棵树分别做新根的孩子 |
+| 4 | 新树放回森林 | 参与后续合并 |
+| 5 | 只剩一棵树时停止 | 它就是哈夫曼树 |
+
+权值 `{1, 2, 3}`:第 1 轮取 1、2 合成 3(森林剩 `{3, 3}`);第 2 轮取 3、3 合成 6(只剩一棵)。两轮结束。
+
+## 思想讲解
+
+**为什么每次取最小的两个——直觉与代价**。树上从根到叶的路径长度就是该字符的码长,总编码长度 = Σ(权值 × 码长),这就是**带权路径长度 WPL**。权值大的叶子如果埋得很深,它的权值会乘上一个大的码长,总代价飙升;所以最优策略是让大权值尽量靠近根。每次挑最小的两个合并,等于把"小的"推向深处、"大的"留在浅处——贪心策略在此恰好命中全局最优,这是整本书里贪心法最漂亮的胜利之一。
+
+<Figure chapter={8} index={1} title="权值 {1,2,3} 的哈夫曼树构建" description="左:第一步取 1、2 合并成 3;右:第二步 3 与 3 合并成根 6——左侧 1、2 各下潜两层,权值最大的 3 只下潜一层">
+  <svg viewBox="0 0 680 244" role="img" aria-label="哈夫曼树两步构建">
+    <g>
+      <text x={40} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">① 取最小的 1、2 合并</text>
+      {[[150, 62, 100, 118], [150, 62, 200, 118]].map(([x1, y1, x2, y2], i) => (
+        <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--line)" strokeWidth={1.6} />
+      ))}
+      <circle cx={150} cy={62} r={19} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.8} />
+      <text x={150} y={67} textAnchor="middle" fill="var(--ink)" fontSize={13} fontWeight="bold">3</text>
+      <circle cx={100} cy={118} r={17} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.5} />
+      <text x={100} y={123} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>1</text>
+      <circle cx={200} cy={118} r={17} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.5} />
+      <text x={200} y={123} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>2</text>
+      <text x={40} y={178} fill="var(--muted)" fontSize={10.5}>森林:{"{"}3, 3{"}"}(新树 3 + 原来的 3)</text>
+      <text x={40} y={200} fill="var(--muted)" fontSize={10.5}>叶子 1、2 的码长暂时各为 1</text>
+    </g>
+    <g>
+      <text x={400} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">② 再把两个 3 合并成根</text>
+      <line x1={544} y1={62} x2={470} y2={118} stroke="var(--line)" strokeWidth={1.6} />
+      <line x1={544} y1={62} x2={622} y2={118} stroke="var(--line)" strokeWidth={1.6} />
+      <circle cx={544} cy={62} r={19} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.8} />
+      <text x={544} y={67} textAnchor="middle" fill="var(--ink)" fontSize={13} fontWeight="bold">6</text>
+      <circle cx={470} cy={118} r={17} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.5} />
+      <text x={470} y={123} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>3</text>
+      <circle cx={622} cy={118} r={17} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.5} />
+      <text x={622} y={123} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>3</text>
+      <text x={400} y={178} fill="var(--muted)" fontSize={10.5}>叶子 3(原权值)只下潜 1 层;1、2 下潜 2 层</text>
+      <text x={400} y={200} fill="var(--muted)" fontSize={10.5}>WPL = 3×1 + 1×2 + 2×2 = 9,全树权值和 = 6</text>
+    </g>
+  </svg>
+</Figure>
+
+**前缀码与"内部节点不存字符"**。哈夫曼树只把字符放在叶子上,从根出发的每个分叉二选一,任一字符的码都不可能是另一个字符码的前缀——这叫前缀码,解码时逐个读位、走到叶子就吐出一个字符,不需要任何分隔符。为什么内部节点不能存字符?因为一旦某条路径中途就"命中",它就成了下方所有码的前缀,解码立刻歧义。图 8-1 里内部节点 3、6 只是"路标",真正的信息全在叶子上——图 8-2 给出从树读出的码表,以及一段位流怎样无分隔地解码。
+
+<Figure chapter={8} index={2} title="从树到码表:左 0 右 1,路径就是码" description="左:最终树的每条分叉标上 0/1,从根到叶读出的二进制串就是该字符的码;右:码表与位流 10001 的解码——任一码都不是别的码的前缀,走到叶子就吐字符,无需分隔符">
+  <svg viewBox="0 0 680 264" role="img" aria-label="哈夫曼树读码、码表与解码示例">
+    <text x={30} y={26} fill="var(--brand)" fontSize={13} fontWeight="bold">左 0 右 1:从根到叶读码</text>
+    <line x1={156} y1={66} x2={118} y2={98} stroke="var(--line)" strokeWidth={1.6} />
+    <line x1={180} y1={66} x2={228} y2={98} stroke="var(--line)" strokeWidth={1.6} />
+    <line x1={98} y1={126} x2={78} y2={158} stroke="var(--line)" strokeWidth={1.6} />
+    <line x1={118} y1={126} x2={138} y2={158} stroke="var(--line)" strokeWidth={1.6} />
+    <text x={126} y={76} textAnchor="middle" fill="var(--brand)" fontSize={12} fontWeight="bold">0</text>
+    <text x={214} y={76} textAnchor="middle" fill="var(--accent)" fontSize={12} fontWeight="bold">1</text>
+    <text x={76} y={142} textAnchor="middle" fill="var(--brand)" fontSize={12} fontWeight="bold">0</text>
+    <text x={140} y={142} textAnchor="middle" fill="var(--accent)" fontSize={12} fontWeight="bold">1</text>
+    <circle cx={168} cy={52} r={19} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.8} />
+    <text x={168} y={57} textAnchor="middle" fill="var(--ink)" fontSize={13} fontWeight="bold">6</text>
+    <circle cx={108} cy={112} r={17} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.6} />
+    <text x={108} y={117} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>3</text>
+    <circle cx={238} cy={112} r={17} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.6} />
+    <text x={238} y={117} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>3</text>
+    <circle cx={68} cy={172} r={17} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.6} />
+    <text x={68} y={177} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>1</text>
+    <circle cx={148} cy={172} r={17} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.6} />
+    <text x={148} y={177} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>2</text>
+    <text x={68} y={208} textAnchor="middle" fill="var(--brand-dark)" fontSize={11.5} fontWeight="bold">码 00</text>
+    <text x={148} y={208} textAnchor="middle" fill="var(--brand-dark)" fontSize={11.5} fontWeight="bold">码 01</text>
+    <text x={238} y={208} textAnchor="middle" fill="var(--accent)" fontSize={11.5} fontWeight="bold">码 1</text>
+    <text x={30} y={252} fill="var(--muted)" fontSize={10.5}>内部节点只是路标;码全部落在叶子上,所以任何码都不会是别的码的前缀</text>
+    <text x={352} y={26} fill="var(--brand)" fontSize={13} fontWeight="bold">码表与一次解码</text>
+    <text x={352} y={50} fill="var(--muted)" fontSize={11}>字符(权值)</text>
+    <text x={480} y={50} fill="var(--muted)" fontSize={11}>码</text>
+    <text x={570} y={50} fill="var(--muted)" fontSize={11}>码长</text>
+    {[
+      { c: "字符(权值 1)", code: "00", len: "2", y: 74 },
+      { c: "字符(权值 2)", code: "01", len: "2", y: 98 },
+      { c: "字符(权值 3)", code: "1", len: "1", y: 122 },
+    ].map((row, i) => (
+      <g key={i}>
+        <line x1={352} y1={row.y - 16} x2={640} y2={row.y - 16} stroke="var(--line)" strokeWidth={1} />
+        <text x={352} y={row.y} fill="var(--ink)" fontSize={12}>{row.c}</text>
+        <text x={480} y={row.y} fill="var(--brand-dark)" fontSize={12.5} fontWeight="bold" fontFamily="monospace">{row.code}</text>
+        <text x={570} y={row.y} fill="var(--ink)" fontSize={12}>{row.len}</text>
+      </g>
+    ))}
+    <text x={352} y={148} fill="var(--muted)" fontSize={11}>WPL = 1×2 + 2×2 + 3×1 = 9:大权值拿短码</text>
+    <text x={352} y={172} fill="var(--ink)" fontSize={11.5} fontWeight="bold">位流 10001 的解码:</text>
+    {["1", "0", "0", "0", "1"].map((bit, i) => (
+      <g key={i}>
+        <rect x={352 + i * 38} y={182} width={30} height={26} rx={5} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.3} />
+        <text x={367 + i * 38} y={199} textAnchor="middle" fill="var(--ink)" fontSize={12.5} fontFamily="monospace">{bit}</text>
+      </g>
+    ))}
+    {[
+      { x1: 352, x2: 382, label: "→ 字符 3" },
+      { x1: 390, x2: 458, label: "→ 字符 1" },
+      { x1: 466, x2: 534, label: "→ 字符 2" },
+    ].map((g, i) => (
+      <g key={i}>
+        <path d={`M ${g.x1 + 3} 214 L ${g.x1 + 3} 219 L ${g.x2 - 3} 219 L ${g.x2 - 3} 214`} fill="none" stroke="var(--accent)" strokeWidth={1.3} />
+        <text x={(g.x1 + g.x2) / 2} y={236} textAnchor="middle" fill="var(--accent)" fontSize={11} fontWeight="bold">{g.label}</text>
+      </g>
+    ))}
+    <text x={640} y={252} textAnchor="end" fill="var(--muted)" fontSize={10.5}>无前缀冲突:读到叶子就输出,继续读下一位</text>
+  </svg>
+</Figure>
+
+**最小堆是"每次取最小两个"的引擎**。若每轮都重新扫一遍森林找最小的两个,n 个叶子要合并 n−1 轮,每轮 O(n),总开销 O(n²)。一个最小堆让"取最小"变成 O(log n),总开销降到 O(n log n)。这也是堆结构最著名的应用之一——下一课 heap 会亲手把上浮、下滤写出来,本课的 heapq 正是它的库版本。
+
+## 正确性
+
+贪心选择性质:设 w₁、w₂ 是权值最小的两个叶子,必存在一棵最优树,其中 w₁、w₂ 是深度最大的兄弟叶子。交换论证——若 w₁ 不深,把它与最深的叶子对调,总 WPL 不会变大(把小的换下去、大的提上来,加权和只会减);同理可让 w₁、w₂ 成为兄弟。于是"先合并最小的两个"不会错过最优解。
+
+最优子结构:合并 w₁、w₂ 后,原问题化为规模 n−1 的同类问题,WPL(原) = WPL(新) + (w₁ + w₂)——新树里那两个叶子的贡献在每一层都被各加了一倍。归纳下去,每步贪心都安全。
+
+反例检验:若贪心地合并最大两个(1 与 3 先合并),得到 WPL = 3×2 + 3×1 = 9?其实这棵是 (1,3)→4 再与 2 合成 6,叶子 2 深 1 层、1 深 2 层、3 深 2 层,WPL = 2×1 + (1+3)×2 = 10 > 9——合并最小的两个才得到 9。贪心的方向错了,代价立刻显现。
+
+## 时间与空间
+
+n 个叶子需要 n−1 轮合并,每轮两次取最小加一次插入,堆操作 O(log n),总时间 O(n log n)。空间上堆里最多同时有 n 个待合并节点,加上最终生成的 n−1 个内部节点,树本身 O(n)。若叶子权值已排序,还能用两个队列做到 O(n),但堆版写起来最省心。
+
+## 边界情况
+
+只剩一个叶子:森林本来就只有一棵树,不需要任何合并,直接就是根——此时没有内部节点,该字符的码长为 0(或约定为 1 位)。权值全相同(如 `{2, 2, 2, 2}`):每次合并的对象由堆的次序决定,树形不唯一,但 WPL 相同。权值含 0:允许,深度会被拉长,实践中频次为 0 的字符通常直接不编码。C 版本要留意堆数组容量——n 个叶子加 n−1 个内部节点,数组开到 2n 才够。
+
+## 对照 Python 代码
+
+heapq.heapify 把初始权值堆化;while len(heap) > 1 的循环里,两次 heappop 取最小、heappush 放回和——四行就是全部算法。merge_steps 记录每轮的"取出、取出、合并",方便核对。对照运行输出:合并步骤 [(1, 2, 3), (3, 3, 6)],根的权值 6。C 版本不用库,手写插入式建堆 + 两次弹出 + 一次插入,逻辑与 Python 逐行对应。
+
+<PythonCode codeId="huffman-tree" />
+
+对照输出核对两组合并数值;再回看图 8-1:为什么根权值一定等于全部叶子权值之和?这个量在压缩里代表什么?
+
+## 检查一下理解
+
+先口头推演:权值改成 `{1, 1, 2, 4}`,第一轮合并谁?最终的 WPL 是多少?为什么哈夫曼树里没有只有一个孩子的节点?
+
+<LessonExercises />
+
+## 回顾与下一步
+
+哈夫曼树把"最优编码"变成"反复合并最小两个",贪心在这里第一次完整击败暴力枚举,而支撑它的效率引擎是最小堆。下一课我们就深入堆本身:看它怎样用数组装下一棵完全二叉树,以及上浮、下滤怎样在 O(log n) 内维护堆序。

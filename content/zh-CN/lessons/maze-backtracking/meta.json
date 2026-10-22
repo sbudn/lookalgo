@@ -1,0 +1,16 @@
+{
+  "lessonId": "maze-backtracking",
+  "locale": "zh-CN",
+  "title": "回溯法：老鼠走迷宫",
+  "summary": "走不通就退回来换条路：用栈记录走过的格子，标记避免兜圈。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用递归栈系统地尝试迷宫路径",
+    "解释标记与回退如何避免死循环"
+  ],
+  "codeLanguage": "python",
+  "codeId": "maze-backtracking",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

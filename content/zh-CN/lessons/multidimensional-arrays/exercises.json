@@ -1,0 +1,52 @@
+[
+  {
+    "exerciseId": "multidimensional-arrays-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "一个 3 行 4 列的二维数组共有多少个元素？",
+    "answer": 12,
+    "valueKind": "number",
+    "hint": "行数乘以列数。",
+    "explanation": "3 × 4 = 12 个元素。",
+    "knowledgePoint": "2d-size"
+  },
+  {
+    "exerciseId": "multidimensional-arrays-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "三维数组 cube[i][j][k] 中，k 通常表示什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "第几个层"
+      },
+      {
+        "id": "b",
+        "text": "层内的行"
+      },
+      {
+        "id": "c",
+        "text": "行内的第几个位置"
+      },
+      {
+        "id": "d",
+        "text": "层的厚度"
+      }
+    ],
+    "answer": "c",
+    "hint": "下标从外到内逐层细化。",
+    "explanation": "i 选层、j 选行、k 选行内的位置。",
+    "knowledgePoint": "3d-indexing"
+  },
+  {
+    "exerciseId": "multidimensional-arrays-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "grid = [[1, 2], [3, 4], [5, 6]]，grid[1][0] 的值是多少？",
+    "answer": 3,
+    "valueKind": "number",
+    "hint": "先取第 1 行，再取该行的第 0 个元素。",
+    "explanation": "grid[1] 是 [3, 4]，再取下标 0 得 3。\n注意 grid[1][0] 与 grid[0][1] 一般不相等：前者先选行再选列，后者先选第 0 行再取第 1 列（值为 2）。",
+    "knowledgePoint": "2d-indexing"
+  }
+]

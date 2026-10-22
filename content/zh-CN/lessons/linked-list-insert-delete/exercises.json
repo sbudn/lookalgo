@@ -1,0 +1,60 @@
+[
+  {
+    "exerciseId": "linked-list-insert-delete-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "在节点 p 之后插入节点 s 的正确顺序是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "s.next = p.next; p.next = s"
+      },
+      {
+        "id": "b",
+        "text": "p.next = s; s.next = p.next"
+      },
+      {
+        "id": "c",
+        "text": "s.next = p; p.next = s"
+      },
+      {
+        "id": "d",
+        "text": "p.next = s.next; s.next = p"
+      }
+    ],
+    "answer": "a",
+    "hint": "先让新节点握住后继，再让前驱指向新节点。",
+    "explanation": "先把 p 的后继交给 s，再让 p 指向 s；顺序颠倒会丢掉后半段链表。",
+    "knowledgePoint": "insert-order"
+  },
+  {
+    "exerciseId": "linked-list-insert-delete-02",
+    "revision": 1,
+    "type": "value",
+    "prompt": "链表 1→2→3 在头部插入 0 后，从头到尾的元素依次是什么？",
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "valueKind": "integer-array",
+    "hint": "头插即新节点成为新的头。",
+    "explanation": "0 指向原头 1，序列变为 0, 1, 2, 3。",
+    "knowledgePoint": "head-insert"
+  },
+  {
+    "exerciseId": "linked-list-insert-delete-03",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "integer-array",
+    "prompt": "链表 1→2→3 删除中间节点 2 后，从头到尾的元素依次是？（按顺序写出所有元素）",
+    "answer": [
+      1,
+      3
+    ],
+    "hint": "让 1 的 next 跨过 2 直接指向 3，再从头遍历一遍。",
+    "explanation": "head.next = head.next.next 让 1 直接指向 3，遍历得到 [1, 3]。\n节点 2 从此无人指向：Python 中等垃圾回收，C 中应 free 释放，且之后不得再访问它的字段。",
+    "knowledgePoint": "delete-middle"
+  }
+]

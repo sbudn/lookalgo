@@ -1,0 +1,86 @@
+[
+  {
+    "exerciseId": "sorting-comparison-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "数据基本有序时,哪种简单排序表现最好?",
+    "options": [
+      {
+        "id": "a",
+        "text": "冒泡排序"
+      },
+      {
+        "id": "b",
+        "text": "插入排序"
+      },
+      {
+        "id": "c",
+        "text": "选择排序"
+      },
+      {
+        "id": "d",
+        "text": "堆排序"
+      }
+    ],
+    "answer": "b",
+    "hint": "想想每轮要移动的距离。",
+    "explanation": "插入排序对基本有序的数据接近 O(n),每个元素只挪一两步就到位。",
+    "knowledgePoint": "nearly-sorted"
+  },
+  {
+    "exerciseId": "sorting-comparison-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "下列哪种排序是稳定的?",
+    "options": [
+      {
+        "id": "a",
+        "text": "快速排序"
+      },
+      {
+        "id": "b",
+        "text": "堆排序"
+      },
+      {
+        "id": "c",
+        "text": "归并排序"
+      },
+      {
+        "id": "d",
+        "text": "选择排序"
+      }
+    ],
+    "answer": "c",
+    "hint": "回忆合并时左右相等的取法。",
+    "explanation": "归并排序合并时左半先出,相等元素次序不变,是稳定的。",
+    "knowledgePoint": "stable-family"
+  },
+  {
+    "exerciseId": "sorting-comparison-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "要排序 100 万条带时间戳的日志,并且要求相等键保持原有先后次序,且内存充足,最合适的选择是?",
+    "options": [
+      {
+        "id": "a",
+        "text": "快速排序"
+      },
+      {
+        "id": "b",
+        "text": "堆排序"
+      },
+      {
+        "id": "c",
+        "text": "归并排序"
+      },
+      {
+        "id": "d",
+        "text": "选择排序"
+      }
+    ],
+    "answer": "c",
+    "hint": "既要 O(n log n),又要稳定。",
+    "explanation": "快排、堆排、选择都不稳定;归并排序稳定且最坏也是 O(n log n),内存充足时 O(n) 辅助空间可以接受。",
+    "knowledgePoint": "selection-criteria"
+  }
+]

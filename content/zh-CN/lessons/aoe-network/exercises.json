@@ -1,0 +1,52 @@
+[
+  {
+    "exerciseId": "aoe-network-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "AOE 网中 A→B 需 3 天、A→C 需 2 天、B→D 需 4 天、C→D 需 6 天,整个工程的最短工期是多少天?",
+    "answer": 8,
+    "valueKind": "number",
+    "hint": "工期由最长路径决定。",
+    "explanation": "A→C→D = 2+6 = 8 天,比 A→B→D = 7 天长,总工期 8 天。",
+    "knowledgePoint": "critical-path"
+  },
+  {
+    "exerciseId": "aoe-network-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "关键活动的时间余量是多少?",
+    "options": [
+      {
+        "id": "a",
+        "text": "一天"
+      },
+      {
+        "id": "b",
+        "text": "零"
+      },
+      {
+        "id": "c",
+        "text": "取决于预算"
+      },
+      {
+        "id": "d",
+        "text": "与工期相同"
+      }
+    ],
+    "answer": "b",
+    "hint": "关键路径拖一天,工期就拖一天。",
+    "explanation": "关键活动的最早开始与最晚开始相等,没有任何富余时间。",
+    "knowledgePoint": "critical-slack"
+  },
+  {
+    "exerciseId": "aoe-network-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "接上题,活动 A→B 的余量(可拖延的天数)是多少?",
+    "answer": 1,
+    "valueKind": "number",
+    "hint": "余量 = latest[B] − earliest[A] − w(A,B)。",
+    "explanation": "latest[B] = 8 − 4 = 4,earliest[A] = 0,w = 3,故余量 = 4 − 0 − 3 = 1;A→B→D 全长 7,比总工期 8 少 1 天。",
+    "knowledgePoint": "activity-slack"
+  }
+]

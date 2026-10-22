@@ -1,0 +1,16 @@
+{
+  "lessonId": "tree-forest",
+  "locale": "zh-CN",
+  "title": "树、森林与二叉树的互换",
+  "summary": "「左孩子右兄弟」一根线：任何树都能变形成二叉树，森林不过是并排的根。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用左孩子右兄弟表示树",
+    "把森林转换成一棵二叉树"
+  ],
+  "codeLanguage": "python",
+  "codeId": "tree-forest",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

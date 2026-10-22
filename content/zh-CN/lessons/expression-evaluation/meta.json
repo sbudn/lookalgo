@@ -1,0 +1,16 @@
+{
+  "lessonId": "expression-evaluation",
+  "locale": "zh-CN",
+  "title": "表达式求值：中序、前序与后序",
+  "summary": "后序见数进栈、见运算符就弹出两个；前序从右往左扫：三种表示法算出同一个值。",
+  "estimatedMinutes": 18,
+  "objectives": [
+    "用栈对后序表达式求值",
+    "比较前序与后序求值的异同"
+  ],
+  "codeLanguage": "python",
+  "codeId": "expression-evaluation",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "exerciseId": "sequential-search-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "在 8 个元素中查找一个不存在的值，朴素顺序查找要比较多少次？",
+    "answer": 8,
+    "valueKind": "number",
+    "hint": "一个不漏。",
+    "explanation": "查找失败需要与全部 8 个元素各比较一次。",
+    "knowledgePoint": "sequential-failure-cost"
+  },
+  {
+    "exerciseId": "sequential-search-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "哨兵技巧的主要作用是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "省去每次循环对下标越界的判断"
+      },
+      {
+        "id": "b",
+        "text": "让查找变成 O(1)"
+      },
+      {
+        "id": "c",
+        "text": "自动排序数据"
+      }
+    ],
+    "answer": "a",
+    "hint": "边界检查被挪到了循环外。",
+    "explanation": "把目标值放到边界作哨兵后，循环内只需比较值，不必再判断下标是否越界。",
+    "knowledgePoint": "sentinel-trick"
+  },
+  {
+    "exerciseId": "sequential-search-03",
+    "revision": 1,
+    "type": "value",
+    "prompt": "列表 [7, 3, 9, 3, 5] 中查找 3，顺序查找依次比较过的元素值是什么？（按比较顺序写出）",
+    "answer": [7, 3],
+    "valueKind": "integer-array",
+    "hint": "从左往右，命中即停。",
+    "explanation": "索引 0 的 7 不等于 3，索引 1 的 3 命中返回，共比较 7、3 两个值。",
+    "knowledgePoint": "first-match-order"
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "exerciseId": "binary-search-tree-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "依次插入 8、3、10 后查找 10,需要比较多少次?",
+    "answer": 2,
+    "valueKind": "number",
+    "hint": "先与根比较,再与 10 比较。",
+    "explanation": "第一次与 8 比较(10 更大走右侧),第二次与 10 比较,共 2 次。",
+    "knowledgePoint": "bst-search-path"
+  },
+  {
+    "exerciseId": "binary-search-tree-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "对二叉查找树做中序遍历,得到什么序列?",
+    "options": [
+      {
+        "id": "a",
+        "text": "升序序列"
+      },
+      {
+        "id": "b",
+        "text": "降序序列"
+      },
+      {
+        "id": "c",
+        "text": "插入顺序"
+      }
+    ],
+    "answer": "a",
+    "hint": "左子树 < 根 < 右子树。",
+    "explanation": "中序遍历按\"左—根—右\"访问,正好输出升序序列。",
+    "knowledgePoint": "bst-inorder"
+  },
+  {
+    "exerciseId": "binary-search-tree-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "把 1、3、6、8、10 五个键按 1、3、6、8、10 的顺序依次插入一棵空 BST,树会长成什么形状?",
+    "options": [
+      {
+        "id": "a",
+        "text": "与按 8、3、10、1、6 插入完全相同的树"
+      },
+      {
+        "id": "b",
+        "text": "一条向右下延伸的链"
+      },
+      {
+        "id": "c",
+        "text": "一棵满二叉树"
+      },
+      {
+        "id": "d",
+        "text": "一条向左下延伸的链"
+      }
+    ],
+    "answer": "b",
+    "hint": "每个新键都比之前所有键大,插入时每一步会往哪边走?",
+    "explanation": "每个新键都大于根,一路向右,五个键叠成右斜链,树高 4,查找退化成逐个扫描。",
+    "knowledgePoint": "bst-degeneration"
+  }
+]

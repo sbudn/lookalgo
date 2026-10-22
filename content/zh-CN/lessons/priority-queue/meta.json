@@ -1,0 +1,16 @@
+{
+  "lessonId": "priority-queue",
+  "locale": "zh-CN",
+  "title": "优先队列：按优先级出队",
+  "summary": "出队不看先后看优先级：堆让「取最重要的」变成 O(log n) 的家常事。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "用堆实现按优先级出队",
+    "跟踪一次入堆与出堆的调整过程"
+  ],
+  "codeLanguage": "python",
+  "codeId": "priority-queue",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

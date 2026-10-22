@@ -1,0 +1,16 @@
+{
+  "lessonId": "radix-sort",
+  "locale": "zh-CN",
+  "title": "基数排序：按位分桶",
+  "summary": "不比较大小，按个位、十位、百位依次分桶收集，稳定地排出顺序。",
+  "estimatedMinutes": 15,
+  "objectives": [
+    "按最低位优先依次分桶与收集",
+    "说明桶间顺序保持稳定的原因"
+  ],
+  "codeLanguage": "python",
+  "codeId": "radix-sort",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

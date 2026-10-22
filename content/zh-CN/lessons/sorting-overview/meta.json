@@ -1,0 +1,16 @@
+{
+  "lessonId": "sorting-overview",
+  "locale": "zh-CN",
+  "title": "排序总览：分类、稳定性与分析维度",
+  "summary": "内部/外部、稳定/不稳定、比较/非比较：先把分类和分析维度立起来，再逐个学。",
+  "estimatedMinutes": 12,
+  "objectives": [
+    "按稳定性与复杂度给排序分类",
+    "说出三类分析维度的含义"
+  ],
+  "codeLanguage": "python",
+  "codeId": "sorting-overview",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-01"
+}

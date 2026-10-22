@@ -1,0 +1,65 @@
+[
+  {
+    "exerciseId": "radix-sort-01",
+    "revision": 1,
+    "type": "value",
+    "prompt": "对最大值为 999 的非负整数按个、十、百位分桶排序,需要几轮?",
+    "answer": 3,
+    "valueKind": "number",
+    "hint": "一位一轮。",
+    "explanation": "三位数需要个位、十位、百位共 3 轮分桶收集。",
+    "knowledgePoint": "radix-rounds"
+  },
+  {
+    "exerciseId": "radix-sort-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "基数排序能够正确工作的关键前提是什么?",
+    "options": [
+      {
+        "id": "a",
+        "text": "每一轮分桶收集都是稳定的"
+      },
+      {
+        "id": "b",
+        "text": "数据必须完全随机"
+      },
+      {
+        "id": "c",
+        "text": "必须先做一次快速排序"
+      }
+    ],
+    "answer": "a",
+    "hint": "低位的顺序要被高位轮保留。",
+    "explanation": "只有每轮稳定(相同位值的元素保持原相对顺序),低位排序结果才不会被高位轮破坏。",
+    "knowledgePoint": "radix-stability"
+  },
+  {
+    "exerciseId": "radix-sort-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "基数排序为什么必须从最低位开始处理?",
+    "options": [
+      {
+        "id": "a",
+        "text": "因为低位数字比较容易计算"
+      },
+      {
+        "id": "b",
+        "text": "因为高位比低位重要,先定低位、再由高位轮覆盖并保留低位成果,最终才能全局有序"
+      },
+      {
+        "id": "c",
+        "text": "因为可以少分几个桶"
+      },
+      {
+        "id": "d",
+        "text": "从最高位开始也可以,没有区别"
+      }
+    ],
+    "answer": "b",
+    "hint": "想想哪一位的权重更大。",
+    "explanation": "高位的权重更大;先排低位、再由高位轮覆盖,高位相同时低位次序仍被保留(LSD 原则)。若从最高位开始,最后的低位轮会把高位成果打乱。",
+    "knowledgePoint": "radix-lsd"
+  }
+]
