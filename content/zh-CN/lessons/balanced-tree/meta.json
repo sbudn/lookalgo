@@ -2,15 +2,16 @@
   "lessonId": "balanced-tree",
   "locale": "zh-CN",
   "title": "平衡树：为什么需要保持平衡",
-  "summary": "顺序插入让二叉查找树退化成链：旋转把深度压回 O(log n)，AVL 用平衡因子把关。",
-  "estimatedMinutes": 18,
+  "summary": "实现带高度缓存的 AVL 插入和删除，理解四种旋转与回溯修复。",
+  "estimatedMinutes": 32,
   "objectives": [
-    "计算节点的平衡因子",
-    "说明 LL/RR 型失衡的旋转方向"
+    "实现单旋与双旋并维护高度缓存",
+    "完成 AVL 插入与删除后的再平衡",
+    "区分插入与删除的旋转次数并验证不变式"
   ],
   "codeLanguage": "python",
   "codeId": "balanced-tree",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

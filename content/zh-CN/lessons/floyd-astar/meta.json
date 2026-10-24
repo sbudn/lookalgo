@@ -1,16 +1,17 @@
 {
   "lessonId": "floyd-astar",
   "locale": "zh-CN",
-  "title": "Floyd 与 A*：全源最短与启发式搜索",
-  "summary": "Floyd 用三层循环拿下全源最短路；A* 加一个启发函数，让搜索朝着目标方向走。",
-  "estimatedMinutes": 18,
+  "title": "Floyd：全源最短路径与路径恢复",
+  "summary": "用中转点集合递推所有点对距离，检测负环并用下一跳恢复路径。",
+  "estimatedMinutes": 28,
   "objectives": [
-    "跟踪 Floyd 的距离矩阵更新",
-    "说明启发函数对 A* 搜索方向的影响"
+    "按中转点逐轮更新全源距离",
+    "说明 k 必须在最外层的原因",
+    "用 next 表恢复路径并识别不可达或负环"
   ],
   "codeLanguage": "python",
   "codeId": "floyd-astar",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

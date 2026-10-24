@@ -23,9 +23,9 @@
 位置 pos = low + k × (high − low)
 ```
 
-在 `[10,20,30,40,50]` 中查 `40`:`k = (40−10)/(50−10) = 30/40 = 0.75`,`pos = 0 + 0.75×4 = 3`——**一步命中**,而二分要找 2 次。图 11-3 把这个"按比例尺定位"的过程画了出来:目标值在数值轴上所处的位置,直接映射成数组下标轴上的位置。
+在 `[10,20,30,40,50]` 中查 `40`:`k = (40−10)/(50−10) = 30/40 = 0.75`,`pos = 0 + 0.75×4 = 3`——**一步命中**,而二分要找 2 次。图 13-3 把这个"按比例尺定位"的过程画了出来:目标值在数值轴上所处的位置,直接映射成数组下标轴上的位置。
 
-<Figure chapter={11} index={3} title="插值查找:按数值比例直接定位" description="数组均匀分布时,值轴与下标轴是同一把尺子的两个刻度:target=40 处在 [10,50] 的 75% 处,对应下标轴 0.75×4=3,一步命中;下方画出同一次查找二分要找两次">
+<Figure chapter={13} index={3} title="插值查找:按数值比例直接定位" description="数组均匀分布时,值轴与下标轴是同一把尺子的两个刻度:target=40 处在 [10,50] 的 75% 处,对应下标轴 0.75×4=3,一步命中;下方画出同一次查找二分要找两次">
   <svg viewBox="0 0 680 250" role="img" aria-label="插值查找按比例定位">
     <text x={24} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">在均匀数组 [10, 20, 30, 40, 50] 中查 40</text>
     {[10, 20, 30, 40, 50].map((v, j) => (
@@ -52,29 +52,29 @@
 
 **为什么它更快?** 因为它在"猜测"而非"折半"。二分把候选砍一半,与数据的分布无关;插值则利用"数值→下标"近似线性的规律,一步就跳到很接近的位置。在**均匀数据**上,插值查找的平均比较次数约 log log n——比二分的 log n 还要少一个 log,几乎可以说是"接近常数"。
 
-**但它的假设很脆弱**。一旦数据分布不均匀,线性模型的预测就会失准。图 11-4 展示一个极端例子:数据 `[1, 2, 3, 100, 101, 102, 103]` 中查 103,插值公式会因为前段密集而对位置估计不足,探测点反复在右侧小幅挪动,退化到接近线性查找。所以插值查找的"快"是有条件的:数据越接近均匀,它越神;越偏态,它越糟。
+**但它的假设很脆弱**。一旦数据分布不均匀,线性模型的预测就会失准。图 13-4 展示一个极端例子:数据 `[1, 2, 3, 4, 5, 6, 1000]` 中查 6,末端异常大的 1000 把估算位置拉向当前区间左端,探测点从下标 0 开始逐个右移,直到第 6 次才命中,退化到接近线性查找。所以插值查找的"快"是有条件的:数据越接近均匀,它越神;越偏态,它越糟。
 
-<Figure chapter={11} index={4} title="分布不均时插值查找会退化" description="数据 [1,2,3,100,101,102,103] 中查 103:前半段密集使得按比例估算的位置总是偏左,探测点被一步步推向右端,逐步逼近线性查找;右图对比均匀数据上一步命中的情形">
+<Figure chapter={13} index={4} title="分布不均时插值查找会退化" description="数据 [1,2,3,4,5,6,1000] 中查 6:末项 1000 把值域拉大，使估算位置始终贴近左端,探测点被一步步推向右端,逐步逼近线性查找;右图对比均匀数据上一步命中的情形">
   <svg viewBox="0 0 680 262" role="img" aria-label="插值查找退化对比">
     <g>
       <text x={24} y={22} fill="var(--danger)" fontSize={12} fontWeight="bold">偏态数据：探测点一步步右挪</text>
-      {[1, 2, 3, 100, 101, 102, 103].map((v, j) => (
+      {[1, 2, 3, 4, 5, 6, 1000].map((v, j) => (
         <rect key={j} x={24 + j * 44} y={38} width={38} height={30} rx={5}
-          fill={j >= 3 ? "var(--accent-soft)" : "var(--surface)"}
-          stroke={j >= 3 ? "var(--accent)" : "var(--line)"} strokeWidth={1.1} />
+          fill={j === 5 ? "var(--accent-soft)" : "var(--surface)"}
+          stroke={j === 5 ? "var(--accent)" : "var(--line)"} strokeWidth={1.1} />
       ))}
-      {[1, 2, 3, 100, 101, 102, 103].map((v, j) => (
+      {[1, 2, 3, 4, 5, 6, 1000].map((v, j) => (
         <text key={j} x={43 + j * 44} y={58} textAnchor="middle" fill="var(--ink)" fontSize={10}>{v}</text>
       ))}
-      {[2, 3, 4, 5, 6].map((idx, k) => (
+      {[0, 1, 2, 3, 4, 5].map((idx, k) => (
         <g key={k}>
-          <path d={`M ${43 + idx * 44} ${k === 0 ? 34 : 76 + k * 16} L ${43 + idx * 44} ${72 + k * 16}`} stroke="var(--danger)" strokeWidth={1.4} fill="none" />
-          <text x={52 + idx * 44} y={80 + k * 16} fill="var(--danger)" fontSize={9.5}>第{k + 1}次:下标{idx}</text>
+          <path d={`M ${43 + idx * 44} 68 L ${43 + idx * 44} 84`} stroke="var(--danger)" strokeWidth={1.4} fill="none" />
+          <text x={43 + idx * 44} y={104} textAnchor="middle" fill="var(--danger)" fontSize={9.5}>第{k + 1}次</text>
         </g>
       ))}
-      <text x={24} y={176} fill="var(--danger)" fontSize={10.5}>5 次探测才命中，几乎等于从右端逐个试</text>
+      <text x={24} y={176} fill="var(--danger)" fontSize={10.5}>查 6：依次探测下标 0 → 1 → 2 → 3 → 4 → 5，6 次才命中</text>
     </g>
-    <line x1={344} y1={16} x2={344} y2={244} stroke="var(--line)" strokeWidth={1} strokeDasharray="4 3" />
+    <line x1={344} y1={16} x2={344} y2={188} stroke="var(--line)" strokeWidth={1} strokeDasharray="4 3" />
     <g>
       <text x={360} y={22} fill="var(--success)" fontSize={12} fontWeight="bold">均匀数据：一步命中</text>
       {[10, 20, 30, 40, 50].map((v, j) => (
@@ -86,8 +86,8 @@
         <text key={j} x={384 + j * 56} y={58} textAnchor="middle"
           fill={j === 3 ? "#fff" : "var(--ink)"} fontSize={10.5}>{v}</text>
       ))}
-      <path d="M 528 34 L 528 72" stroke="var(--success)" strokeWidth={1.6} fill="none" />
-      <text x={536} y={80} fill="var(--success)" fontSize={10}>1 次命中</text>
+      <path d="M 552 68 L 552 88" stroke="var(--success)" strokeWidth={1.6} fill="none" />
+      <text x={552} y={110} fill="var(--success)" fontSize={10}>1 次命中</text>
       <text x={360} y={176} fill="var(--success)" fontSize={10.5}>查 40 时 pos 直接算到下标 3</text>
     </g>
     <text x={24} y={212} fill="var(--muted)" fontSize={10.5}>插值查找的加速来自"数据近似均匀"这一假设：假设成立则 O(log log n)，假设破灭则退化到 O(n)</text>
@@ -125,4 +125,4 @@
 
 ## 回顾与下一步
 
-插值查找把"按比例猜测"引入了查找:在均匀数据上它比二分更快,但它把"有序"的前提升级成了"有序且分布均匀",代价是分布不均时的退化。下一课换一个思路——不求最快命中,而是求**用最简单的运算**切分区间:如何只用加减法(不用除法)完成类似二分的效果?斐波那契查找给出的答案,是黄金分割。
+插值查找把"按比例猜测"引入了查找:在均匀数据上它比二分更快,但它把"有序"的前提升级成了"有序且分布均匀",代价是分布不均时的退化。接着阅读 [斐波那契查找：黄金分割探测](/zh-CN/lessons/fibonacci-search)。

@@ -5,43 +5,7 @@
 数组的插入要把后面所有元素整体后移，删除要整体前移；链表完全不用搬动任何已有节点——插入与删除只改**两条指针**。代价是必须按顺序走到目标位置。本课的核心口诀是**先接后断**：让新节点先握住右侧，再让左侧改指新节点。顺序反了就断链，如图 4-1。
 
 <Figure chapter={4} index={1} title="在 p 之后插入 s：先接后断，两步两条指针" description="第一步 s.next = p.next；第二步 p.next = s。顺序颠倒会丢失 2 所在的整段">
-  <svg viewBox="0 0 680 240" role="img" aria-label="链表插入两步图">
-    <text x={340} y={22} textAnchor="middle" fill="var(--danger)" fontSize={13} fontWeight="bold">第 0 步（禁止）：先让 p 指向 s，2 从此无人指向，整段丢失</text>
-    {[
-      { y: 50, tag: "第 1 步：s.next = p.next（先接）", hot: "s->2" },
-      { y: 150, tag: "第 2 步：p.next = s（后断）", hot: "p->s" },
-    ].map((row, idx) => (
-      <g key={idx}>
-        <text x={340} y={row.y - 12} textAnchor="middle" fill="var(--brand)" fontSize={13} fontWeight="bold">{row.tag}</text>
-        {[
-          { x: 120, label: "1", hl: idx === 1 },
-          { x: 280, label: "9", hl: true },
-          { x: 440, label: "2", hl: false },
-          { x: 590, label: "3", hl: false },
-        ].map((n, i) => {
-          const skip = idx === 0 && i === 1;
-          if (skip) return null;
-          return (
-            <g key={i}>
-              <rect x={n.x} y={row.y} width={90} height={56} rx={8} fill={n.hl ? "var(--accent-soft)" : "var(--surface)"} stroke={n.hl ? "var(--accent)" : "var(--brand)"} strokeWidth={2} />
-              <text x={n.x + 45} y={row.y + 35} textAnchor="middle" fill="var(--ink)" fontSize={18}>{n.label}</text>
-            </g>
-          );
-        })}
-        <line x1={210} y1={row.y + 28} x2={idx === 0 ? 280 : 280} y2={row.y + 28} stroke="var(--brand)" strokeWidth={2.5} />
-        <polygon points={idx === 0 ? "280,23 288,28 280,33" : "280,23 288,28 280,33"} fill="var(--brand)" />
-        <line x1={370} y1={row.y + 28} x2={idx === 0 ? 440 : 440} y2={row.y + 28} stroke={idx === 0 ? "var(--accent)" : "var(--brand)"} strokeWidth={2.5} />
-        <polygon points={idx === 0 ? "440,23 448,28 440,33" : "440,23 448,28 440,33"} fill={idx === 0 ? "var(--accent)" : "var(--brand)"} />
-        {idx === 1 ? (
-          <g>
-            <line x1={530} y1={row.y + 28} x2={590} y2={row.y + 28} stroke="var(--line)" strokeWidth={2} />
-            <polygon points="590,23 598,28 590,33" fill="var(--line)" />
-          </g>
-        ) : null}
-      </g>
-    ))}
-    <text x={340} y={228} textAnchor="middle" fill="var(--muted)" fontSize={12}>虚线框为尚未接入的 9；两条箭头改完，插入才成立</text>
-  </svg>
+  <LinkedListDiagram kind="insert" />
 </Figure>
 
 ## 静态步骤表
@@ -64,22 +28,7 @@
 **先接后断**的正确性可以一句话说清：任意时刻，2 这段链表都必须至少被一个指针指着。先让 9 握住 2，2 有了新主人，1 才敢放手改指 9；反过来先改 1，1 与 2 之间的唯一联系被剪断，2 起的整段链从此不可达——数据没有立刻消失（内存还在），但从此找不到，等于丢失。删除同理：让 p 直接指向被删节点的后继，被删节点就自然脱离链条，如图 4-2。
 
 <Figure chapter={4} index={2} title="删除节点 s：p 跨过 s 直接指向后继" description="p.next = s.next 一条指针完成；s 此后不可达，C 中还需 free 释放">
-  <svg viewBox="0 0 680 150" role="img" aria-label="链表删除图">
-    {[
-      { x: 100, label: "1", hl: false },
-      { x: 280, label: "9", hl: true, dead: true },
-      { x: 460, label: "2", hl: false },
-    ].map((n) => (
-      <g key={n.label}>
-        <rect x={n.x} y={45} width={90} height={56} rx={8} fill={n.dead ? "var(--surface-muted)" : "var(--surface)"} stroke={n.dead ? "var(--danger)" : "var(--brand)"} strokeWidth={n.dead ? 2 : 2} strokeDasharray={n.dead ? "6 4" : undefined} />
-        <text x={n.x + 45} y={80} textAnchor="middle" fill={n.dead ? "var(--danger)" : "var(--ink)"} fontSize={18}>{n.label}</text>
-      </g>
-    ))}
-    <line x1={190} y1={73} x2={460} y2={73} stroke="var(--brand)" strokeWidth={2.5} />
-    <polygon points="460,68 468,73 460,78" fill="var(--brand)" />
-    <text x={325} y={60} textAnchor="middle" fill="var(--brand)" fontSize={12} fontWeight="bold">p.next = s.next（跨过 9）</text>
-    <text x={325} y={130} textAnchor="middle" fill="var(--muted)" fontSize={12}>9 的 next 仍指着 2，但已无人指向 9：虚线框表示脱离链条</text>
-  </svg>
+  <LinkedListDiagram kind="delete" />
 </Figure>
 
 ## 正确性
@@ -116,4 +65,4 @@
 
 ## 回顾与下一步
 
-插入与删除只改两条指针，口诀先接后断；定位 O(n)、改指针 O(1)；头节点与空链是需要单独照顾的边界。下一课把指针操作推进一步：反转整条链——每个节点的 next 都要掉头，需要三个指针接力才不会断链；顺带完成两条链的首尾串接。
+插入与删除只改两条指针，口诀先接后断；定位 O(n)、改指针 O(1)；头节点与空链是需要单独照顾的边界。接着阅读 [单向链表：反转与串接](/zh-CN/lessons/linked-list-reverse-concat)。

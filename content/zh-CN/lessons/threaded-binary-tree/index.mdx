@@ -18,17 +18,17 @@
 
 ## 思想讲解
 
-**空指针是遍历时才需要的信息,线索把信息预存进树**。n 个节点的二叉树有 2n 个指针,真正连孩子的只有 n−1 条,剩下的 n+1 个全是空——3 节点的示例树,4 个空位。线索化的做法:某个节点没有右孩子,就把 right 改成指向它的**中序后继**;没有左孩子,left 指向**中序前驱**。图 8-1 里,a 的右线索指向后继 b,c 的左线索指向前驱 b——路标在建树时就插好了,遍历时只管照着走。
+**空指针是遍历时才需要的信息,线索把信息预存进树**。n 个节点的二叉树有 2n 个指针,真正连孩子的只有 n−1 条,剩下的 n+1 个全是空——3 节点的示例树,4 个空位。线索化的做法:某个节点没有右孩子,就把 right 改成指向它的**中序后继**;没有左孩子,left 指向**中序前驱**。图 9-1 里,a 的右线索指向后继 b,c 的左线索指向前驱 b——路标在建树时就插好了,遍历时只管照着走。
 
-<Figure chapter={8} index={1} title="线索二叉树:实线是孩子,虚线是线索" description="a 无右孩子,右指针改指中序后继 b;c 无左孩子,左指针改指中序前驱 b;n+1 个空指针中,两个已被改造成路标">
+<Figure chapter={9} index={1} title="线索二叉树:实线是孩子,虚线是线索" description="a 无右孩子,右指针改指中序后继 b;c 无左孩子,左指针改指中序前驱 b;n+1 个空指针中,两个已被改造成路标">
   <svg viewBox="0 0 680 240" role="img" aria-label="三节点线索二叉树">
     <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">结构指针(实线)与线索(虚线箭头)</text>
     <line x1={340} y1={92} x2={200} y2={162} stroke="var(--brand)" strokeWidth={2} />
     <line x1={340} y1={92} x2={480} y2={162} stroke="var(--brand)" strokeWidth={2} />
-    <path d={`M 168 148 C 130 100, 200 52, 300 78`} fill="none" stroke="var(--accent)" strokeWidth={2} strokeDasharray="6 4" />
-    <polygon points={`300 78, 288 70, 292 84`} fill="var(--accent)" />
-    <path d={`M 512 148 C 550 100, 480 52, 380 78`} fill="none" stroke="var(--accent)" strokeWidth={2} strokeDasharray="6 4" />
-    <polygon points={`380 78, 388 70, 384 84`} fill="var(--accent)" />
+    <path d="M 180 152 C 130 100, 220 40, 320 82" fill="none" stroke="var(--accent)" strokeWidth={2} strokeDasharray="6 4" />
+    <polygon points="320,82 314,75 311,83" fill="var(--accent)" />
+    <path d="M 500 152 C 550 100, 460 40, 360 82" fill="none" stroke="var(--accent)" strokeWidth={2} strokeDasharray="6 4" />
+    <polygon points="360,82 366,75 369,83" fill="var(--accent)" />
     {[
       { x: 340, y: 92, v: 2, label: "b(根)" },
       { x: 200, y: 162, v: 1, label: "a" },
@@ -40,16 +40,16 @@
         <text x={n.x} y={n.y + 44} textAnchor="middle" fill="var(--muted)" fontSize={11}>{n.label}</text>
       </g>
     ))}
-    <text x={150} y={70} fill="var(--accent)" fontSize={11}>a 的右线索 → 后继 b</text>
-    <text x={430} y={70} fill="var(--accent)" fontSize={11}>c 的左线索 → 前驱 b</text>
+    <text x={150} y={48} fill="var(--accent)" fontSize={11}>a 的右线索 → 后继 b</text>
+    <text x={430} y={48} fill="var(--accent)" fontSize={11}>c 的左线索 → 前驱 b</text>
     <text x={24} y={222} fill="var(--muted)" fontSize={10.5}>3 节点共 6 个指针:2 条真孩子连线,4 个空位——本例用 2 个存路标,其余仍空</text>
   </svg>
 </Figure>
 
-**中序后继有且只有两种情形,两招就够**。若节点有右孩子,后继只能是右子树里"最左"的节点——first_inorder 的循环就是在干这件事;若没有右孩子,后继必然通过线索直接给出。上一课的图 8-2 说过,中序的输出发生在"回弹的路上";线索把回弹要经过的每个落脚点提前焊死在指针里,于是递归栈的存在感被彻底抹掉。图 8-2 是完整走法:四步输出三个值,没有一帧用过栈。
+**中序后继有且只有两种情形,两招就够**。若节点有右孩子,后继只能是右子树里"最左"的节点——first_inorder 的循环就是在干这件事;若没有右孩子,后继必然通过线索直接给出。上一课的图 9-2 说过,中序的输出发生在"回弹的路上";线索把回弹要经过的每个落脚点提前焊死在指针里,于是递归栈的存在感被彻底抹掉。图 9-2 是完整走法:四步输出三个值,没有一帧用过栈。
 
-<Figure chapter={8} index={2} title="不用栈的中序:四步走完三个节点" description="① 找最左到达 a;② 沿 a 的右线索跳到 b;③ b 有真右孩子,下探得 c;④ c 的右指针为空,遍历结束">
-  <svg viewBox="0 0 680 190" role="img" aria-label="线索中序遍历四步">
+<Figure chapter={9} index={2} title="不用栈的中序:四步走完三个节点" description="① 找最左到达 a;② 沿 a 的右线索跳到 b;③ b 有真右孩子,下探得 c;④ c 的右指针为空,遍历结束">
+  <svg viewBox="0 0 680 220" role="img" aria-label="线索中序遍历四步">
     {[
       { act: "① first_inorder(b):一路向左", note: "到达 a,输出 1", hot: 0 },
       { act: "② a 有右线索", note: "一步跳到后继 b,输出 2", hot: 1 },
@@ -67,7 +67,7 @@
         </g>
       );
     })}
-    <text x={24} y={178} fill="var(--muted)" fontSize={10.5}>输出序列 [1, 2, 3] 与上一课递归版完全一致,辅助空间从 O(h) 降到 O(1)</text>
+    <text x={24} y={206} fill="var(--muted)" fontSize={10.5}>输出序列 [1, 2, 3] 与上一课递归版完全一致,辅助空间从 O(h) 降到 O(1)</text>
   </svg>
 </Figure>
 
@@ -93,7 +93,7 @@ Node 多出两个布尔字段;建树的三行把 a 的右指针、c 的左指针
 
 <PythonCode codeId="threaded-binary-tree" />
 
-对照输出核对三元素序列;再回看图 8-2:哪一步用到了线索,哪一步下探了真孩子,与代码的两个分支一一对应。
+对照输出核对三元素序列;再回看图 9-2:哪一步用到了线索,哪一步下探了真孩子,与代码的两个分支一一对应。
 
 ## 检查一下理解
 
@@ -103,4 +103,4 @@ Node 多出两个布尔字段;建树的三行把 a 的右指针、c 的左指针
 
 ## 回顾与下一步
 
-线索二叉树把闲着的 n+1 个空指针改造成遍历路标,用 O(1) 辅助空间走完中序——树第一次自己"记住"了次序。下一课把视野拉回树的全家福:左孩子右兄弟表示法让任意多叉树也能住进二叉树的节点里,树与森林在这套表示下互相打通。
+线索二叉树把闲着的 n+1 个空指针改造成遍历路标,用 O(1) 辅助空间走完中序——树第一次自己"记住"了次序。接着阅读 [树、森林与二叉树的互换](/zh-CN/lessons/tree-forest)。

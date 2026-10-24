@@ -57,7 +57,7 @@
 转置是下标互换：原来在第 i 行第 j 列的元素，转置后去了第 j 行第 i 列，如图 3-4。行向量转置变列向量、m×n 形状变 n×m，都由这一条规律统一解释。对角线上的元素 i = j，互换后原地不动——这是检查转置代码时最常用的一格。
 
 <Figure chapter={3} index={4} title="矩阵转置：第 i 行第 j 列搬到第 j 行第 i 列" description="对角线元素原地不动，非对角线元素成对交换">
-  <svg viewBox="0 0 680 170" role="img" aria-label="矩阵转置图">
+  <svg viewBox="0 0 680 228" role="img" aria-label="矩阵转置图">
     {[[1, 2], [3, 4]].map((row, i) =>
       row.map((v, j) => (
         <g key={`l-${i}-${j}`}>
@@ -76,9 +76,10 @@
       ))
     )}
     <text x={456} y={170} textAnchor="middle" fill="var(--muted)" fontSize={11}>转置后 A 的转置</text>
-    <path d="M 220 61 C 320 20 360 20 458 61" fill="none" stroke="var(--accent)" strokeWidth={2} strokeDasharray="5 4" />
-    <text x={340} y={25} textAnchor="middle" fill="var(--accent)" fontSize={12}>非对角线：成对互换</text>
-    <text x={340} y={150} textAnchor="middle" fill="var(--muted)" fontSize={12}>绿框为对角线元素：i = j，互换后仍在原地</text>
+    <path d="M 282 90 L 402 90" fill="none" stroke="var(--accent)" strokeWidth={2} />
+    <polygon points="402,85 410,90 402,95" fill="var(--accent)" />
+    <text x={340} y={25} textAnchor="middle" fill="var(--accent)" fontSize={12}>互换行与列</text>
+    <text x={340} y={208} textAnchor="middle" fill="var(--muted)" fontSize={12}>绿框为对角线元素：i = j，互换后仍在原地</text>
   </svg>
 </Figure>
 
@@ -116,4 +117,4 @@
 
 ## 回顾与下一步
 
-三种运算三条下标规律：加法位置对位置，乘法行配列求内积，转置下标互换。下一课处理「很多格子根本不用存」的矩阵：上三角、带状与稀疏矩阵——它们省空间的全部技巧，都建立在本课的下标语言之上。
+三种运算三条下标规律：加法位置对位置，乘法行配列求内积，转置下标互换。接着阅读 [稀疏矩阵与特殊矩阵](/zh-CN/lessons/special-matrices)。

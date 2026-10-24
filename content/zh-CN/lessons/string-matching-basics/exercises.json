@@ -1,0 +1,51 @@
+[
+  {
+    "exerciseId": "string-matching-basics-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "integer-array",
+    "prompt": "主串 ababa，模式 aba，全部匹配起点是？",
+    "answer": [
+      0,
+      2
+    ],
+    "hint": "成功后起点仍只增加一。",
+    "explanation": "两次匹配在起点 0、2，允许共享字符。",
+    "knowledgePoint": "overlapping-match"
+  },
+  {
+    "exerciseId": "string-matching-basics-02",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "长度为 3 的主串，按本课空模式约定有几个匹配边界？",
+    "answer": 4,
+    "hint": "包含开始前与结束后边界。",
+    "explanation": "起点 0、1、2、3 共 4 个。",
+    "knowledgePoint": "empty-pattern"
+  },
+  {
+    "exerciseId": "string-matching-basics-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "成功后直接将起点增加模式长度，会怎样？",
+    "options": [
+      {
+        "id": "a",
+        "text": "始终更正确"
+      },
+      {
+        "id": "b",
+        "text": "可能漏掉重叠匹配"
+      },
+      {
+        "id": "c",
+        "text": "可以把最坏时间自动降为线性"
+      }
+    ],
+    "answer": "b",
+    "hint": "检查 ababa 中的 aba。",
+    "explanation": "跳过 3 个位置会略过起点 2。",
+    "knowledgePoint": "naive-shift"
+  }
+]

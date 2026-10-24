@@ -6,11 +6,12 @@
   "estimatedMinutes": 18,
   "objectives": [
     "检查列与对角线的冲突条件",
-    "说明回溯如何系统性枚举所有摆法"
+    "说明回溯如何系统性枚举所有摆法",
+    "把冲突检查和保存全部解计入时间与空间"
   ],
   "codeLanguage": "python",
   "codeId": "eight-queens",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

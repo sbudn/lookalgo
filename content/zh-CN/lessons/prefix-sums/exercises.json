@@ -1,0 +1,48 @@
+[
+  {
+    "exerciseId": "prefix-sums-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "prefix=[0,2,3,6,8,12]，原数组 [1,4) 的和是多少？",
+    "answer": 6,
+    "hint": "取 prefix[4] 减 prefix[1]。",
+    "explanation": "8−2=6，对应 1+3+2。",
+    "knowledgePoint": "prefix-query"
+  },
+  {
+    "exerciseId": "prefix-sums-02",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "n=5 的数组，本课前缀表长度是多少？",
+    "answer": 6,
+    "hint": "包含空前缀。",
+    "explanation": "索引 0…5 共 6 项，prefix[0]=0。",
+    "knowledgePoint": "empty-prefix"
+  },
+  {
+    "exerciseId": "prefix-sums-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "原数组含负数会让前缀差公式失效吗？",
+    "options": [
+      {
+        "id": "a",
+        "text": "会，前缀必须递增"
+      },
+      {
+        "id": "b",
+        "text": "不会，差公式仍成立"
+      },
+      {
+        "id": "c",
+        "text": "只有已排序时成立"
+      }
+    ],
+    "answer": "b",
+    "hint": "公式依赖加法分解而非单调性。",
+    "explanation": "相同的左侧前缀仍可相消；负数只影响数值，不改变区间包含关系。",
+    "knowledgePoint": "prefix-negative"
+  }
+]

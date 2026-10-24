@@ -1,0 +1,17 @@
+{
+  "lessonId": "kmp",
+  "locale": "zh-CN",
+  "title": "KMP：前缀函数与避免重复比较",
+  "summary": "用前缀函数记录最长相等真前后缀；在失配时回退模式状态而非主串位置。",
+  "estimatedMinutes": 32,
+  "objectives": [
+    "用前缀函数记录最长相等真前后缀",
+    "在失配时回退模式状态而非主串位置",
+    "处理重叠匹配并分析线性总成本"
+  ],
+  "codeLanguage": "python",
+  "codeId": "kmp",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

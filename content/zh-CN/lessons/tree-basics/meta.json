@@ -7,7 +7,8 @@
   "objectives": [
     "识别根、父节点、孩子和叶子",
     "读懂字典表示的孩子列表",
-    "推演前序与层序顺序"
+    "推演前序与层序顺序",
+    "区分二叉树的常见类型并说明数组与链式存储"
   ],
   "codeLanguage": "python",
   "codeId": "tree-basics",
@@ -15,5 +16,5 @@
     "tree-basics"
   ],
   "status": "published",
-  "updatedAt": "2026-09-21"
+  "updatedAt": "2026-10-24"
 }

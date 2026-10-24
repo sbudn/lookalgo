@@ -1,0 +1,17 @@
+{
+  "lessonId": "difference-array",
+  "locale": "zh-CN",
+  "title": "差分数组：批量区间更新",
+  "summary": "把区间加转成两个端点变化；用前缀累加恢复更新后的数组。",
+  "estimatedMinutes": 24,
+  "objectives": [
+    "把区间加转成两个端点变化",
+    "用前缀累加恢复更新后的数组",
+    "说明离线更新与在线查询的区别"
+  ],
+  "codeLanguage": "python",
+  "codeId": "difference-array",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

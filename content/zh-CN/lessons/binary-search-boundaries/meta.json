@@ -1,0 +1,17 @@
+{
+  "lessonId": "binary-search-boundaries",
+  "locale": "zh-CN",
+  "title": "二分边界：首个满足、最后满足与插入位置",
+  "summary": "用半开区间寻找第一个满足条件的位置；实现 lower_bound 与 upper_bound。",
+  "estimatedMinutes": 28,
+  "objectives": [
+    "用半开区间寻找第一个满足条件的位置",
+    "实现 lower_bound 与 upper_bound",
+    "从单调判定构建二分答案"
+  ],
+  "codeLanguage": "python",
+  "codeId": "binary-search-boundaries",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

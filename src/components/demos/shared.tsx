@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Graph, Prediction, Snapshot } from '@/lib/demos/trace';
 
 export function DemoShell({ title, children }: { title: string; children: ReactNode }) {
@@ -28,10 +28,10 @@ export function Cells({ values, marks = {}, onSelect }: { values: (string | numb
     return onSelect ? <button type="button" className={`demo-cell ${marks[i] ? 'marked' : ''}`} key={i} onClick={() => onSelect(i)} aria-label={`索引 ${i}，值 ${value}`}>{body}</button> : <div className={`demo-cell ${marks[i] ? 'marked' : ''}`} key={i}>{body}</div>;
   }) : <p className="demo-empty">空结构 []</p>}</div>;
 }
-export function SnapshotView({ state }: { state: Snapshot }) {
+export function SnapshotView({ state, visual }: { state: Snapshot; visual?: ReactNode }) {
   return <div className="demo-snapshot">
     <p className="demo-event">{state.done ? '✓ 已完成' : state.event}</p>
-    {state.values && <Cells values={state.values} marks={state.marks} />}
+    {visual ?? (state.values && <Cells values={state.values} marks={state.marks} />)}
     {state.variables && <dl className="demo-variables">{Object.entries(state.variables).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{String(value)}</dd></div>)}</dl>}
     {state.merge && <div className="demo-merge"><p>左侧候选（i={state.merge.i}）</p><Cells values={state.merge.left} marks={{ [state.merge.i]: '候选' }} /><p>右侧候选（j={state.merge.j}）</p><Cells values={state.merge.right} marks={{ [state.merge.j]: '候选' }} /><p>合并结果：[{state.merge.result.join(', ')}]；上一步取值来源见下方说明。</p></div>}
     {state.problems && <ol className="demo-problems" aria-label="子问题树">{state.problems.map(p => <li key={p.path} style={{ marginLeft: `${(p.path.split('·').length - 1) * 12}px` }}>{p.path}：[{p.input.join(', ')}] → {p.result ? `[${p.result.join(', ')}]` : '待返回'}</li>)}</ol>}
@@ -44,12 +44,43 @@ export function SnapshotView({ state }: { state: Snapshot }) {
     <p role="status" className="demo-message">{state.message}</p>
   </div>;
 }
-export function TracePlayer({ states, nextLabel = '下一步', label = '', children, manualMerge = false }: { states: Snapshot[]; nextLabel?: string; label?: string; children?: (state: Snapshot) => ReactNode; manualMerge?: boolean }) {
-  const [index, setIndex] = useState(0), [resetVersion, setResetVersion] = useState(0), state = states[index];
-  return <div className="demo-player" aria-label={label || '步骤演示'}><SnapshotView state={state} />{children?.(state)}
+export function TracePlayer({ states, nextLabel = '下一步', label = '', children, manualMerge = false, playback = false, visual }: { states: Snapshot[]; nextLabel?: string; label?: string; children?: (state: Snapshot) => ReactNode; manualMerge?: boolean; playback?: boolean; visual?: (state: Snapshot) => ReactNode }) {
+  const timelineId = useId();
+  const [index, setIndex] = useState(0), [resetVersion, setResetVersion] = useState(0);
+  const [playing, setPlaying] = useState(false), [speed, setSpeed] = useState('1');
+  const state = states[index], lastIndex = states.length - 1, delay = 1600 / Number(speed);
+  const canPlay = playback && !manualMerge && lastIndex > 0;
+  const seek = (next: number) => { setPlaying(false); setIndex(next); };
+
+  useEffect(() => {
+    if (!playing || !canPlay || index >= lastIndex) return;
+    const timer = window.setTimeout(() => {
+      setIndex(index + 1);
+      if (index + 1 === lastIndex) setPlaying(false);
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [playing, canPlay, index, lastIndex, delay]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const pauseWhenHidden = () => { if (document.hidden) setPlaying(false); };
+    document.addEventListener('visibilitychange', pauseWhenHidden);
+    return () => document.removeEventListener('visibilitychange', pauseWhenHidden);
+  }, [playing]);
+
+  return <div className="demo-player" aria-label={label || '步骤演示'} style={playback ? { '--demo-step-duration': `${Math.min(440, delay * .4)}ms` } as CSSProperties : undefined}><SnapshotView state={state} visual={visual?.(state)} />{children?.(state)}
+    {playback && <div className="demo-playback" aria-label="动画播放控制">
+      <button className="button demo-play-toggle" type="button" disabled={!canPlay} aria-pressed={playing} onClick={() => {
+        if (index === lastIndex) { setIndex(0); setResetVersion(v => v + 1); }
+        setPlaying(!playing);
+      }}><span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>{playing ? '暂停' : index === lastIndex && lastIndex > 0 ? '重新播放' : '播放'}</button>
+      <label className="demo-speed"><span>播放速度</span><select value={speed} onChange={event => setSpeed(event.target.value)}>{['0.5', '1', '1.5', '2'].map(value => <option value={value} key={value}>{value}×</option>)}</select></label>
+      <label className="demo-timeline" htmlFor={timelineId}><span>演示进度 <output aria-hidden="true">{index} / {lastIndex}</output></span><input id={timelineId} type="range" min="0" max={lastIndex} value={index} disabled={!canPlay} onChange={event => seek(Number(event.target.value))} aria-valuetext={`第 ${index} 步，共 ${lastIndex} 步`} /></label>
+      <p className="demo-playback-status" role="status">{playing ? '正在播放 · 可随时暂停并预测' : index === lastIndex ? '演示完成' : '已暂停 · 可先预测，再执行本步'}</p>
+    </div>}
     {state.prediction && <PredictionPanel key={`${index}-${resetVersion}`} task={state.prediction} />}
-    {manualMerge && state.merge && state.prediction && <MergeChoice key={`merge-${index}-${resetVersion}`} state={state} advance={() => setIndex(index + 1)} />}
-    <div className="demo-actions"><Button disabled={index === 0} onClick={() => setIndex(index - 1)}>{label}上一步</Button><Button disabled={index === states.length - 1} onClick={() => setIndex(index + 1)}>{label}{manualMerge && state.merge && state.prediction ? '按算法执行一步' : nextLabel}</Button><Button onClick={() => { setIndex(0); setResetVersion(v => v + 1); }}>{label}重置操作</Button></div>
+    {manualMerge && state.merge && state.prediction && <MergeChoice key={`merge-${index}-${resetVersion}`} state={state} advance={() => seek(index + 1)} />}
+    <div className="demo-actions"><Button disabled={index === 0} onClick={() => seek(index - 1)}>{label}上一步</Button><Button disabled={index === lastIndex} onClick={() => seek(index + 1)}>{label}{manualMerge && state.merge && state.prediction ? '按算法执行一步' : nextLabel}</Button><Button onClick={() => { seek(0); setResetVersion(v => v + 1); }}>{label}重置操作</Button></div>
     <p className="demo-note">步骤 {index} / {states.length - 1}{states[index + 1] ? ` · 下一事件：${states[index + 1].event}` : ' · 没有下一步'}</p>
   </div>;
 }

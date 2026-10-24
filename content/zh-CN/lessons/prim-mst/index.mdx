@@ -24,9 +24,9 @@ Prim 有三样状态,缺一不可:
 
 ## 思想讲解
 
-**每一步都跨过一次切割**。树内是一组点 A,树外是另一组 B。要把树连通到外面,必须有一条边跨越 A 与 B。由割性质,A、B 之间最轻的那条边一定在最小生成树里。Prim 每一步就做这件事:在所有跨界边里挑最轻的,然后把新的顶点拉进树——图 9-1 把"跨界最轻边"画成加粗线,每一步都恰好选中它。
+**每一步都跨过一次切割**。树内是一组点 A,树外是另一组 B。要把树连通到外面,必须有一条边跨越 A 与 B。由割性质,A、B 之间最轻的那条边一定在最小生成树里。Prim 每一步就做这件事:在所有跨界边里挑最轻的,然后把新的顶点拉进树——图 11-1 把"跨界最轻边"画成加粗线,每一步都恰好选中它。
 
-<Figure chapter={9} index={1} title="Prim:每一步跨一次切割,拉进最近的点" description="三步快照:① 树内 {A},跨界最轻边 A-B(1);② 树内 {A,B},跨界最轻边 B-C(2);③ 树内 {A,B,C},跨界最轻边 C-D(4)">
+<Figure chapter={11} index={1} title="Prim:每一步跨一次切割,拉进最近的点" description="三步快照:① 树内 {A},跨界最轻边 A-B(1);② 树内 {A,B},跨界最轻边 B-C(2);③ 树内 {A,B,C},跨界最轻边 C-D(4)">
   <svg viewBox="0 0 680 248" role="img" aria-label="Prim 三步选边">
     {[
       { inTree: ["A"], pick: "A-B(1)", nodes: [{ k: "A", x: 96, y: 76, in: true }, { k: "B", x: 176, y: 176, in: false }, { k: "C", x: 296, y: 176, in: false }, { k: "D", x: 376, y: 76, in: false }], edges: [[96, 76, 176, 176, true], [96, 76, 296, 176, false], [176, 176, 296, 176, false], [176, 176, 376, 76, false], [296, 176, 376, 76, false]], title: "① 树内 {A}" },
@@ -36,12 +36,12 @@ Prim 有三样状态,缺一不可:
       <g key={si} transform={`translate(${si * 224}, 0)`}>
         <text x={16} y={22} fill="var(--brand)" fontSize={12} fontWeight="bold">{snap.title}</text>
         {snap.edges.map(([x1, y1, x2, y2, hot], i) => (
-          <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={hot ? "var(--accent)" : "var(--line)"} strokeWidth={hot ? 2.6 : 1.4} />
+          <line key={i} x1={24 + (x1 - 96) * 0.6} y1={y1} x2={24 + (x2 - 96) * 0.6} y2={y2} stroke={hot ? "var(--accent)" : "var(--line)"} strokeWidth={hot ? 2.6 : 1.4} />
         ))}
         {snap.nodes.map((n) => (
           <g key={n.k}>
-            <circle cx={n.x} cy={n.y} r={16} fill={n.in ? "var(--accent-soft)" : "var(--surface)"} stroke={n.in ? "var(--accent)" : "var(--line)"} strokeWidth={n.in ? 1.9 : 1.4} />
-            <text x={n.x} y={n.y + 4.5} textAnchor="middle" fill="var(--ink)" fontSize={12} fontWeight={n.in ? "bold" : "normal"}>{n.k}</text>
+            <circle cx={24 + (n.x - 96) * 0.6} cy={n.y} r={16} fill={n.in ? "var(--accent-soft)" : "var(--surface)"} stroke={n.in ? "var(--accent)" : "var(--line)"} strokeWidth={n.in ? 1.9 : 1.4} />
+            <text x={24 + (n.x - 96) * 0.6} y={n.y + 4.5} textAnchor="middle" fill="var(--ink)" fontSize={12} fontWeight={n.in ? "bold" : "normal"}>{n.k}</text>
           </g>
         ))}
         <text x={16} y={220} fill="var(--accent)" fontSize={11} fontWeight="bold">选中 {snap.pick}</text>
@@ -51,14 +51,14 @@ Prim 有三样状态,缺一不可:
   </svg>
 </Figure>
 
-**"松弛"是 Prim 的灵魂**。每拉进一个新顶点 v,树外每个顶点 w 到树的距离都可能因为 v 的加入而变短——原来只能绕远的路径,现在可以经由 v 走近路。所以第 5 步要用 v 的每条边去"试探"邻居:w 目前记的 best 若比 w 到 v 的边更大,就更新 best 与 parent。图 9-2 把第 5 步单独拆开:C 的 best 原本是 3(直接 A-C),B 入树后变成 2(经 B),于是 parent 从 A 改成 B。
+**"松弛"是 Prim 的灵魂**。每拉进一个新顶点 v,树外每个顶点 w 到树的距离都可能因为 v 的加入而变短——原来只能绕远的路径,现在可以经由 v 走近路。所以第 5 步要用 v 的每条边去"试探"邻居:w 目前记的 best 若比 w 到 v 的边更大,就更新 best 与 parent。图 11-2 把第 5 步单独拆开:C 的 best 原本是 3(直接 A-C),B 入树后变成 2(经 B),于是 parent 从 A 改成 B。
 
-<Figure chapter={9} index={2} title="松弛:B 入树后,C 的最近距离更新" description="左:树内 {A} 时 C 只能走 A-C(3);右:B 入树后出现更近的 B-C(2),C 的 best 与 parent 一并更新">
+<Figure chapter={11} index={2} title="松弛:B 入树后,C 的最近距离更新" description="左:树内 {A} 时 C 只能走 A-C(3);右:B 入树后出现更近的 B-C(2),C 的 best 与 parent 一并更新">
   <svg viewBox="0 0 680 200" role="img" aria-label="Prim 松弛过程">
     <g>
       <text x={24} y={22} fill="var(--brand)" fontSize={13} fontWeight="bold">B 入树前:C 的候选只有 A-C(3)</text>
       <line x1={90} y1={78} x2={230} y2={140} stroke="var(--accent)" strokeWidth={2.4} />
-      <text x={130} y={98} fill="var(--accent)" fontSize={11}>3</text>
+      <text x={130} y={80} fill="var(--accent)" fontSize={11}>3</text>
       <line x1={90} y1={78} x2={90} y2={150} stroke="var(--line)" strokeWidth={1.4} strokeDasharray="4 3" />
       <circle cx={90} cy={78} r={17} fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={1.9} />
       <text x={90} y={83} textAnchor="middle" fill="var(--ink)" fontSize={12.5} fontWeight="bold">A</text>
@@ -117,4 +117,4 @@ graph 用嵌套字典存邻接表;外层 while 循环直到 in_tree 覆盖全部
 
 ## 回顾与下一步
 
-Prim 从一颗种子向外长,每一步跨过"树内 / 树外"的切割,用松弛让最近的点浮现。最小生成树的两种经典解法到此收齐。下一课换一个完全不同的问题:不是"怎么把全体连起来最省",而是"从一个点到另一个点怎么走最短"——最短路径算法登场,先看 Dijkstra。
+Prim 从一颗种子向外长,每一步跨过"树内 / 树外"的切割,用松弛让最近的点浮现。最小生成树的两种经典解法到此收齐。接着阅读 [Dijkstra：单源最短路径的贪心扩张](/zh-CN/lessons/dijkstra-shortest-path)。

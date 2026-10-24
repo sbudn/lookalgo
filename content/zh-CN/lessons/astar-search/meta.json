@@ -1,0 +1,17 @@
+{
+  "lessonId": "astar-search",
+  "locale": "zh-CN",
+  "title": "A*：启发函数、优先队列与路径恢复",
+  "summary": "区分已走代价 g 与剩余估计 h；按 f=g+h 搜索并恢复一条路径。",
+  "estimatedMinutes": 32,
+  "objectives": [
+    "区分已走代价 g 与剩余估计 h",
+    "按 f=g+h 搜索并恢复一条路径",
+    "说明可采纳、一致性和重新展开条件"
+  ],
+  "codeLanguage": "python",
+  "codeId": "astar-search",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

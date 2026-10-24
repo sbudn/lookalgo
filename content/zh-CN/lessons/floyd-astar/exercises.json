@@ -65,5 +65,29 @@
     "hint": "k 的语义是“本轮新解锁的中间点”。",
     "explanation": "k 在最外层才能保证第 k 轮只依赖前 k−1 轮已放开的中间点;把 k 放到内层会打乱解锁顺序,导致部分 i→k→j 组合漏更新。",
     "knowledgePoint": "floyd-loop-order"
+  },
+  {
+    "exerciseId": "floyd-next-hop",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "经 k 改善 i 到 j 的最短路时，next[i][j] 应设为什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "k"
+      },
+      {
+        "id": "b",
+        "text": "next[i][k]"
+      },
+      {
+        "id": "c",
+        "text": "next[k][j]"
+      }
+    ],
+    "answer": "b",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "next 表保存离开 i 的第一步；k 未必与 i 直接相邻。",
+    "knowledgePoint": "floyd-next-hop"
   }
 ]

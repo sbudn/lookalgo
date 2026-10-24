@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "用递归实现三种深度优先遍历",
-    "用队列完成层序遍历"
+    "用队列完成层序遍历",
+    "说明遍历序列唯一重建的条件与反例"
   ],
   "codeLanguage": "python",
   "codeId": "binary-tree-traversals",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

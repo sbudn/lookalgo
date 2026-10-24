@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "bucket-sort-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "4 个等宽桶覆盖 [0,1)，0.72 应进入哪个从 0 开始编号的桶？",
+    "answer": 2,
+    "hint": "计算 floor(4×0.72)。",
+    "explanation": "floor(2.88)=2，对应 [0.5,0.75)。",
+    "knowledgePoint": "bucket-map"
+  },
+  {
+    "exerciseId": "bucket-sort-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "哪种输入可能让插入排序式桶排序退化？",
+    "options": [
+      {
+        "id": "a",
+        "text": "全部值集中在同一桶"
+      },
+      {
+        "id": "b",
+        "text": "所有桶都很小"
+      },
+      {
+        "id": "c",
+        "text": "空输入"
+      }
+    ],
+    "answer": "a",
+    "hint": "桶内还需要排序。",
+    "explanation": "一个桶包含 n 项时，其内部插入排序最坏 O(n²)。",
+    "knowledgePoint": "bucket-worst"
+  },
+  {
+    "exerciseId": "bucket-sort-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "本课约定下，x=1.0 应怎样处理？",
+    "options": [
+      {
+        "id": "a",
+        "text": "直接访问 b 号桶"
+      },
+      {
+        "id": "b",
+        "text": "拒绝或由另一个明确的边界约定处理"
+      },
+      {
+        "id": "c",
+        "text": "丢掉这个值"
+      }
+    ],
+    "answer": "b",
+    "hint": "合法区间不含上界 1。",
+    "explanation": "floor(b×1)=b 会越过 0…b−1，不能隐式越界或丢数据。",
+    "knowledgePoint": "bucket-boundary"
+  }
+]

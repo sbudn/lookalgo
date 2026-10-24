@@ -20,38 +20,32 @@
 
 汉诺塔是分治的极端形态：**分解本身写进了游戏规则**。想动 n 号盘，它必须处于某柱顶端——也就是上面 n−1 层必须先离开；大盘不压小盘又禁止 n−1 层落在空着的 target 上挡路（n 号盘就没地方去了），所以 n−1 层只能整体去 spare。这两条不是算法的偏好，是规则逼出来的唯一选择。最大盘落定后，n−1 层在 spare 上完好如初，"从 spare 挪到 target"是与原问题完全同构的子问题。
 
-图 7-1 把 3 层塔的解完整展开：hanoi(3) 拆成两遍 hanoi(2) 夹着一次 3 号盘的移动，hanoi(2) 再拆成两遍 hanoi(1)。沿着序号①到⑦读下来，正是程序输出的 7 步移动——**递归的展开顺序就是移动顺序**。
+图 8-1 把 3 层塔的解完整展开：hanoi(3) 拆成两遍 hanoi(2) 夹着一次 3 号盘的移动，hanoi(2) 再拆成两遍 hanoi(1)。沿着序号①到⑦读下来，正是程序输出的 7 步移动——**递归的展开顺序就是移动顺序**。
 
-<Figure chapter={7} index={1} title="hanoi(3)：递归树即移动序列" description="分解两遍 hanoi(2) 夹一次 3 号盘移动；按序号①~⑦读叶子与中间节点，恰是 7 步移动">
+<Figure chapter={8} index={1} title="hanoi(3)：递归树即移动序列" description="分解两遍 hanoi(2) 夹一次 3 号盘移动；按序号①~⑦读叶子与中间节点，恰是 7 步移动">
   <svg viewBox="0 0 680 264" role="img" aria-label="汉诺塔三层递归树">
     {[
       { x: 340, y: 34, label: "移动 3 层：A → C", step: null, parent: null, big: true },
       { x: 140, y: 104, label: "移动 2 层：A → B", step: null, parent: 0, big: true },
       { x: 340, y: 104, label: "3 号盘：A → C", step: "④", parent: 0, big: false, hot: true },
       { x: 540, y: 104, label: "移动 2 层：B → C", step: null, parent: 0, big: true },
-      { x: 60, y: 178, label: "1 号盘：A → C", step: "①", parent: 1, big: false },
+      { x: 64, y: 178, label: "1 号盘：A → C", step: "①", parent: 1, big: false },
       { x: 170, y: 178, label: "2 号盘：A → B", step: "②", parent: 1, big: false },
-      { x: 280, y: 178, label: "1 号盘：C → B", step: "③", parent: 1, big: false },
-      { x: 410, y: 178, label: "1 号盘：B → A", step: "⑤", parent: 3, big: false },
-      { x: 520, y: 178, label: "2 号盘：B → C", step: "⑥", parent: 3, big: false },
-      { x: 630, y: 178, label: "1 号盘：A → C", step: "⑦", parent: 3, big: false },
+      { x: 276, y: 178, label: "1 号盘：C → B", step: "③", parent: 1, big: false },
+      { x: 404, y: 178, label: "1 号盘：B → A", step: "⑤", parent: 3, big: false },
+      { x: 510, y: 178, label: "2 号盘：B → C", step: "⑥", parent: 3, big: false },
+      { x: 616, y: 178, label: "1 号盘：A → C", step: "⑦", parent: 3, big: false },
     ].map((node, idx) => {
       const parents = { 0: { x: 340, y: 34 }, 1: { x: 140, y: 104 }, 3: { x: 540, y: 104 } };
       const p = node.parent !== null ? parents[node.parent] : null;
-      const w = node.big ? 132 : 118;
+      const w = node.big || node.hot ? 132 : 96;
       return (
         <g key={idx}>
           {p ? <line x1={node.x} y1={node.y - 14} x2={p.x} y2={p.y + 14} stroke="var(--line)" strokeWidth={1.6} /> : null}
           <rect x={node.x - w / 2} y={node.y - 14} width={w} height={28} rx={14}
             fill={node.hot ? "var(--accent-soft)" : "var(--surface)"}
             stroke={node.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={node.hot ? 2 : 1.5} />
-          <text x={node.x} y={node.y + 4} textAnchor="middle" fill="var(--ink)" fontSize={11}>{node.label}</text>
-          {node.step ? (
-            <g>
-              <circle cx={node.x - w / 2 - 12} cy={node.y} r={11} fill="var(--brand-soft)" stroke="var(--brand)" strokeWidth={1.2} />
-              <text x={node.x - w / 2 - 12} y={node.y + 4} textAnchor="middle" fill="var(--brand-dark)" fontSize={11} fontWeight="bold">{node.step}</text>
-            </g>
-          ) : null}
+          <text x={node.x} y={node.y + 4} textAnchor="middle" fill="var(--ink)" fontSize={10.5}>{node.step ? node.step + " " : ""}{node.label.replace("号盘", "盘")}</text>
         </g>
       );
     })}
@@ -64,10 +58,10 @@
   </svg>
 </Figure>
 
-步数为什么是 2ⁿ − 1？递归结构直接给出递推：t(n) = 2·t(n−1) + 1，那个 +1 是最大盘的唯一一次移动。逐代展开得 1, 3, 7, 15, 31——每层翻倍再减一，闭合式正是 2ⁿ − 1，如图 7-2。
+步数为什么是 2ⁿ − 1？递归结构直接给出递推：t(n) = 2·t(n−1) + 1，那个 +1 是最大盘的唯一一次移动。逐代展开得 1, 3, 7, 15, 31——每层翻倍再减一，闭合式正是 2ⁿ − 1，如图 8-2。
 
-<Figure chapter={7} index={2} title="步数翻倍：t(n) = 2·t(n−1) + 1" description="1, 3, 7, 15, 31——每加一层步数翻倍加一，闭合式 2ⁿ − 1；柱状图直观呈现指数增长">
-  <svg viewBox="0 0 680 246" role="img" aria-label="汉诺塔步数指数增长">
+<Figure chapter={8} index={2} title="步数翻倍：t(n) = 2·t(n−1) + 1" description="1, 3, 7, 15, 31——每加一层步数翻倍加一，闭合式 2ⁿ − 1；柱状图直观呈现指数增长">
+  <svg viewBox="0 0 680 270" role="img" aria-label="汉诺塔步数指数增长">
     {[
       { n: 1, t: 1 }, { n: 2, t: 3 }, { n: 3, t: 7 }, { n: 4, t: 15 }, { n: 5, t: 31 },
     ].map((row, idx) => {
@@ -85,7 +79,7 @@
       );
     })}
     <line x1={60} y1={210} x2={640} y2={210} stroke="var(--line)" strokeWidth={1.5} />
-    <text x={340} y={244} textAnchor="middle" fill="var(--muted)" fontSize={11}>3 层 = 7 步（本课示例）；每加一层，步数翻倍再加一 → 2ⁿ − 1</text>
+    <text x={340} y={254} textAnchor="middle" fill="var(--muted)" fontSize={11}>3 层 = 7 步（本课示例）；每加一层，步数翻倍再加一 → 2ⁿ − 1</text>
   </svg>
 </Figure>
 
@@ -97,7 +91,9 @@
 
 ## 时间与空间
 
-移动次数 2ⁿ − 1，指数爆炸：n = 30 就要十亿次移动。传说僧侣移 64 层金塔，移完世界终结——2⁶⁴ − 1 次哪怕每秒移一次也要五千多亿年。这不是算法笨：任何解法都至少要这么多步，递归只是把不可避免的数量如实呈现出来。空间开销却是温和的 O(n)：递归深度 n，同一时刻栈里最多 n 层调用。
+移动次数满足 `T(n)=2T(n−1)+1`、`T(0)=0`，解为 2ⁿ−1，时间 Θ(2ⁿ)。三柱汉诺塔要先移开上面的 n−1 个盘，才能移动最大盘，再搬回 n−1 个盘，所以这个步数也是最少移动次数。n=30 时已经超过十亿次。
+
+递归辅助栈为 Θ(n)，但本课示例还把每次移动追加到 `moves`：保存全部 2ⁿ−1 条移动记录，输出空间为 Θ(2ⁿ)，连同输出的总额外空间也为 Θ(2ⁿ)。只有改为逐步输出、不保留完整记录时，工作存储才能仅为 Θ(n)。不能忽略返回或保存的结果量。
 
 ## 边界情况
 
@@ -105,11 +101,11 @@ n = 0 直接返回，一步不动——这是比 n = 1 更基础的基例，让 
 
 ## 对照 Python 代码
 
-`hanoi` 函数五行，就是步骤表的三行加基例与记录。`moves.append((n, source, target))` 抓住每一次真实移动——盘号 n 与这层递归的规模对应，所以序列里能看出"小盘频繁动、大盘只动一次"。对照输出：7 步、前两步 [(1, A, C), (2, A, B)]——正是图 7-1 序号①②。C 版本用两个静态变量记录步数与前两步，递归结构与 Python 逐字对应；打印格式把元组写作 (1, A, C)。
+`hanoi` 函数五行，就是步骤表的三行加基例与记录。`moves.append((n, source, target))` 抓住每一次真实移动——盘号 n 与这层递归的规模对应，所以序列里能看出"小盘频繁动、大盘只动一次"。对照输出：7 步、前两步 [(1, A, C), (2, A, B)]——正是图 8-1 序号①②。C 版本用两个静态变量记录步数与前两步，递归结构与 Python 逐字对应；打印格式把元组写作 (1, A, C)。
 
 <PythonCode codeId="hanoi-tower" />
 
-对照运行输出：3 层移动次数 7，前两步 1 号盘 A→C、2 号盘 A→B。把图 7-1 的①②与输出对上，再手动补③~⑦——能一口气写出 7 步，递归展开就真正长在了脑子里。
+对照运行输出：3 层移动次数 7，前两步 1 号盘 A→C、2 号盘 A→B。把图 8-1 的①②与输出对上，再手动补③~⑦——能一口气写出 7 步，递归展开就真正长在了脑子里。
 
 ## 检查一下理解
 
@@ -119,4 +115,4 @@ n = 0 直接返回，一步不动——这是比 n = 1 更基础的基例，让 
 
 ## 回顾与下一步
 
-汉诺塔展示了分治的另一面：分解不由我们选择，而是被问题结构唯一确定；步数 2ⁿ − 1 的指数爆炸是规则本身的代价，算法只是忠实执行。它也让"递归 = 调用栈"第一次有了重量——每层调用记住自己欠着的后半程。下一课没有天然分解结构的问题来了：老鼠走迷宫，走不通就退回来，让调用栈充当路径记录器。
+汉诺塔展示了分治的另一面：分解不由我们选择，而是被问题结构唯一确定；步数 2ⁿ − 1 的指数爆炸是规则本身的代价，算法只是忠实执行。它也让"递归 = 调用栈"第一次有了重量——每层调用记住自己欠着的后半程。接着阅读 [回溯法：老鼠走迷宫](/zh-CN/lessons/maze-backtracking)。

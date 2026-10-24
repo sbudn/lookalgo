@@ -17,6 +17,10 @@ export function TopicArt({ topic }: { topic: string }) {
     drawing = <><path d="M22 28v66h57V28 M50 9v23m-5-5 5 5 5-5" />{[45, 62, 79].map((y, i) => <rect key={y} x="30" y={y} width="41" height="11" rx="2" className={i === 0 ? 'art-fill' : 'art-soft'} />)}</>;
   } else if (topic === 'queues') {
     drawing = <><path d="M7 37h88 M7 77h88 M5 57h12m-5-5 5 5-5 5 M84 57h12m-5-5 5 5-5 5" />{[23, 44, 65].map((x, i) => <rect key={x} x={x} y="46" width="14" height="22" rx="3" className={i === 0 ? 'art-fill' : 'art-soft'} />)}</>;
+  } else if (topic === 'sequence-techniques') {
+    drawing = <><path d="M10 36h84M10 74h84" />{[17, 35, 53, 71].map((x, i) => <rect key={x} x={x} y="43" width="13" height="24" rx="3" className={i === 1 || i === 2 ? 'art-fill' : 'art-paper'} />)}<path d="M35 27v-9h31v9M35 85v10h31V85" /></>;
+  } else if (topic === 'string-matching') {
+    drawing = <>{['A', 'B', 'A', 'B'].map((letter, i) => <g key={i}><rect x={8+i*23} y="24" width="20" height="26" rx="3" className="art-paper" /><text x={18+i*23} y="42" textAnchor="middle">{letter}</text></g>)}{['A', 'B'].map((letter, i) => <g key={i}><rect x={31+i*23} y="64" width="20" height="26" rx="3" className="art-soft" /><text x={41+i*23} y="82" textAnchor="middle">{letter}</text></g>)}<path d="M31 98h43m-5-4 5 4-5 4" /></>;
   } else if (topic === 'searching') {
     drawing = <><circle cx="44" cy="43" r="25" className="art-soft" /><path d="m62 62 25 27 M29 43h30 M44 28v30" /><circle cx="44" cy="43" r="6" className="art-fill" /></>;
   } else if (topic === 'hash-security') {

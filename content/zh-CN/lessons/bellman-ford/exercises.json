@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "bellman-ford-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "S→A 为 4，S→B 为 5，A→B 为 −2，S 到 B 最短距离是多少？",
+    "answer": 2,
+    "hint": "比较直接 5 与经过 A 的代价。",
+    "explanation": "4−2=2。",
+    "knowledgePoint": "negative-edge"
+  },
+  {
+    "exerciseId": "bellman-ford-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "V−1 轮后，一条从可达顶点出发的边仍能降低距离，说明什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "所有负边都不合法"
+      },
+      {
+        "id": "b",
+        "text": "存在从起点可达的负环"
+      },
+      {
+        "id": "c",
+        "text": "数组必须已经排序"
+      }
+    ],
+    "answer": "b",
+    "hint": "简单路径最多几条边？",
+    "explanation": "更多边仍能改进意味着可以利用负环继续降低代价。",
+    "knowledgePoint": "negative-cycle"
+  },
+  {
+    "exerciseId": "bellman-ford-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "图中存在起点不可达的负环，本课是否应因此拒绝这个起点结果？",
+    "options": [
+      {
+        "id": "a",
+        "text": "必然拒绝"
+      },
+      {
+        "id": "b",
+        "text": "不应，它没有可达松弛来源"
+      },
+      {
+        "id": "c",
+        "text": "应把所有距离都改为零"
+      }
+    ],
+    "answer": "b",
+    "hint": "检查负环的同时是否保留可达条件？",
+    "explanation": "不可达部分不会出现在从起点出发的路径上，不影响该起点距离。",
+    "knowledgePoint": "reachable-cycle"
+  }
+]

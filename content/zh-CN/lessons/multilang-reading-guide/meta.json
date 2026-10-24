@@ -6,11 +6,12 @@
   "estimatedMinutes": 10,
   "objectives": [
     "说出标签栏只显示已提供语言的原因",
-    "把同一算法的 Python 与 C 写法对应起来"
+    "把同一算法的 Python 与 C 写法对应起来",
+    "读懂引用、指针与内存生命周期，按实际实现分析成本"
   ],
   "codeLanguage": "python",
   "codeId": "multilang-reading-guide",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

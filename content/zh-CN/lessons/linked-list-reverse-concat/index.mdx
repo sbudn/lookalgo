@@ -5,40 +5,7 @@
 反转的难点在于「掉头会先失忆」：你刚把 current 的 next 改回指前面，就再也找不到后面的节点了。解法是用三个指针接力，每一步先抢救后继，再掉头，再整体右移，如图 4-3。串接则几乎是上一课删除操作的镜像——一条指针的事，但要先走到尾巴。
 
 <Figure chapter={4} index={3} title="三指针法就地反转：每步先抢救后继，再掉头，再右移" description="prev / current / nxt 三指针接力，循环 n 轮后 prev 就是新头">
-  <svg viewBox="0 0 680 240" role="img" aria-label="三指针反转过程图">
-    {[
-      { y: 40, arrows: [[210, 360], [370, 520]], labels: "初始：1 -> 2 -> 3，prev 悬空" },
-      { y: 140, arrows: [[210, 60], [370, 210], [520, 370]], labels: "一轮后：1 掉头指向 prev，2 -> 3 尚未动" },
-    ].map((row, idx) => (
-      <g key={idx}>
-        <text x={340} y={row.y - 22} textAnchor="middle" fill="var(--brand)" fontSize={13} fontWeight="bold">{row.labels}</text>
-        {idx === 1 ? <text x={40} y={row.y + 34} fill="var(--danger)" fontSize={12}>NULL</text> : null}
-        {[[60, "1"], [210, "2"], [370, "3"]].map(([x, label]) => (
-          <g key={`${idx}-${x}`}>
-            <rect x={x} y={row.y} width={80} height={50} rx={8} fill="var(--surface)" stroke="var(--brand)" strokeWidth={2} />
-            <text x={x + 40} y={row.y + 31} textAnchor="middle" fill="var(--ink)" fontSize={17}>{label}</text>
-          </g>
-        ))}
-        {row.arrows.map(([x1, x2], a) => (
-          <g key={`a-${idx}-${a}`}>
-            {x2 > x1 ? (
-              <g>
-                <line x1={x1 + 60} y1={row.y + 25} x2={x2 - 8} y2={row.y + 25} stroke="var(--brand)" strokeWidth={2.5} />
-                <polygon points={`${x2 - 8},${row.y + 20} ${x2},${row.y + 25} ${x2 - 8},${row.y + 30}`} fill="var(--brand)" />
-              </g>
-            ) : (
-              <g>
-                <line x1={x1 - 5} y1={row.y + 25} x2={x2 + 88} y2={row.y + 25} stroke="var(--accent)" strokeWidth={2.5} />
-                <polygon points={`${x2 + 88},${row.y + 20} ${x2 + 80},${row.y + 25} ${x2 + 88},${row.y + 30}`} fill="var(--accent)" />
-              </g>
-            )}
-          </g>
-        ))}
-        <text x={600} y={row.y + 31} fill="var(--muted)" fontSize={12}>{idx === 0 ? "next 全向右" : "橙箭头已反向"}</text>
-      </g>
-    ))}
-    <text x={340} y={222} textAnchor="middle" fill="var(--ink)" fontSize={13}>nxt = current.next（抢救）→ current.next = prev（掉头）→ prev、current 各右移一格</text>
-  </svg>
+  <LinkedListDiagram kind="reverse" />
 </Figure>
 
 ## 静态步骤表
@@ -121,4 +88,4 @@ reverse 的循环体正是静态步骤表 2~4 步的逐行翻译：`nxt = curren
 
 ## 回顾与下一步
 
-三指针反转：抢救、掉头、右移，O(n) 时间 O(1) 空间就地完成；串接只是找尾挂头一条指针。至此单向链表的三件套——建立、增删、重排——已经齐全。下一课给链表加上一个环：尾节点指回头部，判停条件从「走到 NULL」变成「回到起点」，遍历、插入、删除都要重新适配这条新规则。
+三指针反转：抢救、掉头、右移，O(n) 时间 O(1) 空间就地完成；串接只是找尾挂头一条指针。至此单向链表的三件套——建立、增删、重排——已经齐全。接着阅读 [环形链表：建立、插入、删除与串接](/zh-CN/lessons/circular-linked-list)。

@@ -1,0 +1,17 @@
+{
+  "lessonId": "space-complexity",
+  "locale": "zh-CN",
+  "title": "空间复杂度：峰值内存、输出与递归栈",
+  "summary": "区分输入、输出与辅助空间；按同时存活量计算空间复杂度。",
+  "estimatedMinutes": 28,
+  "objectives": [
+    "区分输入、输出与辅助空间",
+    "按同时存活量计算空间复杂度",
+    "把切片、结果保存与递归栈分别计入"
+  ],
+  "codeLanguage": "python",
+  "codeId": "space-complexity",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

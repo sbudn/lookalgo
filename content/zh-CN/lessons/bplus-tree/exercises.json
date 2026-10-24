@@ -1,0 +1,68 @@
+[
+  {
+    "exerciseId": "bplus-tree-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "integer-array",
+    "prompt": "示例叶子链中，[6,21) 应输出哪些键？",
+    "answer": [
+      6,
+      7,
+      10,
+      12,
+      17,
+      20
+    ],
+    "hint": "含左端，不含右端。",
+    "explanation": "从第一片叶子的 6 开始，沿链到 20，30 超出范围。",
+    "knowledgePoint": "bplus-range"
+  },
+  {
+    "exerciseId": "bplus-tree-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "叶子分裂的右片最小键被复制到父节点后，原记录怎样处理？",
+    "options": [
+      {
+        "id": "a",
+        "text": "从叶子删除"
+      },
+      {
+        "id": "b",
+        "text": "仍留在叶子，父键仅用于路由"
+      },
+      {
+        "id": "c",
+        "text": "把整片叶子丢弃"
+      }
+    ],
+    "answer": "b",
+    "hint": "内部是否保存实际数据记录？",
+    "explanation": "B+ 树记录保持在叶子，内部键是路由副本。",
+    "knowledgePoint": "leaf-copy-separator"
+  },
+  {
+    "exerciseId": "bplus-tree-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "为什么点查都成功，范围查仍可能错误？",
+    "options": [
+      {
+        "id": "a",
+        "text": "叶子 next 链可能未维护"
+      },
+      {
+        "id": "b",
+        "text": "内部键必须全部删除"
+      },
+      {
+        "id": "c",
+        "text": "因为范围不需要排序"
+      }
+    ],
+    "answer": "a",
+    "hint": "范围扫描依赖另一组连接。",
+    "explanation": "树的路由与叶链都要验证，漏链会导致范围结果缺项。",
+    "knowledgePoint": "leaf-chain"
+  }
+]

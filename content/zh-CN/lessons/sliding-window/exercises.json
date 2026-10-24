@@ -1,0 +1,48 @@
+[
+  {
+    "exerciseId": "sliding-window-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "数组 [2,1,3,2,4] 长度 3 的最大窗口和是多少？",
+    "answer": 9,
+    "hint": "列出 6、6、9。",
+    "explanation": "最后一个窗口 [3,2,4] 的和为 9。",
+    "knowledgePoint": "fixed-window"
+  },
+  {
+    "exerciseId": "sliding-window-02",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "同一正数数组中，总和至少为 7 的最短窗口长度是多少？",
+    "answer": 3,
+    "hint": "任意两个相邻数的和是否足够？",
+    "explanation": "相邻两项的和最多 6；[3,2,4] 三项达标，所以最短为 3。",
+    "knowledgePoint": "variable-window"
+  },
+  {
+    "exerciseId": "sliding-window-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "为什么含负数时不能直接套本课收缩规则？",
+    "options": [
+      {
+        "id": "a",
+        "text": "数组不能索引负数"
+      },
+      {
+        "id": "b",
+        "text": "移除左端后总和可能反而增大"
+      },
+      {
+        "id": "c",
+        "text": "负数不能相加"
+      }
+    ],
+    "answer": "b",
+    "hint": "本课证明依赖哪种单调性？",
+    "explanation": "移除负数会增大总和，导致“当前未达标就等待右端”的推理失效。",
+    "knowledgePoint": "window-assumptions"
+  }
+]

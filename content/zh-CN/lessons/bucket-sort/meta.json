@@ -1,0 +1,17 @@
+{
+  "lessonId": "bucket-sort",
+  "locale": "zh-CN",
+  "title": "桶排序：区间分配与桶内排序",
+  "summary": "把数值映射到有序区间桶；在桶内排序后按桶序收集。",
+  "estimatedMinutes": 24,
+  "objectives": [
+    "把数值映射到有序区间桶",
+    "在桶内排序后按桶序收集",
+    "说明分布假设与最坏退化"
+  ],
+  "codeLanguage": "python",
+  "codeId": "bucket-sort",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

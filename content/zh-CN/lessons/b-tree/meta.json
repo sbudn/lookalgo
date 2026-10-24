@@ -1,0 +1,17 @@
+{
+  "lessonId": "b-tree",
+  "locale": "zh-CN",
+  "title": "B 树：多路平衡、分裂与块访问",
+  "summary": "区分节点内部键序与子树区间；按最小度 t 解释容量约束。",
+  "estimatedMinutes": 34,
+  "objectives": [
+    "区分节点内部键序与子树区间",
+    "按最小度 t 解释容量约束",
+    "用先分裂再下降完成插入与查找"
+  ],
+  "codeLanguage": "python",
+  "codeId": "b-tree",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

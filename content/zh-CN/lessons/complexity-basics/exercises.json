@@ -44,5 +44,91 @@
       }
     ],
     "answer": "b"
+  },
+  {
+    "exerciseId": "complexity-basics-04",
+    "revision": 1,
+    "prompt": "size 从 16 开始，每轮整除以 2，直到 size 不大于 1。循环体执行多少次？",
+    "hint": "逐个写出整除后的 size，不把初始化算作一轮。",
+    "explanation": "执行 4 次，size 依次为 8、4、2、1。一般规模 n 每轮减半时，轮数随 log₂ n 增长，时间复杂度为 Θ(log n)，并非 Θ(n)。",
+    "knowledgePoint": "logarithmic-time",
+    "type": "value",
+    "valueKind": "number",
+    "answer": 4
+  },
+  {
+    "exerciseId": "complexity-basics-05",
+    "revision": 1,
+    "prompt": "对操作次数 T(n)=3n+2，哪一项完整描述了渐近界限？",
+    "hint": "紧确界要同时有同阶的上界和下界；O 也允许较宽松的上界。",
+    "explanation": "n≥1 时，3n≤3n+2≤5n，因此 T(n) 为 Θ(n)，同时满足 O(n) 和 Ω(n)。O(n²) 是成立但不紧的上界。O 和 Ω 不分别代表最坏、最好情况；它们约束的是已经选定的函数。",
+    "knowledgePoint": "asymptotic-bounds",
+    "type": "single-choice",
+    "options": [
+      { "id": "a", "text": "Θ(n)，同时也满足 O(n)、Ω(n) 和较宽松的 O(n²)" },
+      { "id": "b", "text": "Θ(n²)，因为 O(n²) 也成立" },
+      { "id": "c", "text": "Ω 只能描述最好输入，不能描述这个函数" }
+    ],
+    "answer": "a"
+  },
+  {
+    "exerciseId": "complexity-basics-06",
+    "revision": 1,
+    "prompt": "在长度为 n 的列表中顺序查找，已知查找必定成功、目标等概率位于每个位置。哪组分析正确？",
+    "hint": "首项、末项分别需要多少次比较？平均值要对所有可能位置求期望。",
+    "explanation": "首项命中只需一次，最好为 Θ(1)；末项命中需 n 次，最坏为 Θ(n)；等概率成功查找的平均比较次数为 (1+2+…+n)/n=(n+1)/2，平均为 Θ(n)。换成其他概率模型，不能直接照搬这个平均次数。",
+    "knowledgePoint": "best-worst-average",
+    "type": "single-choice",
+    "options": [
+      { "id": "a", "text": "最好、最坏和平均都为 Θ(1)" },
+      { "id": "b", "text": "最好 Θ(1)，最坏 Θ(n)，平均 Θ(n)" },
+      { "id": "c", "text": "平均 Θ(log n)，因为目标位置未知" }
+    ],
+    "answer": "b"
+  },
+  {
+    "exerciseId": "complexity-basics-07",
+    "revision": 1,
+    "prompt": "依次处理 n 批数据，每批申请 n 个单元的临时缓冲区，用完后释放，再处理下一批；不保存其他随 n 增长的数据。峰值辅助空间是多少？",
+    "hint": "空间复杂度看同时存活的量，而非历次分配量相加。",
+    "explanation": "峰值辅助空间为 Θ(n)。任一时刻只保留一批的缓冲区。累计分配 n² 个单元不等于同时占用 n²；只有把 n 份缓冲区全部保留时，峰值才会变成 Θ(n²)。",
+    "knowledgePoint": "peak-auxiliary-space",
+    "type": "single-choice",
+    "options": [
+      { "id": "a", "text": "Θ(1)" },
+      { "id": "b", "text": "Θ(n)" },
+      { "id": "c", "text": "Θ(n²)" }
+    ],
+    "answer": "b"
+  },
+  {
+    "exerciseId": "complexity-basics-08",
+    "revision": 1,
+    "prompt": "递归求和每层只保留常数个变量，最深同时存在 n+1 个调用帧。为什么辅助空间不是 Θ(1)？",
+    "hint": "尚未返回的每一层都必须保留自己的状态。",
+    "explanation": "每层常数空间要乘以同时存在的帧数 n+1，总辅助空间为 Θ(n)。没有显式新建列表，也不代表没有随输入增长的内存；递归调用栈必须计入。",
+    "knowledgePoint": "recursion-stack-space",
+    "type": "single-choice",
+    "options": [
+      { "id": "a", "text": "因为变量名称很长" },
+      { "id": "b", "text": "因为调用帧同时存在，合计 Θ(n)" },
+      { "id": "c", "text": "所有递归都必须使用 Θ(n²) 空间" }
+    ],
+    "answer": "b"
+  },
+  {
+    "exerciseId": "complexity-basics-09",
+    "revision": 1,
+    "prompt": "从空动态数组开始，容量满时翻倍。连续追加 n 次合计 Θ(n) 时间，但某一次扩容需搬移 Θ(n) 项。哪项说法正确？",
+    "hint": "区分整串操作的总成本、每次分摊成本与某一次的最坏成本。",
+    "explanation": "追加的摊还时间为 Θ(1)，而触发扩容的某次追加仍可能为 Θ(n)。摊还分析对整串操作计总账，不需要随机输入的假设，也不保证每一次操作都花相同时间。",
+    "knowledgePoint": "amortized-analysis",
+    "type": "single-choice",
+    "options": [
+      { "id": "a", "text": "每次追加的最坏时间都是 Θ(1)" },
+      { "id": "b", "text": "摊还 Θ(1)，单次最坏可为 Θ(n)" },
+      { "id": "c", "text": "必须假设输入随机，才能讨论摊还时间" }
+    ],
+    "answer": "b"
   }
 ]

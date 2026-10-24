@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "用迭代法逼近平方根",
-    "判断迭代是否收敛"
+    "判断迭代是否收敛",
+    "用残差、容差和迭代上限解释可靠停止条件"
   ],
   "codeLanguage": "python",
   "codeId": "iteration-method",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

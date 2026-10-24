@@ -1,0 +1,17 @@
+{
+  "lessonId": "knapsack-01",
+  "locale": "zh-CN",
+  "title": "0/1 背包：选与不选、容量与滚动数组",
+  "summary": "定义物品阶段和容量状态；用选或不选推导转移。",
+  "estimatedMinutes": 32,
+  "objectives": [
+    "定义物品阶段和容量状态",
+    "用选或不选推导转移",
+    "解释一维优化为何倒序容量"
+  ],
+  "codeLanguage": "python",
+  "codeId": "knapsack-01",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

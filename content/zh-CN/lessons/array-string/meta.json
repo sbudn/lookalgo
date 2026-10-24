@@ -7,7 +7,8 @@
   "objectives": [
     "区分索引和值",
     "说明列表与字符串的可修改性差异",
-    "追踪逐步缩小的索引范围并处理空输入"
+    "追踪逐步缩小的索引范围并处理空输入",
+    "区分线性表、逻辑结构、存储结构与抽象数据类型"
   ],
   "codeLanguage": "python",
   "codeId": "array-string",
@@ -15,5 +16,5 @@
     "array-string"
   ],
   "status": "published",
-  "updatedAt": "2026-09-21"
+  "updatedAt": "2026-10-24"
 }

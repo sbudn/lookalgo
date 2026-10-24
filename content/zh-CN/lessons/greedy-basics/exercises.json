@@ -59,7 +59,31 @@
     ],
     "answer": "a",
     "hint": "先试贪心：25 之后剩 15 怎么凑？再看 20+20。",
-    "explanation": "贪心取 25 后剩 15，只能用 5+5+5，共 4 枚；而 20+20 只需 2 枚——面额不成整数倍关系时贪心失效。",
+    "explanation": "贪心取 25 后剩 15，只能用 5+5+5，共 4 枚；而 20+20 只需 2 枚——这个反例说明最大面额规则不适用于任意币制。",
     "knowledgePoint": "greedy-counterexample"
+  },
+  {
+    "exerciseId": "greedy-exchange",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "最多不重叠活动选择为何可优先取结束最早者？",
+    "options": [
+      {
+        "id": "a",
+        "text": "任何局部规则都正确"
+      },
+      {
+        "id": "b",
+        "text": "替换最优方案的首活动不会挤占后续活动"
+      },
+      {
+        "id": "c",
+        "text": "它的持续时间一定最短"
+      }
+    ],
+    "answer": "b",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "交换保留最优方案的活动数量，并给剩余问题留下至少同样多的可用时间。",
+    "knowledgePoint": "greedy-exchange"
   }
 ]

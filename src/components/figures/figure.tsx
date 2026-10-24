@@ -31,13 +31,16 @@ export function Figure({
   const label = `图 ${chapter}-${index}`;
   return (
     <figure className="figure" id={`figure-${chapter}-${index}`}>
-      {src ? (
-        // 静态教学插图来自 public/figures/ 的 SVG 文件，无需 next/image 优化。
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="figure-image" src={`/${src}`} alt={alt ?? `${label} ${title}`} loading="lazy" />
-      ) : (
-        children
-      )}
+      <div className="figure-viewport" role="region" aria-label={`${label} ${title}，可横向滚动查看`} tabIndex={0}>
+        {src ? (
+          // 静态教学插图来自 public/figures/ 的 SVG 文件，无需 next/image 优化。
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="figure-image" src={`/${src}`} alt={alt ?? `${label} ${title}`} loading="lazy" />
+        ) : (
+          children
+        )}
+      </div>
+      <p className="figure-scroll-hint">左右滑动可查看完整图解</p>
       <figcaption className="figure-caption">
         <strong>{label}</strong>　{title}
         {description ? <span className="figure-description">{description}</span> : null}

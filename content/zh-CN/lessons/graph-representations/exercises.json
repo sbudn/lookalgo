@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "graph-representations-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "4 个顶点的邻接矩阵共有多少格？",
+    "answer": 16,
+    "hint": "每个起点都对应 4 个终点。",
+    "explanation": "4×4=16，孤立点也占一行和一列。",
+    "knowledgePoint": "matrix-size"
+  },
+  {
+    "exerciseId": "graph-representations-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "保留零权边时，哪种约定清楚？",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 同时表示无边和零权边"
+      },
+      {
+        "id": "b",
+        "text": "None/标志表示无边，0 表示存在的零权边"
+      },
+      {
+        "id": "c",
+        "text": "删除所有权重为 0 的边"
+      }
+    ],
+    "answer": "b",
+    "hint": "连接存在与代价为零是两件事。",
+    "explanation": "用独立标记区分缺边，最短路才能正确处理零权连接。",
+    "knowledgePoint": "zero-weight-edge"
+  },
+  {
+    "exerciseId": "graph-representations-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "邻接表 BFS 的 O(V+E) 可以直接套到邻接矩阵吗？",
+    "options": [
+      {
+        "id": "a",
+        "text": "可以，算法名称相同"
+      },
+      {
+        "id": "b",
+        "text": "不可以，矩阵每点要扫描一整行"
+      },
+      {
+        "id": "c",
+        "text": "只有图中存在环才不可以"
+      }
+    ],
+    "answer": "b",
+    "hint": "枚举邻居怎样完成？",
+    "explanation": "矩阵版逐行扫描，完整搜索最坏 O(V²)。",
+    "knowledgePoint": "representation-cost"
+  }
+]

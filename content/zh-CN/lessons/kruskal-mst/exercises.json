@@ -65,5 +65,29 @@
     "hint": "Kruskal 的视角是“边”,每次都想拿当前最便宜的那条。",
     "explanation": "按权值升序考察,配合并查集去环,是 Kruskal 的完整骨架;排序让贪心有了正确的入手顺序。",
     "knowledgePoint": "kruskal-order"
+  },
+  {
+    "exerciseId": "kruskal-forest",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "V 个点的图只选到少于 V−1 条边且边已耗尽，应报告什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "整图最小生成树"
+      },
+      {
+        "id": "b",
+        "text": "最小生成森林，图不连通"
+      },
+      {
+        "id": "c",
+        "text": "所有边权都错了"
+      }
+    ],
+    "answer": "b",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "多个连通分量各有自己的生成树，不能称作整图的生成树。",
+    "knowledgePoint": "kruskal-forest"
   }
 ]

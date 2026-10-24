@@ -6,11 +6,12 @@
   "estimatedMinutes": 18,
   "objectives": [
     "用链表节点表示多项式的项并相加",
-    "用行链表表示稀疏矩阵"
+    "用行链表表示稀疏矩阵",
+    "用行链表完成稀疏矩阵的定位和逐行相加"
   ],
   "codeLanguage": "python",
   "codeId": "polynomial-linked-list",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

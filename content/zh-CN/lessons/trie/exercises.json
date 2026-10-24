@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "trie-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "插入 tea、ten 后，search(te) 与 starts_with(te) 分别为？",
+    "options": [
+      {
+        "id": "a",
+        "text": "True、True"
+      },
+      {
+        "id": "b",
+        "text": "False、True"
+      },
+      {
+        "id": "c",
+        "text": "False、False"
+      }
+    ],
+    "answer": "b",
+    "hint": "e 节点存在，但是否标记词尾？",
+    "explanation": "te 是公共前缀，还没有作为完整词插入。",
+    "knowledgePoint": "trie-terminal"
+  },
+  {
+    "exerciseId": "trie-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "为什么不能只把叶子视为词尾？",
+    "options": [
+      {
+        "id": "a",
+        "text": "因为词可能是另一个词的前缀"
+      },
+      {
+        "id": "b",
+        "text": "因为树不能有叶子"
+      },
+      {
+        "id": "c",
+        "text": "因为所有词长度相同"
+      }
+    ],
+    "answer": "a",
+    "hint": "同时存 to 和 top 时怎么办？",
+    "explanation": "to 终点有孩子 p，但仍是完整词，所以需要独立 end 标记。",
+    "knowledgePoint": "prefix-word"
+  },
+  {
+    "exerciseId": "trie-03",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "插入 tea 与 ten，共享根和 t、e 两点后，总节点数是多少？",
+    "answer": 5,
+    "hint": "还有 a 和 n 两个分叉。",
+    "explanation": "根、t、e、a、n 共 5 个节点。",
+    "knowledgePoint": "trie-nodes"
+  }
+]

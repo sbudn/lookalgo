@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "longest-common-subsequence-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "ABCBDAB 与 BDCABA 的 LCS 长度是多少？",
+    "answer": 4,
+    "hint": "BCBA 是一个候选。",
+    "explanation": "BCBA 按序出现在两串中，完整状态表得到最优长度 4。",
+    "knowledgePoint": "lcs-length"
+  },
+  {
+    "exerciseId": "longest-common-subsequence-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "子序列与子串的区别是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "子序列必须连续"
+      },
+      {
+        "id": "b",
+        "text": "子序列可跳过字符，但保持次序"
+      },
+      {
+        "id": "c",
+        "text": "子串允许任意重排"
+      }
+    ],
+    "answer": "b",
+    "hint": "A 和 C 在 ABC 中是什么关系？",
+    "explanation": "AC 是子序列而不是连续子串。",
+    "knowledgePoint": "subsequence-definition"
+  },
+  {
+    "exerciseId": "longest-common-subsequence-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "有多个最长答案时，正确的验证方式是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "只接受参考字符串一条"
+      },
+      {
+        "id": "b",
+        "text": "检查两串中的子序列性质与最优长度"
+      },
+      {
+        "id": "c",
+        "text": "只检查输出非空"
+      }
+    ],
+    "answer": "b",
+    "hint": "平局可能选择不同恢复路径。",
+    "explanation": "不同合法最优答案都应接受，长度相同也不能忽略有效性。",
+    "knowledgePoint": "lcs-validation"
+  }
+]

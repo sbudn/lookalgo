@@ -65,5 +65,29 @@
     "hint": "查找遇到空位本应停止。",
     "explanation": "查找遇空位即判不存在；若删除直接置空，会让原本探测链中更靠后的键被误判为不存在，故要用墓碑标记。",
     "knowledgePoint": "tombstone"
+  },
+  {
+    "exerciseId": "hash-tombstone-search",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "碰撞键 5、13、21 形成探测链，删除 13 后为什么留墓碑？",
+    "options": [
+      {
+        "id": "a",
+        "text": "防止查找 21 在中途错误停止"
+      },
+      {
+        "id": "b",
+        "text": "墓碑也是用户键"
+      },
+      {
+        "id": "c",
+        "text": "墓碑不占任何槽位"
+      }
+    ],
+    "answer": "a",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "EMPTY 才能终止查找；DELETED 要继续探测，并可供后续插入复用。",
+    "knowledgePoint": "hash-tombstone-search"
   }
 ]

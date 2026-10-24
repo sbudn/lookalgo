@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "用除留余数法计算哈希地址",
-    "说出平方取中、折叠、数字分析法的适用场景"
+    "说出平方取中、折叠、数字分析法的适用场景",
+    "分别计算折叠法、数字分析法并保证地址处于合法范围"
   ],
   "codeLanguage": "python",
   "codeId": "hash-functions",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

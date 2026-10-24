@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "union-find-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "5 个点依次合并 (0,1)、(1,2)、(3,4)，还剩几个分量？",
+    "answer": 2,
+    "hint": "每次连接不同集合才减一。",
+    "explanation": "三个成功合并使 5 变为 2。",
+    "knowledgePoint": "component-count"
+  },
+  {
+    "exerciseId": "union-find-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "路径压缩会把两个原本不同的集合合并吗？",
+    "options": [
+      {
+        "id": "a",
+        "text": "会，所有点最终都指根 0"
+      },
+      {
+        "id": "b",
+        "text": "不会，只改为指向原集合祖先"
+      },
+      {
+        "id": "c",
+        "text": "只有遇到环才会"
+      }
+    ],
+    "answer": "b",
+    "hint": "压缩后的根是否改变？",
+    "explanation": "路径缩短不改变代表元，因此保持同一集合划分。",
+    "knowledgePoint": "path-compression"
+  },
+  {
+    "exerciseId": "union-find-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "两个点已经同根，再 union 时应怎样维护分量数？",
+    "options": [
+      {
+        "id": "a",
+        "text": "继续减一"
+      },
+      {
+        "id": "b",
+        "text": "保持不变并返回未合并"
+      },
+      {
+        "id": "c",
+        "text": "直接清空结构"
+      }
+    ],
+    "answer": "b",
+    "hint": "集合数量有没有变化？",
+    "explanation": "没有产生新合并，不能再次减少分量数。",
+    "knowledgePoint": "redundant-union"
+  }
+]

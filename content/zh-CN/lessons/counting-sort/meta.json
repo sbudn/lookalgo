@@ -1,0 +1,17 @@
+{
+  "lessonId": "counting-sort",
+  "locale": "zh-CN",
+  "title": "计数排序：频次、前缀位置与稳定输出",
+  "summary": "按整数值域建立频次表；用累计频次定位稳定输出。",
+  "estimatedMinutes": 26,
+  "objectives": [
+    "按整数值域建立频次表",
+    "用累计频次定位稳定输出",
+    "把值域大小计入复杂度"
+  ],
+  "codeLanguage": "python",
+  "codeId": "counting-sort",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

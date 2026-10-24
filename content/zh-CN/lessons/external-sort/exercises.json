@@ -65,5 +65,29 @@
     "hint": "朴素做法要把 k 个队首全比一遍。",
     "explanation": "用堆维护 k 个段首,取最小与替换都只要 O(log k),把每元素的比较代价从 O(k) 降到 O(log k)。",
     "knowledgePoint": "k-way-heap"
+  },
+  {
+    "exerciseId": "external-fan-in",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "16 个有序段每趟做二路平衡归并，合成一个段需几趟？",
+    "options": [
+      {
+        "id": "a",
+        "text": "2"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "16"
+      }
+    ],
+    "answer": "b",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "16→8→4→2→1，共 4 趟；另有最初生成有序段阶段。",
+    "knowledgePoint": "external-fan-in"
   }
 ]

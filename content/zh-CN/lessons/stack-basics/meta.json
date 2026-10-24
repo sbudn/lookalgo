@@ -7,7 +7,8 @@
   "objectives": [
     "解释 LIFO",
     "用 `append`、`pop`、`[-1]` 表示栈操作",
-    "在弹出前判断空栈"
+    "在弹出前判断空栈",
+    "比较数组栈与链式栈的栈顶位置、判空判满与成本"
   ],
   "codeLanguage": "python",
   "codeId": "stack-basics",
@@ -15,5 +16,5 @@
     "stack-basics"
   ],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

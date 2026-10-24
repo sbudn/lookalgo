@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "写出表达式的前序与后序形式",
-    "用栈把中序表达式转换成后序"
+    "用栈把中序表达式转换成后序",
+    "把前序、后序还原成带括号的中序，并保持结合方向"
   ],
   "codeLanguage": "python",
   "codeId": "expression-transform",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

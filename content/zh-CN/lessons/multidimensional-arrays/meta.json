@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "用嵌套列表表示二维与三维数据",
-    "用嵌套循环按行、按层访问多维数组"
+    "用嵌套循环按行、按层访问多维数组",
+    "解释行优先、列优先与连续数组的地址换算"
   ],
   "codeLanguage": "python",
   "codeId": "multidimensional-arrays",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

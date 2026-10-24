@@ -7,7 +7,8 @@
   "objectives": [
     "区分 FIFO 与 LIFO",
     "用 deque 从队尾加入、队首取出",
-    "解释为什么不把列表头部删除当作常数时间"
+    "解释为什么不把列表头部删除当作常数时间",
+    "说明数组队列和链式队列如何维护首尾与空队列"
   ],
   "codeLanguage": "python",
   "codeId": "queue-basics",
@@ -15,5 +16,5 @@
     "queue-basics"
   ],
   "status": "published",
-  "updatedAt": "2026-09-21"
+  "updatedAt": "2026-10-24"
 }

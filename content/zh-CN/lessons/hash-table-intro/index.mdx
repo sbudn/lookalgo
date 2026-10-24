@@ -22,10 +22,10 @@
 
 前面的查找都在"**缩小比较范围**":顺序查找逐个试,二分每次砍一半,插值按比例猜。它们的共同点是——最终都要**比较**键与目标。哈希表跳出了这个框架:它用一个函数 `h(key)` **直接算出**键应该在哪个位置,连比较都省了(理想情况下)。这就是从"搜索"到"映射"的思维转变。
 
-代价是什么?**多个键可能算出同一个下标**,这叫**碰撞(collision)**。表长 7 时,`15 % 7 = 1`、`8 % 7 = 1`,两个键都想进 1 号桶。图 12-1 展示了这种"理想哈希"与"碰撞现场"的对比:左半边键各归各位,右半边两个键争同一个桶。碰撞是哈希表绕不开的主题——本模块后面两课(开放寻址、链表法)专门讲怎么处理它。
+代价是什么?**多个键可能算出同一个下标**,这叫**碰撞(collision)**。表长 7 时,`15 % 7 = 1`、`8 % 7 = 1`,两个键都想进 1 号桶。图 14-1 展示了这种"理想哈希"与"碰撞现场"的对比:左半边键各归各位,右半边两个键争同一个桶。碰撞是哈希表绕不开的主题——本模块后面两课(开放寻址、链表法)专门讲怎么处理它。
 
-<Figure chapter={12} index={1} title="哈希表:函数把键直接映射到桶" description="键 15→1、11→4、27→6、8→1（与 15 撞在 1 号桶）；不含碰撞时一次计算直达，碰撞时桶里要能装下多个键">
-  <svg viewBox="0 0 680 232" role="img" aria-label="哈希表映射示意">
+<Figure chapter={14} index={1} title="哈希表:函数把键直接映射到桶" description="键 15→1、11→4、27→6、8→1（与 15 撞在 1 号桶）；不含碰撞时一次计算直达，碰撞时桶里要能装下多个键">
+  <svg viewBox="0 0 680 268" role="img" aria-label="哈希表映射示意">
     <text x={24} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">键 → key % 7 → 桶下标</text>
     {[
       { k: 15, h: 1 },
@@ -40,11 +40,12 @@
         <rect x={146} y={44 + i * 40} width={46} height={30} rx={6}
           fill={row.k === 8 ? "var(--danger)" : "var(--brand-soft)"}
           stroke={row.k === 8 ? "var(--danger)" : "var(--brand)"} strokeWidth={1.3} />
-        <text x={169} y={64 + i * 40} textAnchor="middle" fill="var(--ink)" fontSize={13}>{row.h}</text>
-        <path d={`M 200 ${59 + i * 40} L 262 ${59 + i * 40}`} stroke={row.k === 8 ? "var(--danger)" : "var(--line)"} strokeWidth={1.3} fill="none" strokeDasharray={row.k === 8 ? "4 3" : "none"} />
+        <text x={169} y={64 + i * 40} textAnchor="middle" fill={row.k === 8 ? "#fff" : "var(--ink)"} fontSize={13}>{row.h}</text>
+        <path d={`M 192 ${59 + i * 40} L ${210 + i * 13} ${59 + i * 40} L ${210 + i * 13} ${51 + row.h * 26} L 264 ${51 + row.h * 26}`} stroke={row.k === 8 ? "var(--danger)" : "var(--brand)"} strokeWidth={1.3} fill="none" strokeDasharray={row.k === 8 ? "4 3" : "none"} />
+        <polygon points={`264,${47 + row.h * 26} 272,${51 + row.h * 26} 264,${55 + row.h * 26}`} fill={row.k === 8 ? "var(--danger)" : "var(--brand)"} />
       </g>
     ))}
-    <text x={24} y={214} fill="var(--danger)" fontSize={10.5}>键 8 与键 15 都算出 1 号桶——这就是碰撞，必须由桶结构处理</text>
+    <text x={24} y={250} fill="var(--danger)" fontSize={10.5}>键 8 与键 15 都算出 1 号桶——这就是碰撞，必须由桶结构处理</text>
     {[0, 1, 2, 3, 4, 5, 6].map((b, j) => {
       const y = 40 + j * 26;
       const items = b === 1 ? [15, 8] : b === 4 ? [11] : b === 6 ? [27] : [];
@@ -60,7 +61,7 @@
                 <rect x={330 + k * 44} y={y} width={40} height={22} rx={5}
                   fill={it === 8 ? "var(--danger)" : "var(--accent-soft)"}
                   stroke={it === 8 ? "var(--danger)" : "var(--accent)"} strokeWidth={1.1} />
-                <text x={350 + k * 44} y={y + 15} textAnchor="middle" fill="var(--ink)" fontSize={11}>{it}</text>
+                <text x={350 + k * 44} y={y + 15} textAnchor="middle" fill={it === 8 ? "#fff" : "var(--ink)"} fontSize={11}>{it}</text>
               </g>
             ))
           )}
@@ -71,9 +72,9 @@
   </svg>
 </Figure>
 
-**装填因子决定性能**。设表长 `m`、已存 `n` 个键,比值 `α = n/m` 叫**装填因子**。α 越小,碰撞越少;α 趋近 1 时桶几乎装满,碰撞频繁,查找性能急剧下降。哈希表用空间换时间:只要维持 α 在合理范围(比如 < 0.75),平均每次查找接近 O(1)。图 12-2 用同一组键说明:表越长,碰撞越少,但浪费的空间越多。
+**装填因子决定性能**。设表长 `m`、已存 `n` 个键,比值 `α = n/m` 叫**装填因子**。α 越小,碰撞越少;α 趋近 1 时桶几乎装满,碰撞频繁,查找性能急剧下降。哈希表用空间换时间:只要维持 α 在合理范围(比如 < 0.75),平均每次查找接近 O(1)。图 14-2 用同一组键说明:表越长,碰撞越少,但浪费的空间越多。
 
-<Figure chapter={12} index={2} title="表长与装填因子:空间换时间" description="同样 4 个键 15、11、27、8：表长 7 时 15 与 8 撞在 1 号桶（α≈0.57）；表长 16 时 11 与 27 撞在 11 号桶（α=0.25）——加长表不一定消除碰撞，但让每个桶更空、桶内比较更少">
+<Figure chapter={14} index={2} title="表长与装填因子:空间换时间" description="同样 4 个键 15、11、27、8：表长 7 时 15 与 8 撞在 1 号桶（α≈0.57）；表长 16 时 11 与 27 撞在 11 号桶（α=0.25）——加长表不一定消除碰撞，但让每个桶更空、桶内比较更少">
   <svg viewBox="0 0 680 210" role="img" aria-label="装填因子对比">
     <g>
       <text x={24} y={22} fill="var(--muted)" fontSize={12} fontWeight="bold">表长 7：α ≈ 0.57，1 次碰撞</text>
@@ -96,7 +97,7 @@
       })}
       <text x={24} y={150} fill="var(--danger)" fontSize={10.5}>15 与 8 挤在 1 号桶，查找 8 需在桶内再比较</text>
     </g>
-    <line x1={340} y1={16} x2={340} y2={186} stroke="var(--line)" strokeWidth={1} strokeDasharray="4 3" />
+    <line x1={340} y1={16} x2={340} y2={164} stroke="var(--line)" strokeWidth={1} strokeDasharray="4 3" />
     <g>
       <text x={360} y={22} fill="var(--success)" fontSize={12} fontWeight="bold">表长 16：α = 0.25，桶更空</text>
       {[0, 1, 2, 3, 4, 5, 6, 7].map((b, j) => (
@@ -107,10 +108,10 @@
       ))}
       {[
         { b: 15, v: "15", r: 0 },
-        { b: 11, v: "11", r: 0 },
+        { b: 11, v: "11/27", r: 0 },
         { b: 8, v: "8", r: 0 },
       ].map((it, i) => (
-        <text key={i} x={360 + it.b * 34 + 14} y={it.r === 0 ? 51 : 81} textAnchor="middle" fill="var(--ink)" fontSize={10}>{it.v}</text>
+        <text key={i} x={360 + (it.b % 8) * 34 + 14} y={it.b < 8 ? 51 : 81} textAnchor="middle" fill="var(--ink)" fontSize={9}>{it.v}</text>
       ))}
       <text x={360} y={114} fill="var(--muted)" fontSize={10}>15→15、11→11、27→11、8→8：27 与 11 撞在 11 号桶</text>
       <text x={360} y={150} fill="var(--success)" fontSize={10.5}>空槽多 = 查找快，但空间利用率低</text>
@@ -128,6 +129,8 @@
 ## 时间与空间
 
 理想情况(无碰撞、分布均匀):插入、查找、删除都是 **O(1)**——一次哈希计算加一次访问。有碰撞时,代价取决于桶的组织:开放寻址平均约 `1/(1−α)`,链表法平均约 `1 + α/2`(成功查找)。空间是 O(m),表格本身。哈希表是典型的**空间换时间**:用一张比元素数更大的表,换取常数级的访问。
+
+哈希的常数时间需要前提：哈希计算本身按常数成本、分布足够均匀，并控制装填因子。碰撞集中时最坏查找可以退化为 Θ(n)，扩容那一次操作也可能为 Θ(n)。链表法实际存储为 O(m+n)，因为除了 m 个桶还要存 n 个元素；只有 n=O(m) 时才可简写为 O(m)。字符串等长键的哈希还需计入键长度。
 
 ## 边界情况
 
@@ -149,4 +152,4 @@
 
 ## 回顾与下一步
 
-哈希表用一个函数把"查找"变成了"计算":不再比较,而是直接算位置。它换来 O(1) 的访问,代价是必须处理碰撞、并且放弃顺序。碰撞的频率取决于哈希函数好不好——下一课就深入哈希函数的设计:除留余数、平方取中、折叠法,各有什么本事,如何让地址分布得尽量均匀。
+哈希表用一个函数把"查找"变成了"计算":先算候选位置，再比较实际键并解决碰撞。在分布与装填因子合适时，访问期望为 O(1),代价是必须处理碰撞、并且放弃顺序。碰撞的频率取决于哈希函数好不好——接着阅读 [哈希函数：除留余数、平方取中与折叠](/zh-CN/lessons/hash-functions)。

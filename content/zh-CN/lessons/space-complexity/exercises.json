@@ -1,0 +1,85 @@
+[
+  {
+    "exerciseId": "space-complexity-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "新建 n 项结果列表，只用常数个工作变量，且辅助空间不计最终输出，应怎样描述？",
+    "options": [
+      {
+        "id": "a",
+        "text": "辅助 Θ(1)，输出 Θ(n)"
+      },
+      {
+        "id": "b",
+        "text": "辅助和输出都 Θ(1)"
+      },
+      {
+        "id": "c",
+        "text": "辅助必为 Θ(n²)"
+      }
+    ],
+    "answer": "a",
+    "hint": "结果与工作区分别记账。",
+    "explanation": "工作变量不随 n 增长，结果列表却包含 n 项。若统计总额外存储则为 Θ(n)。",
+    "knowledgePoint": "output-space"
+  },
+  {
+    "exerciseId": "space-complexity-02",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "每层常数状态的 sum_to(3) 一直调用到 sum_to(0)，最深同时存在几个帧？",
+    "answer": 4,
+    "hint": "不要遗漏基本情况。",
+    "explanation": "3、2、1、0 四层同时存在，父层在等待子调用返回。",
+    "knowledgePoint": "stack-frames"
+  },
+  {
+    "exerciseId": "space-complexity-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "n 批数据各用 n 项缓冲区，每批结束释放，峰值辅助空间是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "Θ(1)"
+      },
+      {
+        "id": "b",
+        "text": "Θ(n)"
+      },
+      {
+        "id": "c",
+        "text": "Θ(n²)"
+      }
+    ],
+    "answer": "b",
+    "hint": "看同时存在的缓冲区。",
+    "explanation": "同一时刻只有一批，峰值为 Θ(n)；累计分配量不等于峰值。",
+    "knowledgePoint": "peak-memory"
+  },
+  {
+    "exerciseId": "space-complexity-04",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "父调用持有 n/2 项切片，子调用依次持有 n/4、n/8…项，沿路径的切片峰值是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "Θ(log n)"
+      },
+      {
+        "id": "b",
+        "text": "Θ(n)"
+      },
+      {
+        "id": "c",
+        "text": "Θ(n log n)"
+      }
+    ],
+    "answer": "b",
+    "hint": "求几何级数。",
+    "explanation": "n/2+n/4+…小于 n 且与 n 同阶，所以为 Θ(n)。",
+    "knowledgePoint": "slice-lifetime"
+  }
+]

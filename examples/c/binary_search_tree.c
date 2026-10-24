@@ -11,6 +11,7 @@ typedef struct Node {
 static Node *insert(Node *root, int value) {
     if (!root) {
         Node *node = malloc(sizeof(Node));
+        if (!node) exit(EXIT_FAILURE);
         node->value = value;
         node->left = node->right = NULL;
         return node;
@@ -19,6 +20,32 @@ static Node *insert(Node *root, int value) {
         root->left = insert(root->left, value); /* 走左 */
     } else {
         root->right = insert(root->right, value); /* 相等或更大走右 */
+    }
+    return root;
+}
+
+static Node *search(Node *root, int key) {
+    while (root) {
+        if (root->value == key) return root;
+        root = key < root->value ? root->left : root->right;
+    }
+    return NULL;
+}
+
+static Node *delete_key(Node *root, int key) {
+    if (!root) return NULL;
+    if (key < root->value) root->left = delete_key(root->left, key);
+    else if (key > root->value) root->right = delete_key(root->right, key);
+    else {
+        if (!root->left || !root->right) {
+            Node *replacement = root->left ? root->left : root->right;
+            free(root);
+            return replacement;
+        }
+        Node *successor = root->right;
+        while (successor->left) successor = successor->left;
+        root->value = successor->value;
+        root->right = delete_key(root->right, successor->value);
     }
     return root;
 }
@@ -57,6 +84,14 @@ int main(void) {
     }
     printf("]\n");
 
+    if (!search(root, 6) || search(root, 5)) return 1;
+    root = delete_key(root, 8);
+    count = 0; inorder(root, out, &count);
+    if (count != 4 || out[0] != 1 || out[3] != 10) return 1;
+    root = delete_key(root, 1);
+    root = delete_key(root, 3);
+    count = 0; inorder(root, out, &count);
+    if (count != 2 || out[0] != 6 || out[1] != 10) return 1;
     free_tree(root);
     return 0;
 }

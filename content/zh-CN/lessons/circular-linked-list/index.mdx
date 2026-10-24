@@ -5,29 +5,7 @@
 单向链表的一切判停都靠「next 为 NULL」；成环之后 NULL 永远不出现，老判停条件会永远转下去。环形链表的新规则只有一条：**判停看「是否回到起点」，不看「是否走完」**。这一条改变会传导到遍历、插入、删除的每一处写法。
 
 <Figure chapter={4} index={5} title="环形链表：尾指回头，判停条件变成回到起点" description="从任一节点出发沿 next 走一圈恰好回到出发节点">
-  <svg viewBox="0 0 680 220" role="img" aria-label="环形链表结构图">
-    {[
-      { x: 160, y: 50, label: "1" },
-      { x: 440, y: 50, label: "2" },
-      { x: 300, y: 150, label: "3" },
-    ].map((n) => (
-      <g key={n.label}>
-        <rect x={n.x} y={n.y} width={80} height={50} rx={8} fill="var(--surface)" stroke="var(--brand)" strokeWidth={2} />
-        <text x={n.x + 40} y={n.y + 31} textAnchor="middle" fill="var(--ink)" fontSize={17}>{n.label}</text>
-      </g>
-    ))}
-    <line x1={240} y1={75} x2={432} y2={75} stroke="var(--brand)" strokeWidth={2.5} />
-    <polygon points="432,70 440,75 432,80" fill="var(--brand)" />
-    <line x1={460} y1={100} x2={390} y2={145} stroke="var(--brand)" strokeWidth={2.5} />
-    <polygon points="394,138 382,151 398,153" fill="var(--brand)" />
-    <path d="M 292 148 C 140 130 120 90 156 96" fill="none" stroke="var(--brand)" strokeWidth={2.5} />
-    <polygon points="156,88 146,100 162,102" fill="var(--brand)" />
-    <text x={340} y={30} textAnchor="middle" fill="var(--ink)" fontSize={13} fontWeight="bold">1 → 2 → 3 → 回到 1（next 永不为 NULL）</text>
-    <text x={560} y={130} fill="var(--muted)" fontSize={12}>起点定在哪，</text>
-    <text x={560} y={150} fill="var(--muted)" fontSize={12}>遍历就从哪开始：</text>
-    <text x={560} y={170} fill="var(--muted)" fontSize={12}>环没有天然的「头」</text>
-    <text x={340} y={205} textAnchor="middle" fill="var(--muted)" fontSize={12}>判停：node 重新等于出发节点时停，而不是 next == NULL</text>
-  </svg>
+  <LinkedListDiagram kind="circular" />
 </Figure>
 
 ## 静态步骤表
@@ -53,27 +31,24 @@
 第三课是**操作复用**。图 4-6 演示环上插入：两步指针与单向链表完全一致，因为环不过是「尾.next 多指了一个节点」的单向链表。理解了这一点，环形只是给已学知识换了一套判停外衣，而不是新算法。
 
 <Figure chapter={4} index={6} title="环上插入：指针接法不变，仍要先接后断" description="在 1 之后插入 9：s.next = p.next 再 p.next = s，环保持闭合">
-  <svg viewBox="0 0 680 190" role="img" aria-label="环上插入图">
-    {[
-      { x: 120, label: "1" },
-      { x: 300, label: "9" },
-      { x: 480, label: "2" },
-    ].map((n) => (
-      <g key={n.label}>
-        <rect x={n.x} y={45} width={80} height={50} rx={8} fill={n.label === "9" ? "var(--accent-soft)" : "var(--surface)"} stroke={n.label === "9" ? "var(--accent)" : "var(--brand)"} strokeWidth={2} />
-        <text x={n.x + 40} y={76} textAnchor="middle" fill="var(--ink)" fontSize={17}>{n.label}</text>
-      </g>
-    ))}
-    <line x1={200} y1={70} x2={292} y2={70} stroke="var(--brand)" strokeWidth={2.5} />
-    <polygon points="292,65 300,70 292,75" fill="var(--brand)" />
-    <line x1={380} y1={70} x2={472} y2={70} stroke="var(--accent)" strokeWidth={2.5} />
-    <polygon points="472,65 480,70 472,75" fill="var(--accent)" />
-    <path d="M 560 70 C 640 70 660 130 340 130 C 120 130 100 95 116 92" fill="none" stroke="var(--brand)" strokeWidth={2} strokeDasharray="6 4" />
-    <polygon points="116,84 106,96 122,98" fill="var(--brand)" />
-    <text x={340} y={158} textAnchor="middle" fill="var(--muted)" fontSize={12}>2 的 next 沿虚线最终回到 1，环保持闭合</text>
-    <text x={340} y={180} textAnchor="middle" fill="var(--ink)" fontSize={13}>插入后从 1 出发一圈：1 → 9 → 2 → 3 → 1</text>
-  </svg>
+  <LinkedListDiagram kind="circular-insert" />
 </Figure>
+
+## 两条环形链表怎样串接
+
+设两条环互不共享节点，已知尾指针 tailA、tailB，则各自的头是 `tailA.next`、`tailB.next`。先保存两条旧的头，再让 A 的尾接 B 的头、B 的尾接 A 的头：
+
+```text
+headA ← tailA.next
+headB ← tailB.next
+tailA.next ← headB
+tailB.next ← headA
+新尾指针 ← tailB
+```
+
+例如 A 环为 1→2→1，B 环为 3→4→3，改接后从 1 出发得到 1→2→3→4→1。两条环的所有节点恰好进入新环，不能只改一条连接，否则会把另一环保留成错误的回路。
+
+一条环为空时直接返回另一条；两条都为空则返回空。已知两个尾节点时只改常数条连接，时间 O(1)、辅助空间 O(1)；若只有头指针，要先遍历找尾，时间 O(m+n)。前提是两环不相交，不能把同一条环与自身直接拼接。
 
 ## 正确性
 
@@ -85,13 +60,13 @@
 
 遍历、定位、插入、删除的时间与单向链表同阶：遍历一圈 O(n)，定位 O(k)，改指针 O(1)。空间上环形链表与等长单向链表完全相同，n 个节点各一条 next——环是免费的，只改一个指针的指向。
 
-用起来有一个隐藏成本：**没有 NULL 哨兵意味着所有循环都要多带一个起点变量**，忘存起点是最常见的事故。工程中常见折中是「带尾指针的环」：只保存 tail，tail.next 就是头——头尾都能 O(1) 拿到，队列的环形实现正看中这一点，第 23 课的环形队列会正面遇到。
+用起来有一个隐藏成本：**没有 NULL 哨兵意味着所有循环都要多带一个起点变量**，忘存起点是最常见的事故。工程中常见折中是「带尾指针的环」：只保存 tail，tail.next 就是头——头尾都能 O(1) 拿到，队列的环形实现正看中这一点，第 30 课的环形队列会正面遇到。
 
 ## 边界情况
 
 空环：本课示例里环至少一个节点；真正的「空环」就是 NULL，插入第一个节点时它的 next 要指向**自己**，才能单独成环——写成 next = NULL 就退化成了单向链表。单节点环：遍历走一步即回起点，插入在它之后等于在自己与自己之间加一个节点；删除自己则环整体消失，返回 NULL。
 
-判停边界的陷阱值得再敲一次：如果环不是纯环、而是「带尾巴的环」（某段链尾再挂一个环，教材 3.3.5 的稀疏矩阵行链表正是这种形态），从尾巴出发永远回不到头部起点——判停必须以「目标环节点」为准。找出这种结构里环的入口，正是经典面试题「环形链表找入环点」的出处，快慢指针解法在学完第 7 章递归与迭代后回头再看会非常自然。
+判停边界的陷阱值得再敲一次：如果环不是纯环、而是「带尾巴的环」（某段链尾再挂一个环，教材 3.3.5 的稀疏矩阵行链表正是这种形态），从尾巴出发永远回不到头部起点——判停必须以「目标环节点」为准。找出这种结构里环的入口，正是经典面试题「环形链表找入环点」的出处，快慢指针解法在学完第 8 章递归与迭代后回头再看会非常自然。
 
 ## 对照 Python 代码
 
@@ -109,4 +84,4 @@
 
 ## 回顾与下一步
 
-环形链表：尾指回头，判停从「到 NULL」改为「回起点」；指针接法与单向链表完全复用；空环、单节点环、带尾的环是三处必须单独小心的边界。下一课给每个节点再加一条往回走的指针：双向链表——前后都能走，插入删除要同时照顾 prev 和 next，指针操作的步数翻倍，但删除「给定节点」不再需要先找前驱。
+环形链表：尾指回头，判停从「到 NULL」改为「回起点」；指针接法与单向链表完全复用；空环、单节点环、带尾的环是三处必须单独小心的边界。接着阅读 [双向链表：建立、插入与删除](/zh-CN/lessons/doubly-linked-list)。

@@ -1,0 +1,17 @@
+{
+  "lessonId": "red-black-tree",
+  "locale": "zh-CN",
+  "title": "红黑树：颜色约束与插入修复",
+  "summary": "用红黑约束解释对数高度；按左倾红黑树规则修复插入。",
+  "estimatedMinutes": 34,
+  "objectives": [
+    "用红黑约束解释对数高度",
+    "按左倾红黑树规则修复插入",
+    "验证中序、红链接与黑高不变式"
+  ],
+  "codeLanguage": "python",
+  "codeId": "red-black-tree",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

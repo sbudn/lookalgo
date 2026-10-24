@@ -2,15 +2,16 @@
   "lessonId": "expression-evaluation",
   "locale": "zh-CN",
   "title": "表达式求值：中序、前序与后序",
-  "summary": "后序见数进栈、见运算符就弹出两个；前序从右往左扫：三种表示法算出同一个值。",
-  "estimatedMinutes": 18,
+  "summary": "用数值栈与运算符栈处理三种表达式，并检查不合法输入。",
+  "estimatedMinutes": 30,
   "objectives": [
-    "用栈对后序表达式求值",
-    "比较前序与后序求值的异同"
+    "计算前缀与后缀表达式",
+    "按优先级和左结合计算中缀表达式",
+    "检查操作数、括号、除零及整数除法规则"
   ],
   "codeLanguage": "python",
   "codeId": "expression-evaluation",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

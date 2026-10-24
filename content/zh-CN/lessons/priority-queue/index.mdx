@@ -16,11 +16,11 @@
 
 ## 思想讲解
 
-堆的全部机关在于**位置即结构**：完全二叉树按层填进数组，不用一个指针，父子关系全靠下标算术。图 6-5 是三个任务建堆后的样子——同一堆数据的两种视图，树给人看结构，数组给机器存数据。
+堆的全部机关在于**位置即结构**：完全二叉树按层填进数组，不用一个指针，父子关系全靠下标算术。图 7-5 是三个任务建堆后的样子——同一堆数据的两种视图，树给人看结构，数组给机器存数据。
 
 堆序性只要求"每个父节点 ≤ 它的孩子"，不要求整体有序：兄弟之间谁大谁小无所谓，跨子树更无从谈起。这条宽松的约定换来的是惊人的效率——它恰好保证堆顶是全局最小（从任何节点沿父链一路走到根，优先级只减不增），又恰好让插入删除的调整只碰一条从叶到根（或根到叶）的路径，路径长度就是树高，log n 封顶。
 
-<Figure chapter={6} index={5} title="同一个堆的两种视图：完全二叉树与数组" description="三个任务建堆后：树里父小于子，堆顶 (1, 交作业) 是全局最小；数组下标 0 存根，i 的孩子是 2i+1 与 2i+2">
+<Figure chapter={7} index={5} title="同一个堆的两种视图：完全二叉树与数组" description="三个任务建堆后：树里父小于子，堆顶 (1, 交作业) 是全局最小；数组下标 0 存根，i 的孩子是 2i+1 与 2i+2">
   <svg viewBox="0 0 680 252" role="img" aria-label="堆的树形与数组双视图">
     <g>
       <text x={180} y={26} textAnchor="middle" fill="var(--brand)" fontSize={13} fontWeight="bold">树视图：父不大于子</text>
@@ -51,23 +51,23 @@
               stroke={cell.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={cell.hot ? 2 : 1.6} />
             <text x={464} y={y + 23} textAnchor="middle" fill="var(--ink)" fontSize={12} fontWeight={cell.hot ? "bold" : "normal"}>{cell.v}</text>
             <text x={548} y={y + 23} fill="var(--muted)" fontSize={11}>下标 {cell.i}</text>
-            {cell.hot ? <text x={396} y={y - 6} fill="var(--accent)" fontSize={10.5} fontWeight="bold">堆顶（最小）</text> : null}
+
           </g>
         );
       })}
       <text x={396} y={228} fill="var(--muted)" fontSize={11}>左孩子 2i+1、右孩子 2i+2、父 (i−1)/2</text>
     </g>
     <g>
-      <path d="M 264 129 C 320 129, 340 90, 392 70" fill="none" stroke="var(--line)" strokeWidth={1.2} strokeDasharray="4 3" />
-      <path d="M 252 129 C 330 129, 350 148, 392 160" fill="none" stroke="var(--line)" strokeWidth={1.2} strokeDasharray="4 3" />
+      <path d="M 212 61 C 300 61, 330 62, 396 62" fill="none" stroke="var(--line)" strokeWidth={1.2} strokeDasharray="4 3" />
+      <path d="M 290 129 C 330 129, 350 178, 396 178" fill="none" stroke="var(--line)" strokeWidth={1.2} strokeDasharray="4 3" />
     </g>
   </svg>
 </Figure>
 
-图 6-6 跟踪 (0, 灭火) 的插队全程：新元素先老老实实排在数组末尾（下标 3），然后开始上浮——比父小就交换，两步之后坐上堆顶。紧急任务不是被"优先放入"的，而是放进普通位置后靠自己一路上浮到顶；这正是堆的入队为什么只需 O(log n)：它不排序整个数组，只修一条路径。
+图 7-6 跟踪 (0, 灭火) 的插队全程：新元素先老老实实排在数组末尾（下标 3），然后开始上浮——比父小就交换，两步之后坐上堆顶。紧急任务不是被"优先放入"的，而是放进普通位置后靠自己一路上浮到顶；这正是堆的入队为什么只需 O(log n)：它不排序整个数组，只修一条路径。
 
-<Figure chapter={6} index={6} title="(0, 灭火) 的插队：两步上浮到堆顶" description="新元素放数组尾，比父 (2, 整理笔记) 小则交换，再比根 (1, 交作业) 小则再交换；两步到达堆顶">
-  <svg viewBox="0 0 680 244" role="img" aria-label="插入元素上浮调整的三个快照">
+<Figure chapter={7} index={6} title="(0, 灭火) 的插队：两步上浮到堆顶" description="新元素放数组尾，比父 (2, 整理笔记) 小则交换，再比根 (1, 交作业) 小则再交换；两步到达堆顶">
+  <svg viewBox="0 0 680 272" role="img" aria-label="插入元素上浮调整的三个快照">
     {[
       {
         title: "① 新元素放数组尾",
@@ -85,31 +85,31 @@
         note: "两次交换，灭火成为堆顶",
       },
     ].map((snap, idx) => {
-      const cx = 18 + idx * 222 + 101;
+      const cx = 118 + idx * 222;
       const n = snap.nodes;
       return (
         <g key={idx}>
           <text x={cx} y={24} textAnchor="middle" fill="var(--brand)" fontSize={12.5} fontWeight="bold">{snap.title}</text>
-          <line x1={cx} y1={58} x2={cx - 80} y2={118} stroke="var(--line)" strokeWidth={1.8} />
-          <line x1={cx} y1={58} x2={cx + 80} y2={118} stroke="var(--line)" strokeWidth={1.8} />
-          <line x1={cx - 80} y1={132} x2={cx - 120} y2={192} stroke="var(--line)" strokeWidth={1.8} />
+          <line x1={cx} y1={58} x2={cx - 48} y2={118} stroke="var(--line)" strokeWidth={1.8} />
+          <line x1={cx} y1={58} x2={cx + 48} y2={118} stroke="var(--line)" strokeWidth={1.8} />
+          <line x1={cx - 48} y1={132} x2={cx - 66} y2={192} stroke="var(--line)" strokeWidth={1.8} />
           <rect x={cx - 42} y={42} width={84} height={32} rx={16}
             fill={n.root.hot ? "var(--accent-soft)" : "var(--surface)"} stroke={n.root.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.root.hot ? 2 : 1.6} />
           <text x={cx} y={63} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.root.hot ? "bold" : "normal"}>{n.root.v}</text>
-          <rect x={cx - 122} y={102} width={84} height={32} rx={16}
+          <rect x={cx - 90} y={102} width={84} height={32} rx={16}
             fill={n.l.hot ? "var(--accent-soft)" : "var(--surface)"} stroke={n.l.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.l.hot ? 2 : 1.6} />
-          <text x={cx - 80} y={123} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.l.hot ? "bold" : "normal"}>{n.l.v}</text>
-          <rect x={cx + 38} y={102} width={84} height={32} rx={16}
+          <text x={cx - 48} y={123} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.l.hot ? "bold" : "normal"}>{n.l.v}</text>
+          <rect x={cx + 6} y={102} width={84} height={32} rx={16}
             fill={n.r.hot ? "var(--accent-soft)" : "var(--surface)"} stroke={n.r.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.r.hot ? 2 : 1.6} />
-          <text x={cx + 80} y={123} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.r.hot ? "bold" : "normal"}>{n.r.v}</text>
-          <rect x={cx - 162} y={176} width={84} height={32} rx={16}
+          <text x={cx + 48} y={123} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.r.hot ? "bold" : "normal"}>{n.r.v}</text>
+          <rect x={cx - 108} y={176} width={84} height={32} rx={16}
             fill={n.ll.hot ? "var(--accent-soft)" : "var(--surface)"} stroke={n.ll.hot ? "var(--accent)" : "var(--brand)"} strokeWidth={n.ll.hot ? 2 : 1.6} />
-          <text x={cx - 120} y={197} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.ll.hot ? "bold" : "normal"}>{n.ll.v}</text>
+          <text x={cx - 66} y={197} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={n.ll.hot ? "bold" : "normal"}>{n.ll.v}</text>
           <text x={cx} y={228} textAnchor="middle" fill="var(--muted)" fontSize={11}>{snap.note}</text>
         </g>
       );
     })}
-    <text x={340} y={244} textAnchor="middle" fill="var(--muted)" fontSize={11}>上浮只碰一条从叶到根的路径：树高几层，最多交换几次</text>
+    <text x={340} y={258} textAnchor="middle" fill="var(--muted)" fontSize={11}>上浮只碰一条从叶到根的路径：树高几层，最多交换几次</text>
   </svg>
 </Figure>
 
@@ -133,11 +133,11 @@
 
 ## 对照 Python 代码
 
-`heapify` 把乱序 tasks 原地建堆，O(n)；元组比较先看第一项，所以 (1, 交作业) 压过 (2, 整理笔记)。`heappop` 三连弹出得交作业 → 整理笔记 → 休息，每次弹出的都是当前堆顶——堆顶在每次下沉后自动换人。`heappush(tasks, (0, "灭火"))` 是图 6-6 的上浮全程，随后的 heappop 立刻取走灭火。C 版本把这两趟调整手写成 sift_up 与 sift_down，main 里自底向建堆再逐个弹出，输出与 heapq 逐一对齐。
+`heapify` 把乱序 tasks 原地建堆，O(n)；元组比较先看第一项，所以 (1, 交作业) 压过 (2, 整理笔记)。`heappop` 三连弹出得交作业 → 整理笔记 → 休息，每次弹出的都是当前堆顶——堆顶在每次下沉后自动换人。`heappush(tasks, (0, "灭火"))` 是图 7-6 的上浮全程，随后的 heappop 立刻取走灭火。C 版本把这两趟调整手写成 sift_up 与 sift_down，main 里自底向建堆再逐个弹出，输出与 heapq 逐一对齐。
 
 <PythonCode codeId="priority-queue" />
 
-对照运行输出：按优先级出队 ['交作业', '整理笔记', '休息']；插入最高优先级后出队灭火。把图 6-6 的两次交换在纸上重演一遍，再看一眼数组：0 到顶、1 落到它的左孩子位置——位置换了，堆序性始终没破。
+对照运行输出：按优先级出队 ['交作业', '整理笔记', '休息']；插入最高优先级后出队灭火。把图 7-6 的两次交换在纸上重演一遍，再看一眼数组：0 到顶、1 落到它的左孩子位置——位置换了，堆序性始终没破。
 
 ## 检查一下理解
 

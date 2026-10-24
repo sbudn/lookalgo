@@ -14,11 +14,13 @@
     "lint": "bun --bun ./node_modules/eslint/bin/eslint.js .",
     "typecheck": "bun scripts/content.mjs --generate && bun --bun ./node_modules/next/dist/bin/next typegen && bun --bun ./node_modules/typescript/bin/tsc --noEmit",
     "content:check": "bun scripts/content.mjs",
+    "figures:check": "bun scripts/check-figures.tsx",
     "content:generate": "bun scripts/content.mjs --generate",
     "examples:check": "python scripts/check_examples.py",
     "test": "bun --bun ./node_modules/vitest/vitest.mjs run",
     "test:e2e": "bun --bun ./node_modules/@playwright/test/cli.js test",
-    "check": "bun run content:check && bun run examples:check && bun run lint && bun run typecheck && bun run test && bun run build"
+    "check": "bun run content:check && bun run examples:check && bun run lint && bun run typecheck && bun run test && bun run build",
+    "learning:check": "python scripts/check_learning_examples.py"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "按边权从小到大执行 Kruskal",
-    "用并查集判断成环"
+    "用并查集判断成环",
+    "区分朴素并查集与路径压缩、按秩合并的摊还保证"
   ],
   "codeLanguage": "python",
   "codeId": "kruskal-mst",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-03"
+  "updatedAt": "2026-10-24"
 }

@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "用表格保存子问题的答案",
-    "区分重叠子问题与最优子结构"
+    "区分重叠子问题与最优子结构",
+    "比较记忆化搜索、递推和滚动状态的存储口径"
   ],
   "codeLanguage": "python",
   "codeId": "dynamic-programming-basics",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

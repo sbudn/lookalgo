@@ -2,15 +2,16 @@
   "lessonId": "external-sort",
   "locale": "zh-CN",
   "title": "外部排序：直接合并与 k-路合并",
-  "summary": "数据放不进内存就切块排序再合并：直接合并与 k-路归并，败者树让「挑最小」更快。",
-  "estimatedMinutes": 15,
+  "summary": "实际分块读写文件，使用有界扇入归并，并核算内存与磁盘 I/O。",
+  "estimatedMinutes": 30,
   "objectives": [
-    "说明外部排序的块内排序与多路归并两阶段",
-    "比较直接合并与 k-路归并"
+    "生成磁盘有序段并逐趟归并",
+    "区分记录工作空间、段元数据与文件缓冲",
+    "估算归并趟数并处理临时文件清理"
   ],
   "codeLanguage": "python",
   "codeId": "external-sort",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

@@ -13,6 +13,24 @@ def count_pairs(values):
     return pairs
 
 
+def count_triangular_pairs(values):
+    """Only visit pairs with i < j: n(n-1)/2 iterations."""
+    pairs = 0
+    for i in range(len(values)):
+        for _ in range(i + 1, len(values)):
+            pairs += 1
+    return pairs
+
+
+def count_halvings(size):
+    """Nonnegative size; count divisions until size <= 1."""
+    steps = 0
+    while size > 1:
+        size //= 2
+        steps += 1
+    return steps
+
+
 print(count_visits([1, 2, 3, 4]))  # 4
 print(count_pairs([1, 2, 3, 4]))  # 16
 
@@ -38,7 +56,9 @@ for n in (0, 1, 2, 4, 8):
     before = data[:]
     assert count_visits(data) == n
     assert count_pairs(data) == n * n
+    assert count_triangular_pairs(data) == n * (n - 1) // 2
     assert data == before
+assert [count_halvings(n) for n in (0, 1, 2, 4, 8, 16)] == [0, 0, 1, 2, 3, 4]
 assert read_first([7, 2]) == 7
 assert find_max_indexed([]) is None
 assert find_max_indexed([-5, -2, -8]) == -2

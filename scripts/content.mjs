@@ -199,7 +199,7 @@ for (const directoryName of lessonDirectories) {
   }
   for (const error of exerciseErrors(exercises)) fail(`${source}：${error}`);
   for (const error of referenceErrors({ mdx: readFileSync(mdxPath, 'utf8'), meta, registry: registry ?? {}, catalog: demoCatalog })) fail(`${source}：${error}`);
-  if (Object.hasOwn(demoCatalog, lessonId) && exercises.length !== 3) fail(`${source}：本轮新课应有三道正式练习。`);
+  if (Object.hasOwn(demoCatalog, lessonId) && exercises.length < 3) fail(`${source}：带交互演示的课程至少需要三道正式练习。`);
 
   lessons.push({ meta, exercises, mdxPath, directoryName, curriculumLesson });
 }

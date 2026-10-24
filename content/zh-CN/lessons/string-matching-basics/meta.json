@@ -1,0 +1,17 @@
+{
+  "lessonId": "string-matching-basics",
+  "locale": "zh-CN",
+  "title": "字符串匹配：朴素比较与失配回退",
+  "summary": "区分主串、模式串与匹配起点；实现保留重叠结果的朴素匹配。",
+  "estimatedMinutes": 24,
+  "objectives": [
+    "区分主串、模式串与匹配起点",
+    "实现保留重叠结果的朴素匹配",
+    "写清空模式和字符索引约定"
+  ],
+  "codeLanguage": "python",
+  "codeId": "string-matching-basics",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

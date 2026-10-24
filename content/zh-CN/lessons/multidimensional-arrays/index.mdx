@@ -22,10 +22,10 @@
 二维数组的第一读法是「嵌套」：grid 是一个列表，它的每个元素又是一行列表。于是 grid[i] 表示第 i 行（一个普通列表），grid[i][j] 再从这一行里取第 j 个。两个下标各司其职，谁也不必知道另一层的存在——这正是分解思想在数据结构上的体现，如图 3-1。
 
 <Figure chapter={3} index={1} title="二维数组的行列网格：grid[i][j] 从外到内逐层细化" description="grid[i] 先选行，grid[i][j] 再选行内的列">
-  <svg viewBox="0 0 680 190" role="img" aria-label="二维数组网格图">
+  <svg viewBox="0 0 680 242" role="img" aria-label="二维数组网格图">
     {[
       { label: "grid[0]", row: [1, 2, 3], y: 45 },
-      { label: "grid[1]", row: [4, 5, 6], y: 105 },
+      { label: "grid[1]", row: [4, 5, 6], y: 133 },
     ].map((r) => (
       <g key={r.y}>
         <text x={30} y={r.y + 34} fill="var(--ink)" fontSize={16} fontWeight="bold">{r.label}</text>
@@ -39,13 +39,13 @@
       </g>
     ))}
     <text x={30} y={25} fill="var(--muted)" fontSize={13}>外层下标 i 选行</text>
-    <text x={390} y={185} fill="var(--muted)" fontSize={13}>内层下标 j 选列：先 i 后 j，两层各拿各的</text>
+    <text x={390} y={232} fill="var(--muted)" fontSize={13}>内层下标 j 选列：先 i 后 j，两层各拿各的</text>
   </svg>
 </Figure>
 
 第二读法是「循环的形状跟着数据走」。一维数组用一个循环扫完；二维数组行数与列数是两个独立的量，就必须一个循环管行、一个循环管列，外层每走一步，内层完整扫一行。三维数组则是三层循环各管一维。嵌套循环不是新知识，只是把「逐项处理」的模式按数据的维度重复使用。三维数组 cube[i][j][k] 的逐层读法如图 3-2。
 
-<Figure chapter={3} index={2} title="三维数组：i 选层、j 选行、k 选行内的位置" description="cube[1][0][1] = 6：先进入第 1 层，再选第 0 行，再取第 1 个位置">
+<Figure chapter={3} index={2} title="三维数组：i 选层、j 选行、k 选行内的位置" description="cube[1][0][1] = 5：先进入第 1 层，再选第 0 行，再取下标 1 的位置">
   <svg viewBox="0 0 680 210" role="img" aria-label="三维数组分层图">
     {[
       { x: 90, layer: 0, cells: [[0, 1], [2, 3]], title: "第 0 层（i = 0）" },
@@ -65,7 +65,7 @@
           })
         )}
         {l.layer === 1 ? (
-          <text x={l.x + 130} y={185} textAnchor="middle" fill="var(--accent)" fontSize={13} fontWeight="bold">cube[1][0][1] = 6</text>
+          <text x={l.x + 130} y={185} textAnchor="middle" fill="var(--accent)" fontSize={13} fontWeight="bold">cube[1][0][1] = 5</text>
         ) : (
           <text x={l.x + 130} y={185} textAnchor="middle" fill="var(--muted)" fontSize={13}>先由 i 进入某一层</text>
         )}
@@ -76,6 +76,21 @@
 </Figure>
 
 第三读法是「形状决定元素总数」。rows × cols 个格子一个不多一个不少，3 行 4 列就是 12 个；推广到 n 维，d₁ × d₂ × … × dₙ 个下标组合各有唯一一格。这也是下一课矩阵运算里所有下标公式的地基。
+
+## 行优先、列优先与地址换算
+
+矩形数组可以压平成一段连续存储。设数组有 r 行 c 列、下标从 0 开始，每个元素占 w 字节，起始地址为 base。**行优先**先放完第 0 行，再放第 1 行，因此 `(i,j)` 前面有 i 个完整行和本行 j 项：
+
+```text
+行优先偏移：i·c+j
+地址：base+(i·c+j)·w
+列优先偏移：j·r+i
+地址：base+(j·r+i)·w
+```
+
+例如 2×3 数组的 `(1,2)`，行优先偏移为 5；`(0,1)` 的行优先偏移为 1，列优先偏移为 2。三维形状 a×b×c 的行优先偏移是 `(i·b+j)·c+k`；每向外增加一维，就乘上后续各维的长度，把完整的块数换算成元素数。
+
+这些公式要求矩形形状、固定元素宽度和对应的连续布局。C 的普通多维数组按行优先存储；Python 嵌套列表是“外层保存各行引用”，各行并不保证相邻，不能把上述字节地址公式直接套到 Python 对象上。行优先数组按行遍历通常有更好的访问局部性，但这不会把完整扫描的 Θ(rc) 操作数改成另一种量级。
 
 ## 正确性
 
@@ -97,7 +112,7 @@
 
 ## 对照 Python 代码
 
-示例分三段：先打印 `len(grid)` 与 `len(grid[0])` 得到行数与列数，对应步骤 1 的定形；双层 for 逐行累加，对应步骤 2、3；最后用三层下标取出 cube[1][0][1]，验证「i 选层、j 选行、k 选位置」的读法——第 1 层第 0 行第 1 个位置是 6。
+示例分三段：先打印 `len(grid)` 与 `len(grid[0])` 得到行数与列数，对应步骤 1 的定形；双层 for 逐行累加，对应步骤 2、3；最后用三层下标取出 cube[1][0][1]，验证「i 选层、j 选行、k 选位置」的读法——第 1 层第 0 行下标 1 的值是 5。
 
 <PythonCode codeId="multidimensional-arrays" />
 
@@ -111,4 +126,4 @@
 
 ## 回顾与下一步
 
-二维数组是列表的列表，下标从外到内逐层细化；嵌套循环的层数等于维度数；元素总数是各维长度之积。下一课在这套下标语言上定义矩阵的加法、乘法与转置——你会发现三种运算全部是「下标规律」的表达式。
+二维数组是列表的列表，下标从外到内逐层细化；嵌套循环的层数等于维度数；元素总数是各维长度之积。接着阅读 [矩阵相加、相乘与转置](/zh-CN/lessons/matrix-operations)。

@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "用递归栈系统地尝试迷宫路径",
-    "解释标记与回退如何避免死循环"
+    "解释标记与回退如何避免死循环",
+    "区分撤销标记的路径搜索与保留标记的可达性搜索"
   ],
   "codeLanguage": "python",
   "codeId": "maze-backtracking",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

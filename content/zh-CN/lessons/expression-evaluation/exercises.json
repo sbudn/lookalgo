@@ -48,5 +48,53 @@
     "hint": "后序先弹出的是右操作数，写反后先弹的 4 被当成了左操作数。",
     "explanation": "正确顺序先弹 4（右），再弹 10（左），算 10 − 4 = 6。\n写反后先弹的 4 当左操作数，算成 4 − 10 = −6。加法乘法有交换律察觉不到这种错，减法立刻暴露。",
     "knowledgePoint": "operand-order"
+  },
+  {
+    "exerciseId": "expression-left-association",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "中缀 8-3-2 在通常的左结合规则下等于多少？",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "-3"
+      }
+    ],
+    "answer": "a",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "同优先级先归约左侧，得到 (8-3)-2=3。",
+    "knowledgePoint": "expression-left-association"
+  },
+  {
+    "exerciseId": "expression-truncate-zero",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "本课整数除法规则下，-7/2 等于多少？",
+    "options": [
+      {
+        "id": "a",
+        "text": "-4"
+      },
+      {
+        "id": "b",
+        "text": "-3"
+      },
+      {
+        "id": "c",
+        "text": "3"
+      }
+    ],
+    "answer": "b",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "规则为向零截断；Python // 的负数地板除需要另行处理。",
+    "knowledgePoint": "expression-truncate-zero"
   }
 ]

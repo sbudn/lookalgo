@@ -1,0 +1,17 @@
+{
+  "lessonId": "data-structure-basics",
+  "locale": "zh-CN",
+  "title": "数据结构总览：线性表、集合、映射与 ADT",
+  "summary": "区分逻辑结构、接口和存储实现；比较线性表、集合与映射的操作需求。",
+  "estimatedMinutes": 22,
+  "objectives": [
+    "区分逻辑结构、接口和存储实现",
+    "比较线性表、集合与映射的操作需求",
+    "根据访问与更新方式选择数据结构"
+  ],
+  "codeLanguage": "python",
+  "codeId": "data-structure-basics",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

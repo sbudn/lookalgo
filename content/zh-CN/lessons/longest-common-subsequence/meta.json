@@ -1,0 +1,17 @@
+{
+  "lessonId": "longest-common-subsequence",
+  "locale": "zh-CN",
+  "title": "最长公共子序列：双序列状态与答案恢复",
+  "summary": "区分子序列与连续子串；用两个前缀长度定义状态。",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "区分子序列与连续子串",
+    "用两个前缀长度定义状态",
+    "从状态表恢复一个合法的最长答案"
+  ],
+  "codeLanguage": "python",
+  "codeId": "longest-common-subsequence",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

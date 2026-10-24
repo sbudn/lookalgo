@@ -1,0 +1,17 @@
+{
+  "lessonId": "prefix-sums",
+  "locale": "zh-CN",
+  "title": "前缀和：一次预处理，多次区间查询",
+  "summary": "用长度 n+1 的前缀表统一空前缀；用半开区间计算区间和。",
+  "estimatedMinutes": 24,
+  "objectives": [
+    "用长度 n+1 的前缀表统一空前缀",
+    "用半开区间计算区间和",
+    "把二维前缀和解释为容斥"
+  ],
+  "codeLanguage": "python",
+  "codeId": "prefix-sums",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

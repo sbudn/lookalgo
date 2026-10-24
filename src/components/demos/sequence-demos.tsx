@@ -5,6 +5,7 @@ import { integer, numberList, palindromeInput } from '@/lib/demos/input';
 import { binaryTrace, bubbleTrace, insertionTrace, palindromeTrace, prediction, recursionTrace } from '@/lib/demos/trace';
 import { mergeSortTrace, mergeSteps } from '@/lib/demos/merge';
 import { Button, Cells, ErrorMessage, Field, PredictionPanel, Select, TracePlayer } from './shared';
+import { BinarySearchView } from './binary-search-view';
 
 export function ComplexityDemo() {
   const [n, setN] = useState(4), [raw, setRaw] = useState('4'), [rule, setRule] = useState('枚举有序位置对'), [step, setStep] = useState(0), [error, setError] = useState(''), [version, setVersion] = useState(0);
@@ -30,7 +31,19 @@ export function SortSearchDemo({ mode }: { mode: SortMode }) {
   const [raw, setRaw] = useState(DEFAULTS[mode]), [targetRaw, setTargetRaw] = useState('9'), [applied, setApplied] = useState(() => ({ values: numberList(DEFAULTS[mode]), target: 9, version: 0 })), [error, setError] = useState('');
   const apply = (text: string, target = targetRaw) => { setRaw(text); setTargetRaw(target); try { const values = numberList(text, mode === 'binary'), parsedTarget = integer(target); setApplied(s => ({ values, target: parsedTarget, version: s.version + 1 })); setError(''); } catch(e) { setError((e as Error).message); } };
   const states = mode === 'bubble' ? bubbleTrace(applied.values) : mode === 'insertion' ? insertionTrace(applied.values) : binaryTrace(applied.values, applied.target);
-  return <><p>{mode === 'binary' ? '输入需非降序。先选择保留的半边，再执行本步；错误预测不会改变区间。' : '先预测，再执行一步。回看会恢复数组、暂存值和计数。'}</p><div className="demo-inputs"><Field label="数字列表（最多8项）" value={raw} onChange={setRaw} />{mode === 'binary' && <Field label="查找目标" value={targetRaw} onChange={setTargetRaw} />}</div><div className="demo-actions"><Button onClick={() => apply(raw)}>应用输入</Button><Button onClick={() => apply('[1,2,3,4]')}>已排序</Button>{mode !== 'binary' && <Button onClick={() => apply('[4,3,2,1]')}>逆序</Button>}<Button onClick={() => apply('[1,2,2,2,3]', '2')}>重复值</Button><Button onClick={() => apply('[]')}>空列表</Button>{mode === 'binary' && <Button onClick={() => apply(DEFAULTS.binary, '6')}>找不到</Button>}<Button onClick={() => apply(DEFAULTS[mode], '9')}>恢复本课示例</Button></div><ErrorMessage error={error} /><TracePlayer key={applied.version} states={states} nextLabel={mode === 'binary' ? '执行本步' : mode === 'bubble' ? '下一次比较 / 轮次事件' : '下一步'} /></>;
+  return <>
+    <p>{mode === 'binary' ? '输入需非降序。可播放动画观察区间收缩，也可暂停后先预测，再执行本步；错误预测不会改变区间。' : '先预测，再执行一步。回看会恢复数组、暂存值和计数。'}</p>
+    <div className="demo-inputs"><Field label="数字列表（最多8项）" value={raw} onChange={setRaw} />{mode === 'binary' && <Field label="查找目标" value={targetRaw} onChange={setTargetRaw} />}</div>
+    <div className="demo-actions">
+      <Button onClick={() => apply(raw)}>应用输入</Button><Button onClick={() => apply('[1,2,3,4]')}>已排序</Button>
+      {mode !== 'binary' && <Button onClick={() => apply('[4,3,2,1]')}>逆序</Button>}
+      <Button onClick={() => apply('[1,2,2,2,3]', '2')}>重复值</Button><Button onClick={() => apply('[]')}>空列表</Button>
+      {mode === 'binary' && <Button onClick={() => apply(DEFAULTS.binary, '6')}>找不到</Button>}
+      <Button onClick={() => apply(DEFAULTS[mode], '9')}>恢复本课示例</Button>
+    </div>
+    <ErrorMessage error={error} />
+    <TracePlayer key={applied.version} states={states} playback={mode === 'binary'} visual={mode === 'binary' ? state => <BinarySearchView state={state} /> : undefined} nextLabel={mode === 'binary' ? '执行本步' : mode === 'bubble' ? '下一次比较 / 轮次事件' : '下一步'} />
+  </>;
 }
 export function RecursionDemo() {
   const [raw,setRaw] = useState('3'), [run,setRun] = useState({ n: 3, version: 0 }), [error,setError] = useState('');

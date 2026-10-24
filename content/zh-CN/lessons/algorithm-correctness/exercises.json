@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "algorithm-correctness-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "“largest 是已经处理的前缀的最大值”属于？",
+    "options": [
+      {
+        "id": "a",
+        "text": "循环不变式"
+      },
+      {
+        "id": "b",
+        "text": "机器运行秒数"
+      },
+      {
+        "id": "c",
+        "text": "输入排序要求"
+      }
+    ],
+    "answer": "a",
+    "hint": "这个事实每轮都要保持。",
+    "explanation": "它随着已处理前缀扩展而保持，是证明扫描正确性的核心。",
+    "knowledgePoint": "loop-invariant"
+  },
+  {
+    "exerciseId": "algorithm-correctness-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "一千个随机输入都通过，能推出对所有合法输入正确吗？",
+    "options": [
+      {
+        "id": "a",
+        "text": "能，数量足够大"
+      },
+      {
+        "id": "b",
+        "text": "不能，还需一般论证"
+      },
+      {
+        "id": "c",
+        "text": "能，只要机器足够快"
+      }
+    ],
+    "answer": "b",
+    "hint": "随机输入是否覆盖所有可能？",
+    "explanation": "有限测试未覆盖所有输入；它能提供证据和反例，不能替代全称证明。",
+    "knowledgePoint": "test-versus-proof"
+  },
+  {
+    "exerciseId": "algorithm-correctness-03",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "largest 初始为 0，扫描 [-3,-1] 后返回多少？",
+    "answer": 0,
+    "hint": "两个输入是否都大于 0？",
+    "explanation": "两次比较都不更新，返回 0，违反最大值必须来自输入的契约。",
+    "knowledgePoint": "counterexample"
+  }
+]

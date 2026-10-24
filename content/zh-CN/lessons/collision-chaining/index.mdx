@@ -22,10 +22,10 @@
 
 链表法的思路和开放寻址截然相反:**碰撞的键不抢别人的位置,而是留在同一个桶里排成一队**。每个桶不再是"一个槽位",而是"一条链表的头指针"。哈希函数只负责把键分到哪条链,链内的顺序无关紧要。
 
-这样做的最大好处是**删除变得简单**:直接从链上摘掉节点即可,不需要墓碑,也不会挖断别人的探测序列——因为根本没有探测序列。另一个好处是**装填因子可以超过 1**:一个桶挂 10 个键也合法(只是链变长)。图 12-7 画出链表法的结构:左侧桶头数组,右侧每条链上的碰撞键。
+这样做的最大好处是**删除变得简单**:直接从链上摘掉节点即可,不需要墓碑,也不会挖断别人的探测序列——因为根本没有探测序列。另一个好处是**装填因子可以超过 1**:一个桶挂 10 个键也合法(只是链变长)。图 14-7 画出链表法的结构:左侧桶头数组,右侧每条链上的碰撞键。
 
-<Figure chapter={12} index={7} title="链表法:桶头数组 + 每桶一条链" description="表长 5：7、12、17 都哈希到 2 号桶，于是 2 号桶挂出 [7→12→17] 的链；3 独占 3 号桶；查找 12 只需进 2 号桶在链上比较 2 次">
-  <svg viewBox="0 0 680 240" role="img" aria-label="链表法结构">
+<Figure chapter={14} index={7} title="链表法:桶头数组 + 每桶一条链" description="表长 5：7、12、17 都哈希到 2 号桶，于是 2 号桶挂出 [7→12→17] 的链；3 独占 3 号桶；查找 12 只需进 2 号桶在链上比较 2 次">
+  <svg viewBox="0 0 680 268" role="img" aria-label="链表法结构">
     <text x={24} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">桶头数组（长度 5）</text>
     {[0, 1, 2, 3, 4].map((b, j) => {
       const chain = b === 2 ? [7, 12, 17] : b === 3 ? [3] : [];
@@ -33,6 +33,10 @@
         <g key={j}>
           <rect x={40} y={40 + j * 38} width={60} height={30} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.1} />
           <text x={70} y={60 + j * 38} textAnchor="middle" fill="var(--muted)" fontSize={11}>桶{b}</text>
+          {chain.length > 0 && <g>
+            <line x1={100} y1={55 + j * 38} x2={114} y2={55 + j * 38} stroke="var(--brand)" strokeWidth={1.8} />
+            <polygon points={`114,${51 + j * 38} 120,${55 + j * 38} 114,${59 + j * 38}`} fill="var(--brand)" />
+          </g>}
           {chain.length === 0 ? (
             <text x={120} y={60 + j * 38} fill="var(--line)" fontSize={11}>∅</text>
           ) : (
@@ -43,7 +47,10 @@
                   stroke={v === 12 ? "var(--accent)" : "var(--brand)"} strokeWidth={v === 12 ? 1.6 : 1.2} />
                 <text x={149 + k * 76} y={60 + j * 38} textAnchor="middle" fill="var(--ink)" fontSize={12}>{v}</text>
                 {k < chain.length - 1 && (
-                  <path d={`M ${178 + k * 76} ${55 + j * 38} L ${196 + k * 76} ${55 + j * 38}`} stroke="var(--line)" strokeWidth={1.3} fill="none" />
+                  <g>
+                    <line x1={178 + k * 76} y1={55 + j * 38} x2={190 + k * 76} y2={55 + j * 38} stroke="var(--brand)" strokeWidth={1.8} />
+                    <polygon points={`${190 + k * 76},${51 + j * 38} ${196 + k * 76},${55 + j * 38} ${190 + k * 76},${59 + j * 38}`} fill="var(--brand)" />
+                  </g>
                 )}
               </g>
             ))
@@ -51,16 +58,16 @@
         </g>
       );
     })}
-    <text x={24} y={230} fill="var(--muted)" fontSize={10.5}>查找 12：12 % 5 = 2 → 进 2 号桶 → 链上比较 7、12，第 2 次命中</text>
+    <text x={24} y={252} fill="var(--muted)" fontSize={10.5}>查找 12：12 % 5 = 2 → 进 2 号桶 → 链上比较 7、12，第 2 次命中</text>
   </svg>
 </Figure>
 
 **桶内查找的代价**是链表法的软肋。桶里键越多,链越长,查找越慢。平均链长就是装填因子 `α = n/m`。成功查找平均比较约 `1 + α/2` 次,失败约 `α` 次。所以链表法的性能完全由 `α` 决定:**只要让表足够长(α 保持小),桶内就只有零星几个键,查找接近 O(1)**。
 
-工程上常用一个改良:**把长链转成红黑树**。当某个桶的链长超过阈值(Java 的 HashMap 是 8),就把链表升级为红黑树,把最坏情况从 O(n) 降到 O(log n)。图 12-8 对比了"α 小"和"α 大"两种情形:同样的 4 个键,表长 5 时最长的链有 3 个节点,表长 16 时每个桶最多 1 个。
+工程上常用一个改良:**把长链转成红黑树**。当某个桶的链长超过阈值(Java 的 HashMap 是 8),就把链表升级为红黑树,把最坏情况从 O(n) 降到 O(log n)。图 14-8 对比了"α 小"和"α 大"两种情形:同样的 4 个键,表长 5 时最长的链有 3 个节点,表长 16 时每个桶最多 1 个。
 
-<Figure chapter={12} index={8} title="装填因子决定链长" description="键 7、12、17、3：表长 5（α=0.8）时 2 号桶挂 3 个键，查找 17 要在链上比较 3 次；表长 16（α=0.25）时四个键各占一桶，桶内比较 1 次命中">
-  <svg viewBox="0 0 680 244" role="img" aria-label="装填因子与链长">
+<Figure chapter={14} index={8} title="装填因子决定链长" description="键 7、12、17、3：表长 5（α=0.8）时 2 号桶挂 3 个键，查找 17 要在链上比较 3 次；表长 16（α=0.25）时四个键各占一桶，桶内比较 1 次命中">
+  <svg viewBox="0 0 680 272" role="img" aria-label="装填因子与链长">
     <g>
       <text x={24} y={22} fill="var(--danger)" fontSize={12} fontWeight="bold">表长 5：α = 0.8，最长链 3 个</text>
       {[0, 1, 2, 3, 4].map((b, j) => {
@@ -71,10 +78,11 @@
             <text x={44} y={54 + j * 32} textAnchor="middle" fill="var(--muted)" fontSize={9.5}>桶{b}</text>
             {chain.map((v, k) => (
               <g key={k}>
+                <line x1={64 + k * 44} y1={50 + j * 32} x2={72 + k * 44} y2={50 + j * 32} stroke="var(--brand)" strokeWidth={1.4} />
                 <rect x={72 + k * 44} y={38 + j * 32} width={36} height={24} rx={5}
                   fill={v === "17" ? "var(--danger)" : "var(--brand-soft)"}
                   stroke={v === "17" ? "var(--danger)" : "var(--brand)"} strokeWidth={1.1} />
-                <text x={90 + k * 44} y={54 + j * 32} textAnchor="middle" fill="var(--ink)" fontSize={10.5}>{v}</text>
+                <text x={90 + k * 44} y={54 + j * 32} textAnchor="middle" fill={v === "17" ? "#fff" : "var(--ink)"} fontSize={10.5}>{v}</text>
               </g>
             ))}
           </g>
@@ -89,13 +97,14 @@
         <g key={j}>
           <rect x={360} y={38 + j * 32} width={40} height={24} rx={5} fill="var(--surface-muted)" stroke="var(--line)" strokeWidth={1} />
           <text x={380} y={54 + j * 32} textAnchor="middle" fill="var(--muted)" fontSize={9.5}>{v % 16}</text>
+          <line x1={400} y1={50 + j * 32} x2={408} y2={50 + j * 32} stroke="var(--brand)" strokeWidth={1.4} />
           <rect x={408} y={38 + j * 32} width={36} height={24} rx={5} fill="var(--success)" stroke="var(--success)" strokeWidth={1.1} />
           <text x={426} y={54 + j * 32} textAnchor="middle" fill="#fff" fontSize={10.5}>{v}</text>
         </g>
       ))}
-      <text x={360} y={206} fill="var(--success)" fontSize={10.5}>查找 17：进 17 号桶，1 次命中——链长为 1</text>
+      <text x={360} y={206} fill="var(--success)" fontSize={10.5}>查找 17：17 % 16 = 1，进 1 号桶，1 次命中</text>
     </g>
-    <text x={24} y={230} fill="var(--muted)" fontSize={10.5}>链表法把「装填因子」变成「平均链长」：控制 α 就能控制查找代价，即使 α &gt; 1 仍然可用</text>
+    <text x={24} y={252} fill="var(--muted)" fontSize={10.5}>链表法把「装填因子」变成「平均链长」：控制 α 就能控制查找代价，即使 α &gt; 1 仍然可用</text>
   </svg>
 </Figure>
 
@@ -129,4 +138,4 @@
 
 ## 回顾与下一步
 
-链表法用"桶后挂链"解决了碰撞,把插入、删除都变成简单的链表操作,并让装填因子可以突破 1。哈希与查找这一主题到此告一段落——从顺序、二分、插值、斐波那契,到哈希表的映射思想,再到两种碰撞处理。接下来模块 12 的后半部分转向另一个方向:**安全**——数据放在表里是"找得到",但传输和存储时还要"别人看不到、改不了"。下一课从加密的基本概念讲起。
+链表法用"桶后挂链"解决了碰撞,把插入、删除都变成简单的链表操作,并让装填因子可以突破 1。哈希与查找这一主题到此告一段落——从顺序、二分、插值、斐波那契,到哈希表的映射思想,再到两种碰撞处理。接下来本章的后半部分转向另一个方向:**安全**——数据放在表里是"找得到",但传输和存储时还要"别人看不到、改不了"。接着阅读 [加密入门：对称、非对称与 RSA 思想](/zh-CN/lessons/encryption-basics)。

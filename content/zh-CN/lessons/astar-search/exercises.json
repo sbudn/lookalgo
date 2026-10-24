@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "astar-search-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "示例图中 A 到 D 的最短成本是多少？",
+    "answer": 4,
+    "hint": "沿 A→B→C→D。",
+    "explanation": "1+2+1=4，比 A→B→D 的 6 更小。",
+    "knowledgePoint": "astar-cost"
+  },
+  {
+    "exerciseId": "astar-search-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "何时可以按本课条件结束？",
+    "options": [
+      {
+        "id": "a",
+        "text": "第一次发现终点时"
+      },
+      {
+        "id": "b",
+        "text": "终点作为有效最小候选取出时"
+      },
+      {
+        "id": "c",
+        "text": "任何点第一次入堆时"
+      }
+    ],
+    "answer": "b",
+    "hint": "终点最早被发现时成本可能还会下降。",
+    "explanation": "终止时机和启发条件一起保证最优。",
+    "knowledgePoint": "astar-stop"
+  },
+  {
+    "exerciseId": "astar-search-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "可采纳但不一致的启发，可能需要什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "永不再看访问过的点"
+      },
+      {
+        "id": "b",
+        "text": "发现更优 g 时重新展开"
+      },
+      {
+        "id": "c",
+        "text": "把 h 加大到超过真实距离"
+      }
+    ],
+    "answer": "b",
+    "hint": "一个点第一次展开的 g 是否已保证最优？",
+    "explanation": "缺少一致性时，永久关闭可能错失改进，必须支持重新展开。",
+    "knowledgePoint": "astar-reopen"
+  }
+]

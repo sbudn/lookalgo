@@ -15,7 +15,7 @@ test('章节可以折叠，手机目录不会挤占正文', async ({ page }) => 
   await page.goto('/zh-CN/learn');
   await expect(page.getByRole('link', { name: '返回课程首页' })).toHaveAttribute('href', '/zh-CN');
 
-  await expect(page.locator('.route-chapter')).toHaveCount(13);
+  await expect(page.locator('.route-chapter')).toHaveCount(15);
   await expect(page.locator('.route-chapter[open]')).toHaveCount(1);
   await page.locator('#linked-lists > summary').click();
   await page.locator('#linked-lists .map-lesson').first().click();
@@ -37,6 +37,6 @@ test('章节可以折叠，手机目录不会挤占正文', async ({ page }) => 
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
 
   await page.goto('/zh-CN');
-  await expect(page.locator('.topic-card')).toHaveCount(6);
+  await expect(page.locator('.topic-card')).toHaveCount(8);
   await page.screenshot({ path: test.info().outputPath('home-mobile.png'), fullPage: true });
 });

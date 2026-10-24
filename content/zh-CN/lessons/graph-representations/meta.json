@@ -1,0 +1,17 @@
+{
+  "lessonId": "graph-representations",
+  "locale": "zh-CN",
+  "title": "图的存储：邻接矩阵、邻接表与边集",
+  "summary": "把同一张图转换成三种表示；按实际表示分析查询与遍历成本。",
+  "estimatedMinutes": 24,
+  "objectives": [
+    "把同一张图转换成三种表示",
+    "按实际表示分析查询与遍历成本",
+    "处理孤立点、方向与零权边"
+  ],
+  "codeLanguage": "python",
+  "codeId": "graph-representations",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

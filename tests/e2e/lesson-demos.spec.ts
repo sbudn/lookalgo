@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { demoCatalog } from '../../src/lib/demos/catalog';
 
 test.setTimeout(60_000);
@@ -16,7 +17,9 @@ for (const [id, demo] of Object.entries(demoCatalog)) {
     await page.setViewportSize({width:390,height:844});
     await open(page,id);
     await expect(panel(page).getByRole('heading',{name:demo.title})).toBeVisible();
-    await expect(page.locator('.exercise')).toHaveCount(3);
+    const exercises = JSON.parse(readFileSync(new URL(`../../content/zh-CN/lessons/${id}/exercises.json`, import.meta.url), 'utf8')) as unknown[];
+    expect(exercises.length).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('.exercise')).toHaveCount(exercises.length);
     await page.locator('.code-panel:visible .code-disclosure > summary').click();
     await expect(page.locator('.code-block:visible')).toBeVisible();
     await panel(page).screenshot({path:test.info().outputPath('mobile-demo.png'),style:'.site-header, .skip-link { visibility: hidden !important; }'});
@@ -270,8 +273,8 @@ test('练习分段解析、修改后清除旧判定且只在提交时计次', as
 
 test('发布统计、首尾导航及无脚本静态正文', async ({page,browser}) => {
   await page.goto('/zh-CN');
-  await expect(page.locator('.topic-card')).toHaveCount(6);
-  await expect(page.locator('.book-meta')).toContainText('73 节课程');
+  await expect(page.locator('.topic-card')).toHaveCount(8);
+  await expect(page.locator('.book-meta')).toContainText('96 节课程');
   await expect(page.getByRole('img', {name:/二分查找图解/})).toBeVisible();
   await page.goto('/zh-CN/lessons/algorithm-basics');
   await expect(page.locator('.lesson-pagination a.next')).toHaveAttribute('href','/zh-CN/lessons/complexity-basics');

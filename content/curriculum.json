@@ -1,12 +1,12 @@
 {
-  "totalLessons": 73,
+  "totalLessons": 96,
   "modules": [
     {
       "moduleId": "algorithm-thinking",
       "order": 1,
-      "title": "算法思维",
-      "summary": "不写代码，也能看清什么是算法、如何衡量好坏、怎样像计算机一样思考。",
-      "lessonCount": 3
+      "title": "算法与数据结构基础",
+      "summary": "从算法契约、时间与空间分析，到数据结构接口和正确性证明。",
+      "lessonCount": 6
     },
     {
       "moduleId": "programming-basics",
@@ -30,67 +30,81 @@
       "lessonCount": 6
     },
     {
-      "moduleId": "stacks",
+      "moduleId": "sequence-techniques",
+      "title": "序列处理技巧",
+      "summary": "双指针、窗口、前缀和与差分：让重复区间工作变成增量更新。",
       "order": 5,
+      "lessonCount": 4
+    },
+    {
+      "moduleId": "stacks",
+      "order": 6,
       "title": "堆栈",
       "summary": "后进先出的规则，以及它在表达式转换与求值中的角色。",
       "lessonCount": 3
     },
     {
       "moduleId": "queues",
-      "order": 6,
+      "order": 7,
       "title": "队列",
       "summary": "先进先出的规则，以及环形队列、双向队列与优先队列。",
       "lessonCount": 4
     },
     {
       "moduleId": "recursion-divide-conquer",
-      "order": 7,
+      "order": 8,
       "title": "递归、分治与回溯",
       "summary": "把大问题拆成有出口的小问题，学会分治，再学会走回头路。",
       "lessonCount": 5
     },
     {
       "moduleId": "trees",
-      "order": 8,
-      "title": "树结构",
-      "summary": "层次结构的世界：遍历、查找树、线索、森林、哈夫曼、堆与平衡。",
-      "lessonCount": 8
-    },
-    {
-      "moduleId": "graphs",
       "order": 9,
-      "title": "图结构",
-      "summary": "顺着连接探索关系：遍历、生成树、最短路径、拓扑排序与关键路径。",
-      "lessonCount": 10
-    },
-    {
-      "moduleId": "sorting",
-      "order": 10,
-      "title": "排序算法",
-      "summary": "从总览到八种经典排序，横向对比，再到放不进内存的外部排序。",
+      "title": "树结构",
+      "summary": "遍历、查找、线索、森林、堆、AVL，再到红黑树与 B/B+ 树。",
       "lessonCount": 11
     },
     {
-      "moduleId": "searching",
+      "moduleId": "string-matching",
+      "title": "字符串匹配",
+      "summary": "从朴素对齐到 KMP，再用 Trie 组织公共前缀。",
+      "order": 10,
+      "lessonCount": 3
+    },
+    {
+      "moduleId": "graphs",
       "order": 11,
+      "title": "图结构",
+      "summary": "表示、遍历、并查集、生成树、四类最短路与依赖网络。",
+      "lessonCount": 14
+    },
+    {
+      "moduleId": "sorting",
+      "order": 12,
+      "title": "排序算法",
+      "summary": "十种内部排序的条件与成本，以及外部归并和排序选型。",
+      "lessonCount": 13
+    },
+    {
+      "moduleId": "searching",
+      "order": 13,
       "title": "查找算法",
       "summary": "在有序与无序之间，理解查找思路的完整谱系。",
-      "lessonCount": 4
+      "lessonCount": 5
     },
     {
       "moduleId": "hash-security",
-      "order": 12,
+      "order": 14,
       "title": "哈希与安全",
       "summary": "哈希表、哈希函数与碰撞处理，加上加密与数字签名入门。",
       "lessonCount": 6
     },
     {
       "moduleId": "classic-algorithms",
-      "order": 13,
+      "order": 15,
       "title": "经典算法思想",
-      "summary": "枚举、贪心、动态规划与迭代：经典思想各自登台。",
-      "lessonCount": 4
+      "summary": "枚举、贪心、动态规划与迭代，练习网格、背包和双序列建模。",
+      "lessonCount": 7
     }
   ],
   "lessons": [
@@ -109,21 +123,46 @@
       ]
     },
     {
-      "lessonId": "computational-thinking",
+      "lessonId": "space-complexity",
       "moduleId": "algorithm-thinking",
       "order": 3,
+      "prerequisites": [
+        "complexity-basics"
+      ]
+    },
+    {
+      "lessonId": "data-structure-basics",
+      "moduleId": "algorithm-thinking",
+      "order": 4,
+      "prerequisites": [
+        "algorithm-basics"
+      ]
+    },
+    {
+      "lessonId": "computational-thinking",
+      "moduleId": "algorithm-thinking",
+      "order": 5,
       "prerequisites": []
+    },
+    {
+      "lessonId": "algorithm-correctness",
+      "moduleId": "algorithm-thinking",
+      "order": 6,
+      "prerequisites": [
+        "algorithm-basics",
+        "complexity-basics"
+      ]
     },
     {
       "lessonId": "python-values",
       "moduleId": "programming-basics",
-      "order": 4,
+      "order": 7,
       "prerequisites": []
     },
     {
       "lessonId": "python-control-flow",
       "moduleId": "programming-basics",
-      "order": 5,
+      "order": 8,
       "prerequisites": [
         "python-values"
       ]
@@ -131,7 +170,7 @@
     {
       "lessonId": "python-functions",
       "moduleId": "programming-basics",
-      "order": 6,
+      "order": 9,
       "prerequisites": [
         "python-control-flow"
       ]
@@ -139,13 +178,13 @@
     {
       "lessonId": "multilang-reading-guide",
       "moduleId": "programming-basics",
-      "order": 7,
+      "order": 10,
       "prerequisites": []
     },
     {
       "lessonId": "array-string",
       "moduleId": "arrays-strings",
-      "order": 8,
+      "order": 11,
       "prerequisites": [
         "complexity-basics"
       ]
@@ -153,7 +192,7 @@
     {
       "lessonId": "multidimensional-arrays",
       "moduleId": "arrays-strings",
-      "order": 9,
+      "order": 12,
       "prerequisites": [
         "array-string"
       ]
@@ -161,7 +200,7 @@
     {
       "lessonId": "matrix-operations",
       "moduleId": "arrays-strings",
-      "order": 10,
+      "order": 13,
       "prerequisites": [
         "multidimensional-arrays"
       ]
@@ -169,7 +208,7 @@
     {
       "lessonId": "special-matrices",
       "moduleId": "arrays-strings",
-      "order": 11,
+      "order": 14,
       "prerequisites": [
         "matrix-operations"
       ]
@@ -177,7 +216,7 @@
     {
       "lessonId": "array-polynomial",
       "moduleId": "arrays-strings",
-      "order": 12,
+      "order": 15,
       "prerequisites": [
         "array-string"
       ]
@@ -185,7 +224,7 @@
     {
       "lessonId": "linked-list",
       "moduleId": "linked-lists",
-      "order": 13,
+      "order": 16,
       "prerequisites": [
         "array-string"
       ]
@@ -193,7 +232,7 @@
     {
       "lessonId": "linked-list-insert-delete",
       "moduleId": "linked-lists",
-      "order": 14,
+      "order": 17,
       "prerequisites": [
         "linked-list"
       ]
@@ -201,7 +240,7 @@
     {
       "lessonId": "linked-list-reverse-concat",
       "moduleId": "linked-lists",
-      "order": 15,
+      "order": 18,
       "prerequisites": [
         "linked-list-insert-delete"
       ]
@@ -209,7 +248,7 @@
     {
       "lessonId": "circular-linked-list",
       "moduleId": "linked-lists",
-      "order": 16,
+      "order": 19,
       "prerequisites": [
         "linked-list"
       ]
@@ -217,7 +256,7 @@
     {
       "lessonId": "doubly-linked-list",
       "moduleId": "linked-lists",
-      "order": 17,
+      "order": 20,
       "prerequisites": [
         "linked-list"
       ]
@@ -225,15 +264,48 @@
     {
       "lessonId": "polynomial-linked-list",
       "moduleId": "linked-lists",
-      "order": 18,
+      "order": 21,
       "prerequisites": [
         "linked-list-reverse-concat"
       ]
     },
     {
+      "lessonId": "two-pointers",
+      "moduleId": "sequence-techniques",
+      "order": 22,
+      "prerequisites": [
+        "array-string",
+        "linked-list"
+      ]
+    },
+    {
+      "lessonId": "sliding-window",
+      "moduleId": "sequence-techniques",
+      "order": 23,
+      "prerequisites": [
+        "two-pointers"
+      ]
+    },
+    {
+      "lessonId": "prefix-sums",
+      "moduleId": "sequence-techniques",
+      "order": 24,
+      "prerequisites": [
+        "array-string"
+      ]
+    },
+    {
+      "lessonId": "difference-array",
+      "moduleId": "sequence-techniques",
+      "order": 25,
+      "prerequisites": [
+        "prefix-sums"
+      ]
+    },
+    {
       "lessonId": "stack-basics",
       "moduleId": "stacks",
-      "order": 19,
+      "order": 26,
       "prerequisites": [
         "array-string"
       ]
@@ -241,7 +313,7 @@
     {
       "lessonId": "expression-transform",
       "moduleId": "stacks",
-      "order": 20,
+      "order": 27,
       "prerequisites": [
         "stack-basics"
       ]
@@ -249,7 +321,7 @@
     {
       "lessonId": "expression-evaluation",
       "moduleId": "stacks",
-      "order": 21,
+      "order": 28,
       "prerequisites": [
         "expression-transform"
       ]
@@ -257,7 +329,7 @@
     {
       "lessonId": "queue-basics",
       "moduleId": "queues",
-      "order": 22,
+      "order": 29,
       "prerequisites": [
         "stack-basics"
       ]
@@ -265,7 +337,7 @@
     {
       "lessonId": "circular-queue",
       "moduleId": "queues",
-      "order": 23,
+      "order": 30,
       "prerequisites": [
         "queue-basics"
       ]
@@ -273,7 +345,7 @@
     {
       "lessonId": "deque",
       "moduleId": "queues",
-      "order": 24,
+      "order": 31,
       "prerequisites": [
         "queue-basics"
       ]
@@ -281,7 +353,7 @@
     {
       "lessonId": "priority-queue",
       "moduleId": "queues",
-      "order": 25,
+      "order": 32,
       "prerequisites": [
         "queue-basics"
       ]
@@ -289,7 +361,7 @@
     {
       "lessonId": "recursion-basics",
       "moduleId": "recursion-divide-conquer",
-      "order": 26,
+      "order": 33,
       "prerequisites": [
         "python-functions",
         "stack-basics",
@@ -299,7 +371,7 @@
     {
       "lessonId": "divide-and-conquer",
       "moduleId": "recursion-divide-conquer",
-      "order": 27,
+      "order": 34,
       "prerequisites": [
         "recursion-basics"
       ]
@@ -307,7 +379,7 @@
     {
       "lessonId": "hanoi-tower",
       "moduleId": "recursion-divide-conquer",
-      "order": 28,
+      "order": 35,
       "prerequisites": [
         "recursion-basics"
       ]
@@ -315,7 +387,7 @@
     {
       "lessonId": "maze-backtracking",
       "moduleId": "recursion-divide-conquer",
-      "order": 29,
+      "order": 36,
       "prerequisites": [
         "recursion-basics",
         "stack-basics"
@@ -324,7 +396,7 @@
     {
       "lessonId": "eight-queens",
       "moduleId": "recursion-divide-conquer",
-      "order": 30,
+      "order": 37,
       "prerequisites": [
         "maze-backtracking"
       ]
@@ -332,7 +404,7 @@
     {
       "lessonId": "tree-basics",
       "moduleId": "trees",
-      "order": 31,
+      "order": 38,
       "prerequisites": [
         "recursion-basics",
         "queue-basics"
@@ -341,7 +413,7 @@
     {
       "lessonId": "binary-tree-traversals",
       "moduleId": "trees",
-      "order": 32,
+      "order": 39,
       "prerequisites": [
         "tree-basics"
       ]
@@ -349,7 +421,7 @@
     {
       "lessonId": "binary-search-tree",
       "moduleId": "trees",
-      "order": 33,
+      "order": 40,
       "prerequisites": [
         "tree-basics"
       ]
@@ -357,7 +429,7 @@
     {
       "lessonId": "threaded-binary-tree",
       "moduleId": "trees",
-      "order": 34,
+      "order": 41,
       "prerequisites": [
         "binary-tree-traversals"
       ]
@@ -365,7 +437,7 @@
     {
       "lessonId": "tree-forest",
       "moduleId": "trees",
-      "order": 35,
+      "order": 42,
       "prerequisites": [
         "binary-tree-traversals"
       ]
@@ -373,7 +445,7 @@
     {
       "lessonId": "huffman-tree",
       "moduleId": "trees",
-      "order": 36,
+      "order": 43,
       "prerequisites": [
         "tree-basics"
       ]
@@ -381,7 +453,7 @@
     {
       "lessonId": "heap",
       "moduleId": "trees",
-      "order": 37,
+      "order": 44,
       "prerequisites": [
         "tree-basics"
       ]
@@ -389,59 +461,128 @@
     {
       "lessonId": "balanced-tree",
       "moduleId": "trees",
-      "order": 38,
+      "order": 45,
       "prerequisites": [
         "binary-search-tree"
       ]
     },
     {
+      "lessonId": "red-black-tree",
+      "moduleId": "trees",
+      "order": 46,
+      "prerequisites": [
+        "binary-search-tree",
+        "balanced-tree"
+      ]
+    },
+    {
+      "lessonId": "b-tree",
+      "moduleId": "trees",
+      "order": 47,
+      "prerequisites": [
+        "binary-search-tree"
+      ]
+    },
+    {
+      "lessonId": "bplus-tree",
+      "moduleId": "trees",
+      "order": 48,
+      "prerequisites": [
+        "b-tree"
+      ]
+    },
+    {
+      "lessonId": "string-matching-basics",
+      "moduleId": "string-matching",
+      "order": 49,
+      "prerequisites": [
+        "array-string"
+      ]
+    },
+    {
+      "lessonId": "kmp",
+      "moduleId": "string-matching",
+      "order": 50,
+      "prerequisites": [
+        "string-matching-basics"
+      ]
+    },
+    {
+      "lessonId": "trie",
+      "moduleId": "string-matching",
+      "order": 51,
+      "prerequisites": [
+        "string-matching-basics",
+        "tree-basics"
+      ]
+    },
+    {
       "lessonId": "graph-basics",
       "moduleId": "graphs",
-      "order": 39,
+      "order": 52,
       "prerequisites": [
         "tree-basics"
       ]
     },
     {
+      "lessonId": "graph-representations",
+      "moduleId": "graphs",
+      "order": 53,
+      "prerequisites": [
+        "graph-basics"
+      ]
+    },
+    {
       "lessonId": "graph-bfs",
       "moduleId": "graphs",
-      "order": 40,
+      "order": 54,
       "prerequisites": [
         "graph-basics",
-        "queue-basics"
+        "queue-basics",
+        "graph-representations"
       ]
     },
     {
       "lessonId": "graph-dfs",
       "moduleId": "graphs",
-      "order": 41,
+      "order": 55,
       "prerequisites": [
         "graph-basics",
         "recursion-basics",
         "stack-basics",
-        "graph-bfs"
+        "graph-bfs",
+        "graph-representations"
       ]
     },
     {
       "lessonId": "spanning-tree",
       "moduleId": "graphs",
-      "order": 42,
+      "order": 56,
       "prerequisites": [
         "graph-dfs"
       ]
     },
     {
+      "lessonId": "union-find",
+      "moduleId": "graphs",
+      "order": 57,
+      "prerequisites": [
+        "tree-basics"
+      ]
+    },
+    {
       "lessonId": "kruskal-mst",
       "moduleId": "graphs",
-      "order": 43,
+      "order": 58,
       "prerequisites": [
-        "spanning-tree"
+        "spanning-tree",
+        "union-find"
       ]
     },
     {
       "lessonId": "prim-mst",
       "moduleId": "graphs",
-      "order": 44,
+      "order": 59,
       "prerequisites": [
         "spanning-tree"
       ]
@@ -449,23 +590,41 @@
     {
       "lessonId": "dijkstra-shortest-path",
       "moduleId": "graphs",
-      "order": 45,
+      "order": 60,
       "prerequisites": [
         "graph-bfs"
       ]
     },
     {
+      "lessonId": "bellman-ford",
+      "moduleId": "graphs",
+      "order": 61,
+      "prerequisites": [
+        "graph-representations",
+        "dijkstra-shortest-path"
+      ]
+    },
+    {
       "lessonId": "floyd-astar",
       "moduleId": "graphs",
-      "order": 46,
+      "order": 62,
       "prerequisites": [
         "dijkstra-shortest-path"
       ]
     },
     {
+      "lessonId": "astar-search",
+      "moduleId": "graphs",
+      "order": 63,
+      "prerequisites": [
+        "dijkstra-shortest-path",
+        "priority-queue"
+      ]
+    },
+    {
       "lessonId": "topological-sort",
       "moduleId": "graphs",
-      "order": 47,
+      "order": 64,
       "prerequisites": [
         "graph-basics",
         "graph-dfs"
@@ -474,7 +633,7 @@
     {
       "lessonId": "aoe-network",
       "moduleId": "graphs",
-      "order": 48,
+      "order": 65,
       "prerequisites": [
         "topological-sort"
       ]
@@ -482,7 +641,7 @@
     {
       "lessonId": "sorting-overview",
       "moduleId": "sorting",
-      "order": 49,
+      "order": 66,
       "prerequisites": [
         "complexity-basics"
       ]
@@ -490,7 +649,7 @@
     {
       "lessonId": "bubble-sort",
       "moduleId": "sorting",
-      "order": 50,
+      "order": 67,
       "prerequisites": [
         "complexity-basics",
         "array-string"
@@ -499,7 +658,7 @@
     {
       "lessonId": "insertion-sort",
       "moduleId": "sorting",
-      "order": 51,
+      "order": 68,
       "prerequisites": [
         "bubble-sort"
       ]
@@ -507,7 +666,7 @@
     {
       "lessonId": "selection-sort",
       "moduleId": "sorting",
-      "order": 52,
+      "order": 69,
       "prerequisites": [
         "insertion-sort"
       ]
@@ -515,7 +674,7 @@
     {
       "lessonId": "shell-sort",
       "moduleId": "sorting",
-      "order": 53,
+      "order": 70,
       "prerequisites": [
         "insertion-sort"
       ]
@@ -523,7 +682,7 @@
     {
       "lessonId": "merge-sort",
       "moduleId": "sorting",
-      "order": 54,
+      "order": 71,
       "prerequisites": [
         "recursion-basics",
         "insertion-sort"
@@ -532,7 +691,7 @@
     {
       "lessonId": "quick-sort",
       "moduleId": "sorting",
-      "order": 55,
+      "order": 72,
       "prerequisites": [
         "recursion-basics",
         "array-string"
@@ -541,16 +700,34 @@
     {
       "lessonId": "heap-sort",
       "moduleId": "sorting",
-      "order": 56,
+      "order": 73,
       "prerequisites": [
         "heap",
         "array-string"
       ]
     },
     {
+      "lessonId": "counting-sort",
+      "moduleId": "sorting",
+      "order": 74,
+      "prerequisites": [
+        "sorting-overview",
+        "prefix-sums"
+      ]
+    },
+    {
+      "lessonId": "bucket-sort",
+      "moduleId": "sorting",
+      "order": 75,
+      "prerequisites": [
+        "sorting-overview",
+        "insertion-sort"
+      ]
+    },
+    {
       "lessonId": "radix-sort",
       "moduleId": "sorting",
-      "order": 57,
+      "order": 76,
       "prerequisites": [
         "queue-basics",
         "array-string"
@@ -559,7 +736,7 @@
     {
       "lessonId": "sorting-comparison",
       "moduleId": "sorting",
-      "order": 58,
+      "order": 77,
       "prerequisites": [
         "sorting-overview",
         "bubble-sort",
@@ -569,13 +746,15 @@
         "merge-sort",
         "quick-sort",
         "heap-sort",
-        "radix-sort"
+        "radix-sort",
+        "counting-sort",
+        "bucket-sort"
       ]
     },
     {
       "lessonId": "external-sort",
       "moduleId": "sorting",
-      "order": 59,
+      "order": 78,
       "prerequisites": [
         "merge-sort"
       ]
@@ -583,7 +762,7 @@
     {
       "lessonId": "sequential-search",
       "moduleId": "searching",
-      "order": 60,
+      "order": 79,
       "prerequisites": [
         "array-string"
       ]
@@ -591,16 +770,24 @@
     {
       "lessonId": "binary-search",
       "moduleId": "searching",
-      "order": 61,
+      "order": 80,
       "prerequisites": [
         "array-string",
         "complexity-basics"
       ]
     },
     {
+      "lessonId": "binary-search-boundaries",
+      "moduleId": "searching",
+      "order": 81,
+      "prerequisites": [
+        "binary-search"
+      ]
+    },
+    {
       "lessonId": "interpolation-search",
       "moduleId": "searching",
-      "order": 62,
+      "order": 82,
       "prerequisites": [
         "binary-search"
       ]
@@ -608,7 +795,7 @@
     {
       "lessonId": "fibonacci-search",
       "moduleId": "searching",
-      "order": 63,
+      "order": 83,
       "prerequisites": [
         "binary-search"
       ]
@@ -616,7 +803,7 @@
     {
       "lessonId": "hash-table-intro",
       "moduleId": "hash-security",
-      "order": 64,
+      "order": 84,
       "prerequisites": [
         "array-string"
       ]
@@ -624,7 +811,7 @@
     {
       "lessonId": "hash-functions",
       "moduleId": "hash-security",
-      "order": 65,
+      "order": 85,
       "prerequisites": [
         "array-string",
         "complexity-basics"
@@ -633,7 +820,7 @@
     {
       "lessonId": "collision-open-addressing",
       "moduleId": "hash-security",
-      "order": 66,
+      "order": 86,
       "prerequisites": [
         "hash-functions"
       ]
@@ -641,7 +828,7 @@
     {
       "lessonId": "collision-chaining",
       "moduleId": "hash-security",
-      "order": 67,
+      "order": 87,
       "prerequisites": [
         "hash-functions",
         "linked-list"
@@ -650,7 +837,7 @@
     {
       "lessonId": "encryption-basics",
       "moduleId": "hash-security",
-      "order": 68,
+      "order": 88,
       "prerequisites": [
         "complexity-basics"
       ]
@@ -658,7 +845,7 @@
     {
       "lessonId": "digital-signatures",
       "moduleId": "hash-security",
-      "order": 69,
+      "order": 89,
       "prerequisites": [
         "encryption-basics"
       ]
@@ -666,7 +853,7 @@
     {
       "lessonId": "enumeration-basics",
       "moduleId": "classic-algorithms",
-      "order": 70,
+      "order": 90,
       "prerequisites": [
         "complexity-basics"
       ]
@@ -674,7 +861,7 @@
     {
       "lessonId": "greedy-basics",
       "moduleId": "classic-algorithms",
-      "order": 71,
+      "order": 91,
       "prerequisites": [
         "complexity-basics"
       ]
@@ -682,15 +869,41 @@
     {
       "lessonId": "dynamic-programming-basics",
       "moduleId": "classic-algorithms",
-      "order": 72,
+      "order": 92,
       "prerequisites": [
         "recursion-basics"
       ]
     },
     {
+      "lessonId": "dp-grid",
+      "moduleId": "classic-algorithms",
+      "order": 93,
+      "prerequisites": [
+        "dynamic-programming-basics",
+        "multidimensional-arrays"
+      ]
+    },
+    {
+      "lessonId": "knapsack-01",
+      "moduleId": "classic-algorithms",
+      "order": 94,
+      "prerequisites": [
+        "dynamic-programming-basics"
+      ]
+    },
+    {
+      "lessonId": "longest-common-subsequence",
+      "moduleId": "classic-algorithms",
+      "order": 95,
+      "prerequisites": [
+        "dynamic-programming-basics",
+        "array-string"
+      ]
+    },
+    {
       "lessonId": "iteration-method",
       "moduleId": "classic-algorithms",
-      "order": 73,
+      "order": 96,
       "prerequisites": [
         "recursion-basics"
       ]

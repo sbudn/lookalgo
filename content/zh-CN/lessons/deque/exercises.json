@@ -70,5 +70,29 @@
     "hint": "栈只碰一端：从哪头进，就从哪头出。",
     "explanation": "右入 + 右出只碰右端，最后进的元素最先离开，正是栈。\n顺带一提，右入 + 左出（或左入 + 右出）只碰两扇对侧的门，先进先出，模拟的是队列——栈和队列都是双向队列的特例。",
     "knowledgePoint": "deque-special-case"
+  },
+  {
+    "exerciseId": "deque-expiration",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "数组 [4,4,1,2] 的长度 2 窗口最大值依次为？",
+    "options": [
+      {
+        "id": "a",
+        "text": "[4,4,4]"
+      },
+      {
+        "id": "b",
+        "text": "[4,4,2]"
+      },
+      {
+        "id": "c",
+        "text": "[4,1,2]"
+      }
+    ],
+    "answer": "b",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "相同值优先保留较新下标；最后一个窗口 [1,2] 的最大值为 2。",
+    "knowledgePoint": "deque-expiration"
   }
 ]

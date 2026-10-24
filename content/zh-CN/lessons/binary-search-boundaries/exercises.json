@@ -1,0 +1,51 @@
+[
+  {
+    "exerciseId": "binary-search-boundaries-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "integer-array",
+    "prompt": "对 [1,2,2,2,4] 查 2，lower_bound 与 upper_bound 分别是多少？",
+    "answer": [
+      1,
+      4
+    ],
+    "hint": "首个 ≥2，首个 >2。",
+    "explanation": "边界为 1 和 4，匹配位置区间为 [1,4)。",
+    "knowledgePoint": "binary-bounds"
+  },
+  {
+    "exerciseId": "binary-search-boundaries-02",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "同一数组中 2 出现多少次？",
+    "answer": 3,
+    "hint": "两个边界相减。",
+    "explanation": "4−1=3，不需要逐项扫描相同值。",
+    "knowledgePoint": "duplicate-count"
+  },
+  {
+    "exerciseId": "binary-search-boundaries-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "二分答案每次判定 O(n)，范围宽度 W，总成本一般是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "O(log n)"
+      },
+      {
+        "id": "b",
+        "text": "O(n log(W+1))"
+      },
+      {
+        "id": "c",
+        "text": "始终 O(1)"
+      }
+    ],
+    "answer": "b",
+    "hint": "循环轮数与每次判定相乘。",
+    "explanation": "答案区间折半需要对数轮，每轮还要扫描数据。",
+    "knowledgePoint": "binary-answer"
+  }
+]

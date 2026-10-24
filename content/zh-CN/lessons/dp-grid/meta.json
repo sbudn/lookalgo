@@ -1,0 +1,17 @@
+{
+  "lessonId": "dp-grid",
+  "locale": "zh-CN",
+  "title": "网格动态规划：路径计数与最小代价",
+  "summary": "从路径问题定义二维状态；处理障碍与不可达状态。",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "从路径问题定义二维状态",
+    "处理障碍与不可达状态",
+    "保存前驱并恢复一条最优路径"
+  ],
+  "codeLanguage": "python",
+  "codeId": "dp-grid",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

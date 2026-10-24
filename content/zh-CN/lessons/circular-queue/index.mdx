@@ -17,12 +17,12 @@
 
 ## 思想讲解
 
-普通数组的麻烦在于它是一条直线：front 与 rear 都只能往右走，出队腾出的格子永远空着。SIZE=5 的数组入满 5 个、出 2 个，再想入队——rear 已经顶到数组末尾，可前面明明空着两格。这就是**假溢出**：空间是有的，位置不对，如图 6-1 左侧的窘境。
+普通数组的麻烦在于它是一条直线：front 与 rear 都只能往右走，出队腾出的格子永远空着。SIZE=5 的数组入满 5 个、出 2 个，再想入队——rear 已经顶到数组末尾，可前面明明空着两格。这就是**假溢出**：空间是有的，位置不对，如图 7-1 左侧的窘境。
 
-取模 `% SIZE` 把直线下标焊接成环：rear 走到 4，再前移一步是 (4 + 1) % 5 = 0，回到开头接着用。数组还是那个数组，逻辑上却首尾相接——出队腾出的格子，等 rear 绕回来接着用，如图 6-1 右侧。
+取模 `% SIZE` 把直线下标焊接成环：rear 走到 4，再前移一步是 (4 + 1) % 5 = 0，回到开头接着用。数组还是那个数组，逻辑上却首尾相接——出队腾出的格子，等 rear 绕回来接着用，如图 7-1 右侧。
 
-<Figure chapter={6} index={1} title="假溢出与取模回绕：同一串操作的两种命运" description="直线数组里 rear 顶到末尾、前面格子空着也用不了；取模让 rear 绕回 0，第 6 个元素写进出队腾出的格子">
-  <svg viewBox="0 0 680 252" role="img" aria-label="直线数组假溢出与环形取模回绕对照">
+<Figure chapter={7} index={1} title="假溢出与取模回绕：同一串操作的两种命运" description="直线数组里 rear 顶到末尾、前面格子空着也用不了；取模让 rear 绕回 0，第 6 个元素写进出队腾出的格子">
+  <svg viewBox="0 0 680 288" role="img" aria-label="直线数组假溢出与环形取模回绕对照">
     <g>
       <text x={18} y={28} fill="var(--danger)" fontSize={13} fontWeight="bold">直线数组：假溢出</text>
       <text x={18} y={46} fill="var(--muted)" fontSize={11}>SIZE = 5，入满 5 个、出 2 个，再入队：</text>
@@ -67,9 +67,9 @@
           </g>
         );
       })}
-      <path d="M 614 62 C 600 20, 412 20, 398 58" fill="none" stroke="var(--accent)" strokeWidth={1.8} strokeDasharray="5 3" />
-      <path d="M 398 68 L 391 57 L 405 58 Z" fill="var(--accent)" />
-      <text x={525} y={34} textAnchor="middle" fill="var(--accent)" fontSize={11} fontWeight="bold">(4 + 1) % 5 = 0：绕回开头</text>
+      <path d="M 638 92 L 654 92 L 654 178 L 350 178 L 350 92 L 366 92" fill="none" stroke="var(--accent)" strokeWidth={1.8} strokeDasharray="5 3" />
+      <path d="M 374 92 L 366 87 L 366 97 Z" fill="var(--accent)" />
+      <text x={510} y={238} textAnchor="middle" fill="var(--accent)" fontSize={11} fontWeight="bold">(4 + 1) % 5 = 0：绕回开头</text>
       <path d="M 526 132 l -5 8 l 10 0 z" fill="var(--brand)" />
       <text x={526} y={158} textAnchor="middle" fill="var(--brand)" fontSize={11} fontWeight="bold">front = 2</text>
       <path d="M 398 132 l -5 8 l 10 0 z" fill="var(--accent)" />
@@ -77,13 +77,13 @@
       <text x={350} y={192} fill="var(--success)" fontSize={11}>6 写进下标 0：出队腾出的格子接着用</text>
       <text x={350} y={214} fill="var(--muted)" fontSize={11}>取模把直线首尾焊成一个环</text>
     </g>
-    <text x={340} y={244} textAnchor="middle" fill="var(--muted)" fontSize={12}>数组没有变，变的是下标的走法：每次前移都做一次 % SIZE</text>
+    <text x={340} y={274} textAnchor="middle" fill="var(--muted)" fontSize={12}>数组没有变，变的是下标的走法：每次前移都做一次 % SIZE</text>
   </svg>
 </Figure>
 
-图 6-2 把本课示例的完整操作序列画成三个时刻：SIZE=4 的数组，入 1、2、3，出 1，再入 4、5。注意时刻③：rear 绕了一圈追上 front，两个游标都停在 1——单看游标，这一刻与空队列长得一模一样。空还是满？这是环形队列最著名的歧义。
+图 7-2 把本课示例的完整操作序列画成三个时刻：SIZE=4 的数组，入 1、2、3，出 1，再入 4、5。注意时刻③：rear 绕了一圈追上 front，两个游标都停在 1——单看游标，这一刻与空队列长得一模一样。空还是满？这是环形队列最著名的歧义。
 
-<Figure chapter={6} index={2} title="SIZE = 4 的完整演示：rear 绕圈追上 front" description="入 1、2、3；出 1、入 4 后 rear 回绕到 0；再入 5 后 rear 与 front 相遇，count = 4 说明是满不是空">
+<Figure chapter={7} index={2} title="SIZE = 4 的完整演示：rear 绕圈追上 front" description="入 1、2、3；出 1、入 4 后 rear 回绕到 0；再入 5 后 rear 与 front 相遇，count = 4 说明是满不是空">
   <svg viewBox="0 0 680 240" role="img" aria-label="环形队列示例运行的三次快照">
     {[
       { title: "① 入 1、2、3", cells: ["1", "2", "3", null], hot: 2, front: 0, rear: 3, count: 3, note: "三个元素排好队，rear 停在空格" },
@@ -143,7 +143,7 @@
 
 ## 对照 Python 代码
 
-`enqueue` 三行：写 rear 格、rear 取模前移、count 加一——静态步骤表第 1 行的直译。`dequeue` 对称，其中 `queue[front] = None` 不是算法需要，只是让打印时空格可见。模块级变量配 global 声明让示例尽量短，工程版本应封装成类。对照运行输出的第三行：`队列内容： [5, 2, 3, 4] front = 1 rear = 1`——rear 追上了 front，而 count = 4 说明这是满不是空，正是图 6-2 的时刻③。C 版本把数组与游标搬进 static 变量，`% SIZE` 与计数逻辑一字不变。
+`enqueue` 三行：写 rear 格、rear 取模前移、count 加一——静态步骤表第 1 行的直译。`dequeue` 对称，其中 `queue[front] = None` 不是算法需要，只是让打印时空格可见。模块级变量配 global 声明让示例尽量短，工程版本应封装成类。对照运行输出的第三行：`队列内容： [5, 2, 3, 4] front = 1 rear = 1`——rear 追上了 front，而 count = 4 说明这是满不是空，正是图 7-2 的时刻③。C 版本把数组与游标搬进 static 变量，`% SIZE` 与计数逻辑一字不变。
 
 <PythonCode codeId="circular-queue" />
 
@@ -157,4 +157,4 @@
 
 ## 回顾与下一步
 
-环形队列用定长数组实现了 O(1) 的先进先出，全部魔法只是一次取模。但它的两扇门分工严格：front 只出、rear 只进。有些场景两端都要能进能出——浏览器历史的候选、滑动窗口的最大值候选——下一课的双端队列把两扇门都开成双向。
+环形队列用定长数组实现了 O(1) 的先进先出，全部魔法只是一次取模。但它的两扇门分工严格：front 只出、rear 只进。有些场景两端都要能进能出——浏览器历史的候选、滑动窗口的最大值候选——接着阅读 [双向队列：两头都能进出](/zh-CN/lessons/deque)。

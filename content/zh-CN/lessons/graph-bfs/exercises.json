@@ -57,5 +57,29 @@
       }
     ],
     "answer": "a"
+  },
+  {
+    "exerciseId": "bfs-parent",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "无权 BFS 应在什么时候首次记录邻居的父节点？",
+    "options": [
+      {
+        "id": "a",
+        "text": "邻居首次入队时"
+      },
+      {
+        "id": "b",
+        "text": "每次遇到邻居时覆盖"
+      },
+      {
+        "id": "c",
+        "text": "遍历结束后猜测"
+      }
+    ],
+    "answer": "a",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "首次发现的距离最短，同时记录父节点就能恢复与距离一致的一条路径。",
+    "knowledgePoint": "bfs-parent"
   }
 ]

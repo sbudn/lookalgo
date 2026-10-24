@@ -1,0 +1,17 @@
+{
+  "lessonId": "two-pointers",
+  "locale": "zh-CN",
+  "title": "双指针：相向、同向与快慢指针",
+  "summary": "按不变式选择两根指针的方向；用同向指针原地去重。",
+  "estimatedMinutes": 28,
+  "objectives": [
+    "按不变式选择两根指针的方向",
+    "用同向指针原地去重",
+    "用快慢指针找中点和判断环"
+  ],
+  "codeLanguage": "python",
+  "codeId": "two-pointers",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

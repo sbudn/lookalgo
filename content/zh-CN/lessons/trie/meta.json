@@ -1,0 +1,17 @@
+{
+  "lessonId": "trie",
+  "locale": "zh-CN",
+  "title": "Trie：字符串键与前缀检索",
+  "summary": "共享多个字符串的公共前缀；区分完整词标记与前缀可达。",
+  "estimatedMinutes": 26,
+  "objectives": [
+    "共享多个字符串的公共前缀",
+    "区分完整词标记与前缀可达",
+    "按字符串长度分析查询与存储"
+  ],
+  "codeLanguage": "python",
+  "codeId": "trie",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

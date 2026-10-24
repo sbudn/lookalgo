@@ -1,0 +1,48 @@
+[
+  {
+    "exerciseId": "knapsack-01-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "重量 [2,3,4]、价值 [4,5,7]、容量 5，最大价值是多少？",
+    "answer": 9,
+    "hint": "比较前两件与第三件。",
+    "explanation": "前两件总重量 5、价值 9，比单件 7 更好。",
+    "knowledgePoint": "knapsack-choice"
+  },
+  {
+    "exerciseId": "knapsack-01-02",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "只有一件重量 2、价值 3，容量 4，0/1 背包最优值是多少？",
+    "answer": 3,
+    "hint": "每件最多一次。",
+    "explanation": "不能重复拿同一件，所以值为 3，而不是 6。",
+    "knowledgePoint": "single-use"
+  },
+  {
+    "exerciseId": "knapsack-01-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "一维优化容量倒序的原因是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "倒序能减少物品数量"
+      },
+      {
+        "id": "b",
+        "text": "确保读取前一物品阶段的状态"
+      },
+      {
+        "id": "c",
+        "text": "容量必须已经排序"
+      }
+    ],
+    "answer": "b",
+    "hint": "dp[c−w] 是否已在本轮被改？",
+    "explanation": "倒序使较小容量尚未更新，保留“每件一次”的阶段依赖。",
+    "knowledgePoint": "reverse-capacity"
+  }
+]

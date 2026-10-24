@@ -82,5 +82,29 @@
     "hint": "既要 O(n log n),又要稳定。",
     "explanation": "快排、堆排、选择都不稳定;归并排序稳定且最坏也是 O(n log n),内存充足时 O(n) 辅助空间可以接受。",
     "knowledgePoint": "selection-criteria"
+  },
+  {
+    "exerciseId": "sorting-counting-range",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "n 很小但整数键范围 K 极大时，计数排序的主要问题是什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "必须比较每对元素"
+      },
+      {
+        "id": "b",
+        "text": "O(K) 计数空间与初始化不合算"
+      },
+      {
+        "id": "c",
+        "text": "无法处理重复键"
+      }
+    ],
+    "answer": "b",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "计数排序依赖键范围，不能只看 n 就称作线性且省空间。",
+    "knowledgePoint": "sorting-counting-range"
   }
 ]

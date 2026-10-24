@@ -6,11 +6,12 @@
   "estimatedMinutes": 12,
   "objectives": [
     "说出数字签名的验证流程",
-    "解释摘要与防篡改的关系"
+    "解释摘要与防篡改的关系",
+    "区分摘要、消息认证码和签名，说明可信公钥的作用"
   ],
   "codeLanguage": "python",
   "codeId": "digital-signatures",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

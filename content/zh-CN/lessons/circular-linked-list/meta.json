@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "建立环形链表并从任意节点出发遍历",
-    "在环上完成插入与删除"
+    "在环上完成插入与删除",
+    "用两个尾指针串接互不相交的环形链表"
   ],
   "codeLanguage": "python",
   "codeId": "circular-linked-list",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

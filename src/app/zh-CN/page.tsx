@@ -6,10 +6,12 @@ import { courseStats, curriculum, lessons } from '@/generated/content';
 const topics = [
   { id: 'arrays-strings', title: '数组与字符串', description: '从一个下标，找到数据的位置。', lesson: 'array-string' },
   { id: 'linked-lists', title: '链表', description: '沿着连接，理解节点之间的关系。', lesson: 'linked-list' },
+  { id: 'sequence-techniques', title: '序列处理技巧', description: '移动边界，积累区间里的答案。', lesson: 'two-pointers' },
   { id: 'trees', title: '树结构', description: '从根出发，看见数据的层次。', lesson: 'tree-basics' },
   { id: 'graphs', title: '图与遍历', description: '把复杂关系，变成节点和边。', lesson: 'graph-basics' },
   { id: 'sorting', title: '排序算法', description: '观察一次交换，直到井然有序。', lesson: 'bubble-sort' },
   { id: 'searching', title: '查找算法', description: '缩小范围，让答案慢慢浮现。', lesson: 'binary-search' },
+  { id: 'string-matching', title: '字符串匹配', description: '利用已知前缀，跳过重复比较。', lesson: 'string-matching-basics' },
 ];
 
 export default function ChineseHomePage() {

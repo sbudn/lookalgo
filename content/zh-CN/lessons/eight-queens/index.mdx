@@ -21,10 +21,10 @@ safe 的检查清单：对每个已放皇后 (r, c)，`c == col` 是同列，`|r
 
 **逐行放置是第一个降维**。n 个皇后随意摆在 n×n 棋盘上的组合空间大得吓人，但"每行恰好一个"是安全摆法的天然性质——同行冲突一条都没有的摆法，必然每行一个。于是二维布局问题被压成一维序列：每行只需决定列号，解就是长度为 n 的数组。
 
-**剪枝是第二个降维**。摆完再检查，n=4 有 4⁴ = 256 种摆法；逐行检查，错一个就整行放弃——第 0 行放 col 0 的整棵子树里，第 2 行就无列可放，256 种摆法中成百上千的组合从未被碰过。图 7-2 的搜索树显示：4 皇后的全部搜索只探了十几个节点。
+**剪枝是第二个降维**。摆完再检查，n=4 有 4⁴ = 256 种摆法；逐行检查，错一个就整行放弃——第 0 行放 col 0 的整棵子树里，第 2 行就无列可放，256 种摆法中成百上千的组合从未被碰过。图 8-2 的搜索树显示：4 皇后的全部搜索只探了十几个节点。
 
-<Figure chapter={7} index={1} title="第一个解 [1, 3, 0, 2]：逐行落位与安全检查" description="左：棋盘上 4 个皇后互不同列、不同行、不同对角线；右：每行落位时的候选淘汰过程">
-  <svg viewBox="0 0 680 252" role="img" aria-label="四皇后第一个解的棋盘与落位过程">
+<Figure chapter={8} index={1} title="第一个解 [1, 3, 0, 2]：逐行落位与安全检查" description="左：棋盘上 4 个皇后互不同列、不同行、不同对角线；右：每行落位时的候选淘汰过程">
+  <svg viewBox="0 0 680 320" role="img" aria-label="四皇后第一个解的棋盘与落位过程">
     <g>
       <text x={18} y={26} fill="var(--brand)" fontSize={13} fontWeight="bold">棋盘（行 0 在上）</text>
       {[0, 1, 2, 3].map((r) =>
@@ -52,31 +52,31 @@ safe 的检查清单：对每个已放皇后 (r, c)，`c == col` 是同列，`|r
         { row: 2, col: 0, note: "col 1 同列 ✗、col 2 对角 ✗、col 3 同列 ✗" },
         { row: 3, col: 2, note: "col 0 同列 ✗、col 1 同列 ✗，col 2 全过 ✓" },
       ].map((step, idx) => {
-        const y = 48 + idx * 44;
+        const y = 48 + idx * 58;
         const hot = idx === 3;
         return (
           <g key={idx}>
-            <rect x={330} y={y} width={310} height={36} rx={8}
+            <rect x={330} y={y} width={326} height={48} rx={8}
               fill={hot ? "var(--accent-soft)" : "var(--surface)"}
               stroke={hot ? "var(--accent)" : "var(--line)"} strokeWidth={hot ? 1.8 : 1.2} />
-            <text x={344} y={y + 23} fill="var(--ink)" fontSize={12} fontWeight={hot ? "bold" : "normal"}>
+            <text x={344} y={y + 18} fill="var(--ink)" fontSize={12} fontWeight={hot ? "bold" : "normal"}>
               行 {step.row} → 列 {step.col}
             </text>
-            <text x={448} y={y + 23} fill="var(--muted)" fontSize={10.5}>{step.note}</text>
+            <text x={344} y={y + 37} fill="var(--muted)" fontSize={10.5}>{step.note}</text>
           </g>
         );
       })}
-      <text x={330} y={236} fill="var(--muted)" fontSize={11}>镜像列号 3 − c 把它变成另一个解 [2, 0, 3, 1]</text>
+      <text x={330} y={304} fill="var(--muted)" fontSize={11}>镜像列号 3 − c 把它变成另一个解 [2, 0, 3, 1]</text>
     </g>
   </svg>
 </Figure>
 
-safe 的两个检查覆盖了全部攻击方式：同行不用查（每行只放一个），同列查 `c == col`，对角线查行差列差是否相等。图 7-1 右侧是第一个解每行的淘汰记录——注意行 1 的三个候选死了两个，行 2 的 col 0 一击即中：剪枝的效果就是把"试错"压缩到候选层面，而不是摆完再推翻。
+safe 的两个检查覆盖了全部攻击方式：同行不用查（每行只放一个），同列查 `c == col`，对角线查行差列差是否相等。图 8-1 右侧是第一个解每行的淘汰记录——注意行 1 的三个候选死了两个，行 2 的 col 0 一击即中：剪枝的效果就是把"试错"压缩到候选层面，而不是摆完再推翻。
 
-图 7-2 是整棵搜索树的骨架：第 0 行的四个候选里，col 0 与 col 3 的子树在第 2 行就被剪得寸草不生，col 1 展开出第一条完整路径，col 2 则按左右镜像给出另一个解。**搜索树比 4⁴ 小得多**——这就是剪枝的战果。
+图 8-2 是整棵搜索树的骨架：第 0 行的四个候选里，col 0 与 col 3 的子树在第 2 行就被剪得寸草不生，col 1 展开出第一条完整路径，col 2 则按左右镜像给出另一个解。**搜索树比 4⁴ 小得多**——这就是剪枝的战果。
 
-<Figure chapter={7} index={2} title="4 皇后搜索树：两个候选当场判死，两个分支各得一解" description="col 0 与 col 3 的子树在第 2 行无列可放；col 1 展开出 [1,3,0,2]；col 2 按镜像给出 [2,0,3,1]">
-  <svg viewBox="0 0 680 268" role="img" aria-label="四皇后回溯搜索树">
+<Figure chapter={8} index={2} title="4 皇后搜索树：两个候选当场判死，两个分支各得一解" description="col 0 与 col 3 的子树在第 2 行无列可放；col 1 展开出 [1,3,0,2]；col 2 按镜像给出 [2,0,3,1]">
+  <svg viewBox="0 0 680 292" role="img" aria-label="四皇后回溯搜索树">
     <g>
       <rect x={270} y={22} width={140} height={30} rx={15} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.6} />
       <text x={340} y={42} textAnchor="middle" fill="var(--ink)" fontSize={12.5}>放置第 0 行</text>
@@ -117,12 +117,12 @@ safe 的两个检查覆盖了全部攻击方式：同行不用查（每行只放
           <text x={node.x} y={182} textAnchor="middle" fill="var(--ink)" fontSize={11.5} fontWeight={node.hot ? "bold" : "normal"}>{node.label}</text>
         </g>
       ))}
-      <line x1={430} y1={118} x2={560} y2={162} stroke="var(--brand)" strokeWidth={1.5} strokeDasharray="5 3" opacity={0.7} />
-      <rect x={498} y={162} width={124} height={30} rx={15} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.5} strokeDasharray="5 3" />
-      <text x={560} y={182} textAnchor="middle" fill="var(--muted)" fontSize={11.5}>镜像解 [2, 0, 3, 1]</text>
+      <line x1={430} y1={118} x2={560} y2={208} stroke="var(--brand)" strokeWidth={1.5} strokeDasharray="5 3" opacity={0.7} />
+      <rect x={498} y={208} width={124} height={30} rx={15} fill="var(--surface)" stroke="var(--brand)" strokeWidth={1.5} strokeDasharray="5 3" />
+      <text x={560} y={228} textAnchor="middle" fill="var(--muted)" fontSize={11.5}>镜像解 [2, 0, 3, 1]</text>
       <text x={110} y={140} textAnchor="middle" fill="var(--danger)" fontSize={10.5}>行 2 无处可放</text>
       <text x={570} y={140} textAnchor="middle" fill="var(--danger)" fontSize={10.5}>行 2 无处可放</text>
-      <text x={340} y={248} textAnchor="middle" fill="var(--muted)" fontSize={11}>实线：存活分支；虚线框：剪断的子树——256 种理论摆法只探了十几个节点</text>
+      <text x={340} y={276} textAnchor="middle" fill="var(--muted)" fontSize={11}>实线：存活分支；虚线框：剪断的子树——256 种理论摆法只探了十几个节点</text>
     </g>
   </svg>
 </Figure>
@@ -135,7 +135,9 @@ safe 的正确性由攻击方式的穷举保证：两个皇后要么同行、要
 
 ## 时间与空间
 
-上界是逐行独立选列的乘积 O(nⁿ)，更强的估计是 O(n!)（每行选列后列池收缩）；剪枝把常数砍得极小——8 皇后的 92 个解全部找完只需检查约两千个节点，远小于 8! = 40320。空间是递归深度 O(n) 加 queens 数组 O(n)，温和得与解的个数无关。
+不能只数候选排列而忽略检查成本。本课每个递归状态都尝试 n 列，`safe` 最多扫描 n 个已放皇后；不同列的合法前缀数可用 O(n!) 作上界，因此 O(n²·n!) 是包含当前实现检查成本的宽松时间上界。用集合记录已占列和两类对角线，可减少单次冲突检查的成本，但搜索仍可能很大。
+
+递归栈和当前 `queens` 都为 O(n) 辅助空间。本课把每个解复制进 `solutions`，若有 S 个解，另需 Θ(Sn) 输出空间；总额外空间为 O(n+Sn)。只统计解的数量、不保留每份解时，才可以只占 O(n) 工作存储。
 
 ## 边界情况
 
@@ -143,11 +145,11 @@ n = 1 恰好一解；n = 2、n = 3 无解——搜索树被剪得一根完整路
 
 ## 对照 Python 代码
 
-`safe` 用 enumerate 扫已放皇后，`abs(r - row) == abs(c - col)` 一行同时覆盖主对角线与副对角线——差值取绝对值后，两条方向的斜线不再需要分别判断。`place` 的骨架与迷宫的 escape 同构：出口条件是"放满"，循环体是"检查-放置-递归-撤销"。对照输出：2 个解、第一个 [1, 3, 0, 2]，与图 7-1 的落位序列一致。C 版本用 queens[row] = col 代替 append/pop——数组下标即行号，覆盖即撤销。
+`safe` 用 enumerate 扫已放皇后，`abs(r - row) == abs(c - col)` 一行同时覆盖主对角线与副对角线——差值取绝对值后，两条方向的斜线不再需要分别判断。`place` 的骨架与迷宫的 escape 同构：出口条件是"放满"，循环体是"检查-放置-递归-撤销"。对照输出：2 个解、第一个 [1, 3, 0, 2]，与图 8-1 的落位序列一致。C 版本用 queens[row] = col 代替 append/pop——数组下标即行号，覆盖即撤销。
 
 <PythonCode codeId="eight-queens" />
 
-对照运行输出：4 皇后解的个数 2，第一个解 [1, 3, 0, 2]。在图 7-2 的树上把这条路径走一遍，再对照右面板的落位记录——哪个候选在哪一行被剪掉，要能指出来。
+对照运行输出：4 皇后解的个数 2，第一个解 [1, 3, 0, 2]。在图 8-2 的树上把这条路径走一遍，再对照右面板的落位记录——哪个候选在哪一行被剪掉，要能指出来。
 
 ## 检查一下理解
 

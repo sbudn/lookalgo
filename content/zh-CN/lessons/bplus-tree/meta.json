@@ -1,0 +1,17 @@
+{
+  "lessonId": "bplus-tree",
+  "locale": "zh-CN",
+  "title": "B+ 树：叶子链、分隔键与范围查询",
+  "summary": "区分内部路由键与叶子记录；处理叶分裂与内部分裂的不同规则。",
+  "estimatedMinutes": 34,
+  "objectives": [
+    "区分内部路由键与叶子记录",
+    "处理叶分裂与内部分裂的不同规则",
+    "沿叶子链输出半开范围内的记录"
+  ],
+  "codeLanguage": "python",
+  "codeId": "bplus-tree",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

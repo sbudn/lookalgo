@@ -1,0 +1,17 @@
+{
+  "lessonId": "algorithm-correctness",
+  "locale": "zh-CN",
+  "title": "算法正确性：不变式、归纳与反例",
+  "summary": "用初始化、保持、终止说明循环正确性；用规模归纳解释递归。",
+  "estimatedMinutes": 26,
+  "objectives": [
+    "用初始化、保持、终止说明循环正确性",
+    "用规模归纳解释递归",
+    "区分反例、测试通过与一般证明"
+  ],
+  "codeLanguage": "python",
+  "codeId": "algorithm-correctness",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

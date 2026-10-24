@@ -27,6 +27,25 @@ def bfs(graph, start):
     return order
 
 
+def shortest_path(graph, start, goal):
+    if start not in graph or goal not in graph:
+        return []
+    queue, parent = deque([start]), {start: None}
+    while queue:
+        node = queue.popleft()
+        if node == goal:
+            path = []
+            while node is not None:
+                path.append(node)
+                node = parent[node]
+            return list(reversed(path))
+        for neighbor in graph[node]:
+            if neighbor not in parent:
+                parent[neighbor] = node
+                queue.append(neighbor)
+    return []
+
+
 graph = {"A": ["B", "C"], "B": ["A", "D"], "C": ["A", "D"], "D": ["B", "C"], "E": []}
 print(bfs_with_distances(graph, "A"))
 assert bfs_with_distances(graph, "A") == (["A", "B", "C", "D"], {"A": 0, "B": 1, "C": 1, "D": 2})
@@ -35,3 +54,6 @@ assert bfs_with_distances(graph, "X") == ([], {})
 assert bfs_with_distances({}, "A") == ([], {})
 assert bfs({"A": ["B"], "B": ["A"]}, "A") == ["A", "B"]
 assert graph == {"A": ["B", "C"], "B": ["A", "D"], "C": ["A", "D"], "D": ["B", "C"], "E": []}
+assert shortest_path(graph, "A", "D") == ["A", "B", "D"]
+assert shortest_path(graph, "A", "E") == []
+assert shortest_path(graph, "E", "E") == ["E"]

@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "data-structure-basics-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "要求保留三条记录的先后顺序和重复项，应先选择哪种逻辑接口？",
+    "options": [
+      {
+        "id": "a",
+        "text": "集合"
+      },
+      {
+        "id": "b",
+        "text": "线性序列"
+      },
+      {
+        "id": "c",
+        "text": "只保存一个最大值"
+      }
+    ],
+    "answer": "b",
+    "hint": "输入 A、B、A 是否都要保留？",
+    "explanation": "序列保留位置和重复，集合会合并相同成员。",
+    "knowledgePoint": "sequence-contract"
+  },
+  {
+    "exerciseId": "data-structure-basics-02",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "依次把键 A、B、A 放入集合，最终有几个不同成员？",
+    "answer": 2,
+    "hint": "重复加入不新增成员。",
+    "explanation": "最终成员为 A 和 B，共 2 个。",
+    "knowledgePoint": "set-membership"
+  },
+  {
+    "exerciseId": "data-structure-basics-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "关于 ADT，哪项正确？",
+    "options": [
+      {
+        "id": "a",
+        "text": "ADT 只能用链表实现"
+      },
+      {
+        "id": "b",
+        "text": "ADT 定义操作契约，实现可以替换"
+      },
+      {
+        "id": "c",
+        "text": "ADT 就是 Python 列表的内部布局"
+      }
+    ],
+    "answer": "b",
+    "hint": "区分允许做什么和怎样存储。",
+    "explanation": "栈、队列、映射等接口可以有数组、链表、树等不同实现，各自有不同成本。",
+    "knowledgePoint": "adt-implementation"
+  }
+]

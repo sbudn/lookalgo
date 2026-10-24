@@ -21,21 +21,21 @@
 
 枚举法(又称暴力法、穷举法)是所有算法思想的**地基**:它不做任何巧妙推理,只是"把所有可能都试一遍,对的留下"。它的价值在于**可靠**——只要范围圈全了、验证写对了,答案一定正确,不会有漏解。很多难题的第一版解法都是枚举,再在此基础上优化。
 
-用枚举解题的关键是回答两个问题:**候选范围有多大**,以及**怎么验证一个候选**。图 13-1 用试除法判断一个数是不是质数:`n=29` 时,只要试 2、3、4、5(因为 6² = 36 > 29),没有因子就断定是质数。这里的优化点在于——**不用试到 n−1,试到 √n 就够**:如果 `n` 有一个大于 √n 的因子,那必然还有一个小于 √n 的配对因子,早就被发现了。
+用枚举解题的关键是回答两个问题:**候选范围有多大**,以及**怎么验证一个候选**。图 15-1 用试除法判断一个数是不是质数:`n=29` 时,只要试 2、3、4、5(因为 6² = 36 > 29),没有因子就断定是质数。这里的优化点在于——**不用试到 n−1,试到 √n 就够**:如果 `n` 有一个大于 √n 的因子,那必然还有一个小于 √n 的配对因子,早就被发现了。
 
-<Figure chapter={13} index={1} title="试除法判断质数:试到 √n 就够" description="判断 29 是否质数：依次用 2、3、4、5 去除（因为 6²=36>29，超过 √29≈5.4 就不必再试），都没有因子，故 29 是质数——只需 4 次验证而非 27 次">
+<Figure chapter={15} index={1} title="试除法判断质数:试到 √n 就够" description="判断 29 是否质数：依次用 2、3、4、5 去除（因为 6²=36>29，超过 √29≈5.4 就不必再试），都没有因子，故 29 是质数——只需 4 次验证而非 27 次">
   <svg viewBox="0 0 680 232" role="img" aria-label="试除法判断质数">
     <text x={24} y={24} fill="var(--brand)" fontSize={13} fontWeight="bold">用试除法判断 29 是否为质数</text>
     {[2, 3, 4, 5].map((d, j) => (
       <g key={j}>
-        <rect x={40 + j * 118} y={44} width={100} height={54} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.2} />
-        <text x={90 + j * 118} y={68} textAnchor="middle" fill="var(--ink)" fontSize={12}>29 ÷ {d}</text>
-        <text x={90 + j * 118} y={88} textAnchor="middle" fill="var(--success)" fontSize={11}>余 {29 % d} ≠ 0</text>
+        <rect x={40 + j * 124} y={44} width={100} height={54} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.2} />
+        <text x={90 + j * 124} y={68} textAnchor="middle" fill="var(--ink)" fontSize={12}>29 ÷ {d}</text>
+        <text x={90 + j * 124} y={88} textAnchor="middle" fill="var(--success)" fontSize={11}>余 {29 % d} ≠ 0</text>
       </g>
     ))}
-    <rect x={40 + 5 * 118} y={44} width={100} height={54} rx={8} fill="var(--surface-muted)" stroke="var(--line)" strokeWidth={1} strokeDasharray="4 3" />
-    <text x={90 + 5 * 118} y={68} textAnchor="middle" fill="var(--muted)" fontSize={12}>试 6？</text>
-    <text x={90 + 5 * 118} y={88} textAnchor="middle" fill="var(--muted)" fontSize={10}>6²=36 &gt; 29</text>
+    <rect x={40 + 4 * 124} y={44} width={100} height={54} rx={8} fill="var(--surface-muted)" stroke="var(--line)" strokeWidth={1} strokeDasharray="4 3" />
+    <text x={90 + 4 * 124} y={68} textAnchor="middle" fill="var(--muted)" fontSize={12}>试 6？</text>
+    <text x={90 + 4 * 124} y={88} textAnchor="middle" fill="var(--muted)" fontSize={10}>6²=36 &gt; 29</text>
     <text x={24} y={126} fill="var(--muted)" fontSize={10.5}>平方超过 29 ⇒ 停止：若还有因子，必有一个 ≤ √29 ≈ 5.4，早已试过</text>
     <rect x={40} y={150} width={600} height={46} rx={9} fill="var(--success)" stroke="var(--success)" strokeWidth={1.3} />
     <text x={340} y={178} textAnchor="middle" fill="#fff" fontSize={12}>没有任何整除 ⇒ 29 是质数（只验证 4 次，而非 27 次）</text>
@@ -45,9 +45,9 @@
 
 **枚举的代价是"规模爆炸"**。如果候选范围有 `m` 个、每个候选验证要 `k` 步,总工作量就是 `m × k`。范围一大就慢。所以用枚举时总要想:**能不能缩小范围**?比如判断质数从"试到 n−1"缩到"试到 √n",工作量从 O(n) 降到 O(√n);再比如枚举组合时用"按字典序生成"避免重复,都是常见的剪枝手段。
 
-图 13-2 把"全范围枚举"和"缩范围枚举"放在一起对比:同一个 29,朴素做法要试 27 个数,优化后只试 4 个。这就是枚举法优化的一般套路——**在不漏解的前提下,把明显不可能的候选提前排除**。
+图 15-2 把"全范围枚举"和"缩范围枚举"放在一起对比:同一个 29,朴素做法要试 27 个数,优化后只试 4 个。这就是枚举法优化的一般套路——**在不漏解的前提下,把明显不可能的候选提前排除**。
 
-<Figure chapter={13} index={2} title="枚举范围决定代价" description="同一个「判断 29 是质数」：朴素枚举试 2~28 共 27 个数；缩到 √n 只需试 2~5 共 4 个数——范围压到根号，工作量随之下降一个量级">
+<Figure chapter={15} index={2} title="枚举范围决定代价" description="同一个「判断 29 是质数」：朴素枚举试 2~28 共 27 个数；缩到 √n 只需试 2~5 共 4 个数——范围压到根号，工作量随之下降一个量级">
   <svg viewBox="0 0 680 226" role="img" aria-label="枚举范围对比">
     <g>
       <text x={24} y={22} fill="var(--danger)" fontSize={12} fontWeight="bold">朴素枚举：试 2 ~ 28</text>
@@ -100,4 +100,4 @@
 
 ## 回顾与下一步
 
-枚举法是最朴素也最可靠的思想:**圈定范围,逐项验证**。它的力量在于正确性容易保证,弱点在于范围大时代价高。优化的方向有二:缩小范围(如试除到 √n),或换更强的策略。下一课就进入第二种:**贪心法**——它不试遍所有可能,而是每一步都选眼前最好的,用"局部最优"直接逼近全局最优。什么时候这种偷懒是安全的?这正是贪心的核心问题。
+枚举法是最朴素也最可靠的思想:**圈定范围,逐项验证**。它的力量在于正确性容易保证,弱点在于范围大时代价高。优化的方向有二:缩小范围(如试除到 √n),或换更强的策略。接着阅读 [贪心法：每步局部最优](/zh-CN/lessons/greedy-basics)。什么时候这种偷懒是安全的?这正是贪心的核心问题。

@@ -1,8 +1,8 @@
 {
   "lessonId": "sorting-comparison",
   "locale": "zh-CN",
-  "title": "八种排序横向对比：复杂度、稳定性与适用场景",
-  "summary": "冒泡、选择、插入、希尔、归并、快排、堆排、基数：一张表看清复杂度、稳定性与适用场景。",
+  "title": "十种排序横向对比：复杂度、稳定性与适用场景",
+  "summary": "比较十种内部排序的输入条件、时间、空间与稳定性，选择适合具体数据的方案。",
   "estimatedMinutes": 15,
   "objectives": [
     "比较八种排序的时间复杂度与稳定性",
@@ -12,5 +12,5 @@
   "codeId": "sorting-comparison",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

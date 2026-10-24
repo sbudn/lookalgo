@@ -21,9 +21,9 @@ escape(row, col) 的完整决策过程：
 
 递归调用栈在这里身兼两职：它是穷举的调度器（每个岔口一层调用），也是路径的记录器——`path.append` 与 `path.pop` 恰好和函数的进入与退出同步，**栈有多深，路径就有多长**。成功时路径留在栈里被逐层上抛，失败时路径被逐层清空，不需要任何额外的簿记。
 
-图 7-1 把本例的完整决策画出来：左侧迷宫里先向下试 (1, 0)——墙，立刻折返；再向右进 (0, 1)。右侧决策树是同一过程的树形视图：每个节点是一次 escape 调用，每个分支是一次方向尝试，✗ 分支当场剪断，✓ 分支继续向下。找到出口后 True 沿树回传，沿途的路径格子就是答案。
+图 8-1 把本例的完整决策画出来：左侧迷宫里先向下试 (1, 0)——墙，立刻折返；再向右进 (0, 1)。右侧决策树是同一过程的树形视图：每个节点是一次 escape 调用，每个分支是一次方向尝试，✗ 分支当场剪断，✓ 分支继续向下。找到出口后 True 沿树回传，沿途的路径格子就是答案。
 
-<Figure chapter={7} index={1} title="迷宫探索与决策树：走不通就折返" description="左侧迷宫：先试下 (1,0) 撞墙折返，再向右；右侧决策树：✗ 分支当场剪断，✓ 分支继续，出口处 True 逐层回传">
+<Figure chapter={8} index={1} title="迷宫探索与决策树：走不通就折返" description="左侧迷宫：先试下 (1,0) 撞墙折返，再向右；右侧决策树：✗ 分支当场剪断，✓ 分支继续，出口处 True 逐层回传">
   <svg viewBox="0 0 680 270" role="img" aria-label="迷宫探索过程与递归决策树">
     <g>
       <text x={18} y={26} fill="var(--brand)" fontSize={13} fontWeight="bold">迷宫（1 通 0 墙）</text>
@@ -73,9 +73,9 @@ escape(row, col) 的完整决策过程：
         const p = links[idx];
         return (
           <g key={idx}>
-            <line x1={node.x} y1={node.y - 10} x2={p ? p.x : 0} y2={p ? p.y + 10 : 0}
+            {p ? <line x1={node.x} y1={node.y - 10} x2={p.x} y2={p.y + 10}
               stroke={node.ok ? "var(--brand)" : "var(--danger)"} strokeWidth={1.4}
-              strokeDasharray={node.ok ? undefined : "4 3"} opacity={0.7} />
+              strokeDasharray={node.ok ? undefined : "4 3"} opacity={0.7} /> : null}
             <rect x={node.x - 56} y={node.y - 12} width={112} height={24} rx={12}
               fill={node.hot ? "var(--accent-soft)" : node.ok ? "var(--surface)" : "var(--surface-muted)"}
               stroke={node.hot ? "var(--accent)" : node.ok ? "var(--brand)" : "var(--danger)"} strokeWidth={node.hot ? 2 : 1.4}
@@ -91,9 +91,9 @@ escape(row, col) 的完整决策过程：
   </svg>
 </Figure>
 
-标记（置 2）与恢复现场（置回 1）是回溯的纪律核心，但值得注意的是：**本课示例其实用不到它**。只允许向下或向右时，每走一步 row + col 恰好加一，路径严格单调，同一个格子不可能被第二次进入——没有圈可兜。图 7-2 对比了两种规则：两方向天然无环；可一旦放开四个方向，(0,0)→(0,1)→(1,1)→(1,0)→(0,0) 的圈立刻出现，没有标记的递归会无限兜下去。示例里的标记是提前养成的通用防御：现在多余，四方向迷宫里它就是生命线。
+标记（置 2）与恢复现场（置回 1）是回溯的纪律核心，但值得注意的是：**本课示例其实用不到它**。只允许向下或向右时，每走一步 row + col 恰好加一，路径严格单调，同一个格子不可能被第二次进入——没有圈可兜。图 8-2 对比了两种规则：两方向天然无环；可一旦放开四个方向，(0,0)→(0,1)→(1,1)→(1,0)→(0,0) 的圈立刻出现，没有标记的递归会无限兜下去。示例里的标记是提前养成的通用防御：现在多余，四方向迷宫里它就是生命线。
 
-<Figure chapter={7} index={2} title="什么时候需要标记：两方向无环，四方向兜圈" description="下/右两方向路径 row+col 单调递增、天然不重复；四方向立即出现环路，必须用标记挡住">
+<Figure chapter={8} index={2} title="什么时候需要标记：两方向无环，四方向兜圈" description="下/右两方向路径 row+col 单调递增、天然不重复；四方向立即出现环路，必须用标记挡住">
   <svg viewBox="0 0 680 220" role="img" aria-label="方向规则与环路的对比">
     <g>
       <text x={18} y={26} fill="var(--success)" fontSize={13} fontWeight="bold">只许下、右：天然无环</text>
@@ -110,10 +110,10 @@ escape(row, col) 的完整决策过程：
       <text x={96} y={70} textAnchor="middle" fill="var(--muted)" fontSize={14} fontWeight="bold">1</text>
       <text x={46} y={120} textAnchor="middle" fill="var(--muted)" fontSize={14} fontWeight="bold">1</text>
       <text x={96} y={120} textAnchor="middle" fill="var(--muted)" fontSize={14} fontWeight="bold">2</text>
-      <path d="M 76 66 L 88 66" stroke="var(--success)" strokeWidth={2} />
-      <path d="M 92 66 l -6 -3 l 0 6 z" fill="var(--success)" />
-      <path d="M 46 82 L 46 108" stroke="var(--success)" strokeWidth={2} />
-      <path d="M 46 112 l -3 -6 l 6 0 z" fill="var(--success)" />
+      <path d="M 68 66 L 74 66" stroke="var(--success)" strokeWidth={2} />
+      <path d="M 74 66 l -5 -3 l 0 6 z" fill="var(--success)" />
+      <path d="M 46 88 L 46 94" stroke="var(--success)" strokeWidth={2} />
+      <path d="M 46 94 l -3 -5 l 6 0 z" fill="var(--success)" />
       <text x={18} y={158} fill="var(--muted)" fontSize={11}>格子标注 row + col：每步 +1</text>
       <text x={18} y={176} fill="var(--success)" fontSize={11}>严格单调 ⇒ 同一格不会二次进入</text>
       <text x={18} y={194} fill="var(--muted)" fontSize={11}>标记在本课示例中是"备用防御"</text>
@@ -150,7 +150,9 @@ escape(row, col) 的完整决策过程：
 
 ## 时间与空间
 
-本例的两方向迷宫里，每个格子至多被有效进入一次，总工作 O(行 × 列)——标记与路径操作都是每格常数次。放开四方向后，理论上界飙升到指数级（每格四种选择），标记把"同一递归路径内的重复"剪掉，实际工作正比于"存活路径数 × 路径长"。空间是递归深度加路径长度：最长不超过行 × 列。
+本例失败回退时会把访问标记恢复，因此同一格子可能经由不同路径被重复进入，不能直接套用“每格一次”的 O(rc) 时间。设 r 行 c 列，只能向右、向下时，单条路径长度为 O(r+c)，搜索树最多二分，时间可用 O(2^(r+c)) 作宽松上界；存在大量分支、终点不可达的输入时，回退重试仍可能导致指数增长。递归栈与当前路径的辅助空间为 O(r+c)。
+
+若允许四方向且回退后取消标记，仍是在枚举不同的简单路径，最坏时间也可能指数增长，当前路径与栈最多 O(rc)。如果目标仅是判断“能否到达”，可像图 DFS 那样永久保留访问标记，每格只展开一次，才得到 O(rc) 时间、O(rc) 辅助空间。是否撤销标记，取决于搜索的是不同路径还是可达性，不能混用结论。
 
 ## 边界情况
 
@@ -158,7 +160,7 @@ escape(row, col) 的完整决策过程：
 
 ## 对照 Python 代码
 
-`escape` 是步骤表的直译：开头两道闸门对应步骤 1，`path.append` 与出口判断是步骤 2、3，`maze[row][col] = 2` 是步骤 4——注释里"避免兜圈"正是图 7-2 右侧的场景。循环体对两个方向各试一次，`if escape(...): return True` 是成功短路的写法。收尾三行（恢复、弹出、False）是回溯的签名动作。对照输出：路径 [(0, 0), (0, 1), (1, 1), (2, 1), (2, 2)] 与图 7-1 的序号①~⑤完全一致。C 版本把迷宫与路径搬进全局数组，path_len 代替 append/pop，恢复现场同样是两行。
+`escape` 是步骤表的直译：开头两道闸门对应步骤 1，`path.append` 与出口判断是步骤 2、3，`maze[row][col] = 2` 是步骤 4——注释里"避免兜圈"正是图 8-2 右侧的场景。循环体对两个方向各试一次，`if escape(...): return True` 是成功短路的写法。收尾三行（恢复、弹出、False）是回溯的签名动作。对照输出：路径 [(0, 0), (0, 1), (1, 1), (2, 1), (2, 2)] 与图 8-1 的序号①~⑤完全一致。C 版本把迷宫与路径搬进全局数组，path_len 代替 append/pop，恢复现场同样是两行。
 
 <PythonCode codeId="maze-backtracking" />
 
@@ -172,4 +174,4 @@ escape(row, col) 的完整决策过程：
 
 ## 回顾与下一步
 
-回溯法 = 穷举 + 智能放弃：调用栈记路径，标记防兜圈，失败就恢复现场换路。它回答的是"存在性"问题——找到一条就收工。但很多问题需要数清**所有**可能：摆法有几种、解有几个。下一课八皇后把回溯从"找一条路"升级为"系统地枚举全部解"，并引入剪枝：在子树刚露头时就判它死刑。
+回溯法 = 穷举 + 智能放弃：调用栈记路径，标记防兜圈，失败就恢复现场换路。它回答的是"存在性"问题——找到一条就收工。但很多问题需要数清**所有**可能：摆法有几种、解有几个。接着阅读 [八皇后：系统化回溯与剪枝](/zh-CN/lessons/eight-queens)。

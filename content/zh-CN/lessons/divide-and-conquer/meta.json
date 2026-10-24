@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "说出分治三步骤的分工",
-    "用分治求数组最大值"
+    "用分治求数组最大值",
+    "用递推式区分比较次数、切片复制和峰值辅助空间"
   ],
   "codeLanguage": "python",
   "codeId": "divide-and-conquer",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

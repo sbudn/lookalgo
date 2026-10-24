@@ -61,5 +61,29 @@
     "hint": "每个新键都比之前所有键大,插入时每一步会往哪边走?",
     "explanation": "每个新键都大于根,一路向右,五个键叠成右斜链,树高 4,查找退化成逐个扫描。",
     "knowledgePoint": "bst-degeneration"
+  },
+  {
+    "exerciseId": "bst-delete-two",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "删除有两个孩子的 BST 节点，复制右子树最小键后还要做什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "结束，复制就是删除"
+      },
+      {
+        "id": "b",
+        "text": "在右子树删除对应的一次出现"
+      },
+      {
+        "id": "c",
+        "text": "清空整棵右子树"
+      }
+    ],
+    "answer": "b",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "只复制会留下多余的一次出现；必须删除右子树中的后继节点，并接回新的子树根。",
+    "knowledgePoint": "bst-delete-two"
   }
 ]

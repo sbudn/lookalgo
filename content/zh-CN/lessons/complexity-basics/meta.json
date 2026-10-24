@@ -1,13 +1,14 @@
 {
   "lessonId": "complexity-basics",
   "locale": "zh-CN",
-  "title": "算法复杂度：Big-O / Ω / θ",
-  "summary": "从循环次数出发，用 Big-O、Ω、θ 表达数据变多时算法的工作量与额外空间。",
-  "estimatedMinutes": 24,
+  "title": "时间复杂度：增长界限与分析方法",
+  "summary": "从操作计数出发，掌握 O/Ω/Θ、常见量级、循环规则，以及最好、最坏、平均和摊还分析。",
+  "estimatedMinutes": 32,
   "objectives": [
-    "数出单层与双层循环的基本操作次数",
-    "区分 O(1)、O(n)、O(n²) 的增长",
-    "说明切片为何带来额外空间"
+    "按输入规模与基本操作统计工作量",
+    "用 O、Ω、Θ 表述增长界限",
+    "分析顺序、嵌套与折半循环",
+    "区分最好、最坏、平均与摊还分析"
   ],
   "codeLanguage": "python",
   "codeId": "complexity-basics",
@@ -15,5 +16,5 @@
     "complexity-basics"
   ],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

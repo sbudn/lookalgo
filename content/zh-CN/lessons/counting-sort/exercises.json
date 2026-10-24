@@ -1,0 +1,61 @@
+[
+  {
+    "exerciseId": "counting-sort-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "键为 -1、2、-1、0，按最小最大值开表，需要多少个计数槽？",
+    "answer": 4,
+    "hint": "最大减最小再加一。",
+    "explanation": "2−(−1)+1=4，中间未出现的键 1 也占一个槽。",
+    "knowledgePoint": "key-range"
+  },
+  {
+    "exerciseId": "counting-sort-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "用累计右边界并反向扫描输入，主要保证什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "相同键的稳定顺序"
+      },
+      {
+        "id": "b",
+        "text": "所有键都变成正数"
+      },
+      {
+        "id": "c",
+        "text": "辅助空间变成 O(1)"
+      }
+    ],
+    "answer": "a",
+    "hint": "后出现的相同键放在什么位置？",
+    "explanation": "后项先占右位，先项最后放在左位，因此原相对次序不变。",
+    "knowledgePoint": "counting-stability"
+  },
+  {
+    "exerciseId": "counting-sort-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "n 很小但值域 K 很大时，复杂度如何？",
+    "options": [
+      {
+        "id": "a",
+        "text": "仍然只看 n"
+      },
+      {
+        "id": "b",
+        "text": "时间与空间都必须考虑 K"
+      },
+      {
+        "id": "c",
+        "text": "计数排序不使用任何空间"
+      }
+    ],
+    "answer": "b",
+    "hint": "计数表是否需要初始化？",
+    "explanation": "Θ(n+K) 时间、Θ(K) 计数表，巨大值域会主导成本。",
+    "knowledgePoint": "counting-cost"
+  }
+]

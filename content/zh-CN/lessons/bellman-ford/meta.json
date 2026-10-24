@@ -1,0 +1,17 @@
+{
+  "lessonId": "bellman-ford",
+  "locale": "zh-CN",
+  "title": "Bellman–Ford：负权边与可达负环",
+  "summary": "按轮松弛得到有限边数的最短路径；检测从起点可达的负环。",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "按轮松弛得到有限边数的最短路径",
+    "检测从起点可达的负环",
+    "区分负边、不可达与无有限最短路"
+  ],
+  "codeLanguage": "python",
+  "codeId": "bellman-ford",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

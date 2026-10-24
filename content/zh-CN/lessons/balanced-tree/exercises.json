@@ -65,5 +65,29 @@
     "hint": "比较旋转前后各节点在中序里的相对位置。",
     "explanation": "以右旋为例,旋转前后的中序都是“左子树、x、B、y、右子树”,节点集合与相对次序逐字相同,只是树变矮了。",
     "knowledgePoint": "rotation-inorder"
+  },
+  {
+    "exerciseId": "avl-delete-chain",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "AVL 删除后，平衡修复应检查到哪里？",
+    "options": [
+      {
+        "id": "a",
+        "text": "只检查原删除点"
+      },
+      {
+        "id": "b",
+        "text": "沿回溯路径检查祖先直到根"
+      },
+      {
+        "id": "c",
+        "text": "只检查根一次"
+      }
+    ],
+    "answer": "b",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "删除可能让子树高度继续下降，从而引发更高祖先失衡。",
+    "knowledgePoint": "avl-delete-chain"
   }
 ]

@@ -2,15 +2,16 @@
   "lessonId": "deque",
   "locale": "zh-CN",
   "title": "双向队列：两头都能进出",
-  "summary": "两端都能进也能出：用双向链表或数组双指针，队列成了更灵活的「双端车道」。",
-  "estimatedMinutes": 12,
+  "summary": "用双端操作实现单调队列，处理滑动窗口中的过期与重复候选。",
+  "estimatedMinutes": 26,
   "objectives": [
-    "在两端完成入队与出队",
-    "举出双向队列适合的问题场景"
+    "使用双端队列基本操作",
+    "用下标维护单调候选并淘汰过期元素",
+    "证明总时间 O(n) 并区分单步最坏与均摊成本"
   ],
   "codeLanguage": "python",
   "codeId": "deque",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

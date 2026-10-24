@@ -2,15 +2,16 @@
   "lessonId": "collision-open-addressing",
   "locale": "zh-CN",
   "title": "开放寻址：线性探测、平方探测与再哈希",
-  "summary": "撞了就找下一个空位：线性探测排成一队，平方探测散得更开，再哈希换一把尺子。",
-  "estimatedMinutes": 15,
+  "summary": "实现线性探测映射的查找、更新、墓碑删除与扩容，理解装填因子和聚集。",
+  "estimatedMinutes": 30,
   "objectives": [
-    "用线性探测解决碰撞",
-    "比较线性探测、平方探测与再哈希"
+    "比较三种探测策略的条件",
+    "实现完整线性探测映射操作",
+    "解释墓碑、扩容与期望复杂度的条件"
   ],
   "codeLanguage": "python",
   "codeId": "collision-open-addressing",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

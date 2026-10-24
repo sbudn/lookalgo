@@ -1,0 +1,74 @@
+[
+  {
+    "exerciseId": "red-black-tree-01",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "红黑树的平衡依据是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "任意节点高度差最多 2"
+      },
+      {
+        "id": "b",
+        "text": "颜色、红链接与黑高约束"
+      },
+      {
+        "id": "c",
+        "text": "节点的值必须是红色数字"
+      }
+    ],
+    "answer": "b",
+    "hint": "它是否沿用 AVL 的 BF 阈值？",
+    "explanation": "红黑树控制颜色与路径黑高，不是用固定高度差替代 AVL。",
+    "knowledgePoint": "rb-invariants"
+  },
+  {
+    "exerciseId": "red-black-tree-02",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "本课 LLRB 出现红右链接且左不红时，先做什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "左旋"
+      },
+      {
+        "id": "b",
+        "text": "直接删除右孩子"
+      },
+      {
+        "id": "c",
+        "text": "把键排序后放回"
+      }
+    ],
+    "answer": "a",
+    "hint": "红链接要向哪一侧倾斜？",
+    "explanation": "左旋将红右链接转为左倾，同时保持中序关系。",
+    "knowledgePoint": "llrb-left-rotate"
+  },
+  {
+    "exerciseId": "red-black-tree-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "中序有序，是否足以说明它是合法红黑树？",
+    "options": [
+      {
+        "id": "a",
+        "text": "足够"
+      },
+      {
+        "id": "b",
+        "text": "不足，还需颜色与黑高约束"
+      },
+      {
+        "id": "c",
+        "text": "只有三个节点时足够"
+      }
+    ],
+    "answer": "b",
+    "hint": "普通退化 BST 的中序也有序。",
+    "explanation": "有序只验证 BST 语义，平衡还依赖红黑不变式。",
+    "knowledgePoint": "rb-validation"
+  }
+]

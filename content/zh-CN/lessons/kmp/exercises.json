@@ -1,0 +1,55 @@
+[
+  {
+    "exerciseId": "kmp-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "integer-array",
+    "prompt": "模式 aba 的前缀函数 pi 是？",
+    "answer": [
+      0,
+      0,
+      1
+    ],
+    "hint": "真前缀不能是模式自身。",
+    "explanation": "前两个前缀没有相等真前后缀，aba 的最长相等真前后缀为 a。",
+    "knowledgePoint": "prefix-function"
+  },
+  {
+    "exerciseId": "kmp-02",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "integer-array",
+    "prompt": "模式 aaa 在主串 aaaa 中的全部起点是？",
+    "answer": [
+      0,
+      1
+    ],
+    "hint": "完整匹配后保留长度 2 的边界。",
+    "explanation": "长度 3 的模式可在起点 0、1 各出现一次。",
+    "knowledgePoint": "kmp-overlap"
+  },
+  {
+    "exerciseId": "kmp-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "失配时 j=pi[j−1] 的作用是？",
+    "options": [
+      {
+        "id": "a",
+        "text": "主串回到开头"
+      },
+      {
+        "id": "b",
+        "text": "复用已匹配部分的更短边界"
+      },
+      {
+        "id": "c",
+        "text": "把模式排序"
+      }
+    ],
+    "answer": "b",
+    "hint": "哪个索引保持向前？",
+    "explanation": "主串不倒退，模式保留仍可能成立的相等前后缀。",
+    "knowledgePoint": "kmp-fallback"
+  }
+]

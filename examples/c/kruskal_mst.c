@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <assert.h>
 
 /* 对应 kruskal_mst.py:按权值升序考察边,并查集判环。 */
 
@@ -8,13 +10,19 @@ typedef struct {
 
 enum { V = 4 };
 
-static int parent[V];
+static int parent[V], size[V];
 
 static int find(int x) {
     while (parent[x] != x) {
+        parent[x] = parent[parent[x]];
         x = parent[x];
     }
     return x;
+}
+
+static int compare(const void *a, const void *b) {
+    int x = ((const Edge *)a)->w, y = ((const Edge *)b)->w;
+    return (x > y) - (x < y);
 }
 
 int main(void) {
@@ -24,18 +32,11 @@ int main(void) {
 
     for (int i = 0; i < V; i++) {
         parent[i] = i;
+        size[i] = 1;
     }
 
-    /* 按权值升序:四条边恰好已有序,换成插入排序更通用 */
-    for (int i = 1; i < edge_total; i++) {
-        Edge key = edges[i];
-        int j = i - 1;
-        while (j >= 0 && edges[j].w > key.w) {
-            edges[j + 1] = edges[j];
-            j--;
-        }
-        edges[j + 1] = key;
-    }
+    /* C 标准没有规定 qsort 的最坏时间界；排序成本取决于实现。 */
+    qsort(edges, edge_total, sizeof(Edge), compare);
 
     int mst_u[V], mst_v[V], mst_w[V];
     int mst_count = 0;
@@ -43,7 +44,9 @@ int main(void) {
         int ra = find(edges[i].u);
         int rb = find(edges[i].v);
         if (ra != rb) {
-            parent[ra] = rb; /* 合并两个分量 */
+            if (size[ra] < size[rb]) { int t = ra; ra = rb; rb = t; }
+            parent[rb] = ra;
+            size[ra] += size[rb];
             mst_u[mst_count] = edges[i].u;
             mst_v[mst_count] = edges[i].v;
             mst_w[mst_count] = edges[i].w;
@@ -59,5 +62,7 @@ int main(void) {
     }
     printf("]\n");
     printf("总权值： %d\n", total);
+    printf("%s\n", mst_count == V - 1 ? "connected: spanning tree" : "disconnected: spanning forest");
+    assert(total == 7 && mst_count == V - 1);
     return 0;
 }

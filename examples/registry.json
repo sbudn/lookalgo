@@ -28,7 +28,7 @@
     }
   },
   "complexity-basics": {
-    "title": "数清工作量",
+    "title": "时间复杂度与空间复杂度：计数、增长与辅助存储",
     "langs": {
       "python": "python/complexity_basics.py",
       "c": "c/complexity_basics.c"
@@ -156,7 +156,8 @@
   "topological-sort": {
     "title": "拓扑排序",
     "langs": {
-      "python": "python/topological_sort.py"
+      "python": "python/topological_sort.py",
+      "c": "c/topological_sort.c"
     }
   },
   "selection-sort": {
@@ -432,13 +433,6 @@
       "c": "c/floyd_astar.c"
     }
   },
-  "topological-sort": {
-    "title": "拓扑排序",
-    "langs": {
-      "python": "python/topological_sort.py",
-      "c": "c/topological_sort.c"
-    }
-  },
   "aoe-network": {
     "title": "关键路径",
     "langs": {
@@ -521,6 +515,167 @@
     "langs": {
       "python": "python/iteration_method.py",
       "c": "c/iteration_method.c"
+    }
+  },
+  "red-black-tree": {
+    "title": "红黑树：颜色约束与插入修复",
+    "langs": {
+      "python": "python/red_black_tree.py",
+      "c": "c/red_black_tree.c"
+    }
+  },
+  "b-tree": {
+    "title": "B 树：多路平衡、分裂与块访问",
+    "langs": {
+      "python": "python/b_tree.py",
+      "c": "c/b_tree.c"
+    }
+  },
+  "bplus-tree": {
+    "title": "B+ 树：叶子链、分隔键与范围查询",
+    "langs": {
+      "python": "python/bplus_tree.py",
+      "c": "c/bplus_tree.c"
+    }
+  },
+  "astar-search": {
+    "title": "A*：启发函数、优先队列与路径恢复",
+    "langs": {
+      "python": "python/astar_search.py",
+      "c": "c/astar_search.c"
+    }
+  },
+  "bellman-ford": {
+    "title": "Bellman–Ford：负权边与可达负环",
+    "langs": {
+      "python": "python/bellman_ford.py",
+      "c": "c/bellman_ford.c"
+    }
+  },
+  "trie": {
+    "title": "Trie：字符串键与前缀检索",
+    "langs": {
+      "python": "python/trie.py",
+      "c": "c/trie.c"
+    }
+  },
+  "dp-grid": {
+    "title": "网格动态规划：路径计数与最小代价",
+    "langs": {
+      "python": "python/dp_grid.py",
+      "c": "c/dp_grid.c"
+    }
+  },
+  "knapsack-01": {
+    "title": "0/1 背包：选与不选、容量与滚动数组",
+    "langs": {
+      "python": "python/knapsack_01.py",
+      "c": "c/knapsack_01.c"
+    }
+  },
+  "longest-common-subsequence": {
+    "title": "最长公共子序列：双序列状态与答案恢复",
+    "langs": {
+      "python": "python/longest_common_subsequence.py",
+      "c": "c/longest_common_subsequence.c"
+    }
+  },
+  "string-matching-basics": {
+    "title": "字符串匹配：朴素比较与失配回退",
+    "langs": {
+      "python": "python/string_matching_basics.py",
+      "c": "c/string_matching_basics.c"
+    }
+  },
+  "kmp": {
+    "title": "KMP：前缀函数与避免重复比较",
+    "langs": {
+      "python": "python/kmp.py",
+      "c": "c/kmp.c"
+    }
+  },
+  "union-find": {
+    "title": "并查集：集合合并与动态连通性",
+    "langs": {
+      "python": "python/union_find.py",
+      "c": "c/union_find.c"
+    }
+  },
+  "binary-search-boundaries": {
+    "title": "二分边界：首个满足、最后满足与插入位置",
+    "langs": {
+      "python": "python/binary_search_boundaries.py",
+      "c": "c/binary_search_boundaries.c"
+    }
+  },
+  "counting-sort": {
+    "title": "计数排序：频次、前缀位置与稳定输出",
+    "langs": {
+      "python": "python/counting_sort.py",
+      "c": "c/counting_sort.c"
+    }
+  },
+  "bucket-sort": {
+    "title": "桶排序：区间分配与桶内排序",
+    "langs": {
+      "python": "python/bucket_sort.py",
+      "c": "c/bucket_sort.c"
+    }
+  },
+  "two-pointers": {
+    "title": "双指针：相向、同向与快慢指针",
+    "langs": {
+      "python": "python/two_pointers.py",
+      "c": "c/two_pointers.c"
+    }
+  },
+  "sliding-window": {
+    "title": "滑动窗口：固定窗口与可变窗口",
+    "langs": {
+      "python": "python/sliding_window.py",
+      "c": "c/sliding_window.c"
+    }
+  },
+  "prefix-sums": {
+    "title": "前缀和：一次预处理，多次区间查询",
+    "langs": {
+      "python": "python/prefix_sums.py",
+      "c": "c/prefix_sums.c"
+    }
+  },
+  "difference-array": {
+    "title": "差分数组：批量区间更新",
+    "langs": {
+      "python": "python/difference_array.py",
+      "c": "c/difference_array.c"
+    }
+  },
+  "space-complexity": {
+    "title": "空间复杂度：峰值内存、输出与递归栈",
+    "langs": {
+      "python": "python/space_complexity.py",
+      "c": "c/space_complexity.c"
+    }
+  },
+  "data-structure-basics": {
+    "title": "数据结构总览：线性表、集合、映射与 ADT",
+    "langs": {
+      "python": "python/data_structure_basics.py",
+      "c": "c/data_structure_basics.c"
+    }
+  },
+  "algorithm-correctness": {
+    "title": "算法正确性：不变式、归纳与反例",
+    "langs": {
+      "python": "python/algorithm_correctness.py",
+      "c": "c/algorithm_correctness.c"
+    }
+  },
+  "graph-representations": {
+    "title": "图的存储：邻接矩阵、邻接表与边集",
+    "langs": {
+      "python": "python/graph_representations.py",
+      "c": "c/graph_representations.c"
     }
   }
 }

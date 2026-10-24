@@ -6,11 +6,12 @@
   "estimatedMinutes": 15,
   "objectives": [
     "手动构建小权重的哈夫曼树",
-    "计算带权路径长度 WPL"
+    "计算带权路径长度 WPL",
+    "区分根权值与 WPL，说明扩充二叉树的节点关系"
   ],
   "codeLanguage": "python",
   "codeId": "huffman-tree",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-03"
+  "updatedAt": "2026-10-24"
 }

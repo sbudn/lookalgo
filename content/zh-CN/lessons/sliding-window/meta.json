@@ -1,0 +1,17 @@
+{
+  "lessonId": "sliding-window",
+  "locale": "zh-CN",
+  "title": "滑动窗口：固定窗口与可变窗口",
+  "summary": "用增量维护固定区间的统计量；在满足单调条件时移动可变窗口。",
+  "estimatedMinutes": 26,
+  "objectives": [
+    "用增量维护固定区间的统计量",
+    "在满足单调条件时移动可变窗口",
+    "说明每个位置至多进入和离开一次"
+  ],
+  "codeLanguage": "python",
+  "codeId": "sliding-window",
+  "demoIds": [],
+  "status": "published",
+  "updatedAt": "2026-10-24"
+}

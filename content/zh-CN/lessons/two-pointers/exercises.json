@@ -1,0 +1,51 @@
+[
+  {
+    "exerciseId": "two-pointers-01",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "integer-array",
+    "prompt": "有序 [1,2,4,7,11] 寻找和 9，按本课规则返回哪对索引？",
+    "answer": [
+      1,
+      3
+    ],
+    "hint": "顺着 12、8、9 三个和推演。",
+    "explanation": "先右移界到 7，再左指针前进到 2，得到位置 1 和 3。",
+    "knowledgePoint": "opposite-pointers"
+  },
+  {
+    "exerciseId": "two-pointers-02",
+    "revision": 1,
+    "type": "value",
+    "valueKind": "number",
+    "prompt": "有序 [1,1,2,2,3] 原地去重的有效长度是多少？",
+    "answer": 3,
+    "hint": "只统计不同值的有效前缀。",
+    "explanation": "有效前缀为 [1,2,3]，长度 3，尾部残留不算结果。",
+    "knowledgePoint": "read-write"
+  },
+  {
+    "exerciseId": "two-pointers-03",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "快慢指针判断相遇，应比较什么？",
+    "options": [
+      {
+        "id": "a",
+        "text": "节点的值相等"
+      },
+      {
+        "id": "b",
+        "text": "节点是同一个对象/地址"
+      },
+      {
+        "id": "c",
+        "text": "两节点的 next 值都很小"
+      }
+    ],
+    "answer": "b",
+    "hint": "重复数据是否可能出现在不同节点？",
+    "explanation": "环是连接结构的重复，判断节点身份，不能只比较存储值。",
+    "knowledgePoint": "cycle-identity"
+  }
+]

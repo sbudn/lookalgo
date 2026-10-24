@@ -6,11 +6,12 @@
   "estimatedMinutes": 12,
   "objectives": [
     "写出三柱汉诺塔的递归解法",
-    "解释步数为何是 2^n − 1"
+    "解释步数为何是 2^n − 1",
+    "分别计算递归栈与保存全部移动记录的空间"
   ],
   "codeLanguage": "python",
   "codeId": "hanoi-tower",
   "demoIds": [],
   "status": "published",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-10-24"
 }

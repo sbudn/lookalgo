@@ -65,5 +65,29 @@
     "hint": "反证:若存在更短路,它第一次离开已定型区域时的距离会小于当前值。",
     "explanation": "已定型点的松弛已经把跨界边处理过,加上边权非负,绕路不可能更短,故当前最小者的距离已被锁定。",
     "knowledgePoint": "dijkstra-settle"
+  },
+  {
+    "exerciseId": "dijkstra-zero-edge",
+    "revision": 1,
+    "type": "single-choice",
+    "prompt": "Dijkstra 能否处理边权 0？",
+    "options": [
+      {
+        "id": "a",
+        "text": "不能"
+      },
+      {
+        "id": "b",
+        "text": "能，但要与无边区分"
+      },
+      {
+        "id": "c",
+        "text": "只有图连通时能"
+      }
+    ],
+    "answer": "b",
+    "hint": "先按本课规则手推一遍状态变化。",
+    "explanation": "要求非负权，0 合法；无边用缺失项或 INF 表示。",
+    "knowledgePoint": "dijkstra-zero-edge"
   }
 ]
