@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SiteHeader } from '@/components/site-header';
 import { HeroIllustration, TopicArt } from '@/components/figures/topic-art';
 import { courseStats, curriculum, lessons } from '@/generated/content';
+import { siteName } from '@/lib/site';
 
 const topics = [
   { id: 'arrays-strings', title: '数组与字符串', description: '从一个下标，找到数据的位置。', lesson: 'array-string' },
@@ -17,7 +18,7 @@ const topics = [
 export default function ChineseHomePage() {
   const firstLesson = lessons[0];
   return <>
-    <SiteHeader />
+    <SiteHeader activePage="home" />
     <main className="main home-page" id="main-content">
       <section className="reading-hero" aria-labelledby="hero-title">
         <div>
@@ -43,6 +44,6 @@ export default function ChineseHomePage() {
       </section>
       <section className="reading-note" aria-labelledby="reading-note-title"><span className="note-icon" aria-hidden="true">01</span><div><h2 id="reading-note-title">第一次接触算法？按章节读就好。</h2><p>先看图，再推演，最后对照代码。每次读懂一个小问题，就是向前一步。</p></div><Link className="text-link" href="/zh-CN/learn">查看学习路线 →</Link></section>
     </main>
-    <footer className="site-footer"><span>algo-path</span><span>让抽象的知识，变得清晰。</span></footer>
+    <footer className="site-footer"><span>{siteName}</span><span>让抽象的知识，变得清晰。</span></footer>
   </>;
 }

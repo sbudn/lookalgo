@@ -1,0 +1,26 @@
+# Managed by algo-path deployment
+[Unit]
+Description=algo-path website (local preview)
+After=network.target
+
+[Service]
+Type=simple
+User=algo-path
+Group=algo-path
+WorkingDirectory=/opt/algo-path/current
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+Environment=PATH=/opt/algo-path/runtime/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/algo-path/runtime/bin/bun run start
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=mixed
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

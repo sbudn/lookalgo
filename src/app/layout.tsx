@@ -2,10 +2,15 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { ProgressProvider, StorageNotice } from '@/components/progress-provider';
 import { BackToTop } from '@/components/back-to-top';
+import { siteName } from '@/lib/site';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'algo-path · 算法学习网站',
+  applicationName: siteName,
+  title: {
+    default: `${siteName} · 算法学习网站`,
+    template: `%s · ${siteName}`,
+  },
   description: '面向零基础学习者的中文算法课程。',
 };
 

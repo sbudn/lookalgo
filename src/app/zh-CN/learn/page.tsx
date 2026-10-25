@@ -2,12 +2,13 @@ import Link from 'next/link';
 import { SiteHeader } from '@/components/site-header';
 import { TopicArt } from '@/components/figures/topic-art';
 import { courseStats, curriculum } from '@/generated/content';
+import { siteName } from '@/lib/site';
 
-export const metadata = { title: '学习路线 · algo-path' };
+export const metadata = { title: '学习路线' };
 
 export default function LearnPage() {
   return <>
-    <SiteHeader />
+    <SiteHeader activePage="learn" />
     <main className="main route-page" id="main-content">
       <Link className="back-link" href="/zh-CN"><span aria-hidden="true">←</span>返回课程首页</Link>
       <header className="page-intro"><p className="eyebrow">一张地图，一次向前</p><h1>你的算法阅读路线</h1><p>{curriculum.length} 个章节，{courseStats.publishedLessons} 节已开放课程。按顺序读，或展开一个感兴趣的章节。</p></header>
@@ -16,6 +17,6 @@ export default function LearnPage() {
         <div className="chapter-lessons">{module.lessons.map(lesson => lesson.status === 'published' ? <Link className="map-lesson" href={`/zh-CN/lessons/${lesson.lessonId}`} key={lesson.lessonId}><span>{String(lesson.order).padStart(2, '0')}</span><strong>{lesson.title}</strong><small>{lesson.estimatedMinutes} 分钟</small><i aria-hidden="true">→</i></Link> : <div className="map-lesson is-draft" key={lesson.lessonId}><span>{String(lesson.order).padStart(2, '0')}</span><strong>{lesson.title}</strong><small>制作中</small></div>)}<Link className="text-link" href={`/zh-CN/review#${module.moduleId}`}>本章复习与自测 →</Link></div>
       </details>)}</section>
     </main>
-    <footer className="site-footer"><span>algo-path</span><span>每次读懂一点，慢慢连成一片。</span></footer>
+    <footer className="site-footer"><span>{siteName}</span><span>每次读懂一点，慢慢连成一片。</span></footer>
   </>;
 }

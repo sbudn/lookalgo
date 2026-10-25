@@ -1,0 +1,62 @@
+.page { max-width: 1040px; padding-top: 48px; }
+.intro { margin-bottom: 32px; }
+.intro :global(.eyebrow) { margin-bottom: 10px; }
+.intro h1 { font-size: 2rem; }
+.intro > p:last-child { margin: 10px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.8; }
+.overview { padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(120deg, #f8fcfa, #fff 65%); box-shadow: var(--shadow); }
+.overviewHeader { display: flex; align-items: center; gap: 18px; }
+.logo { display: block; flex: none; width: 60px; height: 60px; border-radius: 15px; box-shadow: 0 4px 12px #2461530b; }
+.identity h2 { margin-bottom: 7px; font-size: 1.25rem; letter-spacing: -.03em; }
+.version { display: inline-block; padding: 4px 10px; border-radius: 20px; background: var(--brand-soft); color: var(--brand-dark); font: .7rem ui-monospace, Consolas, monospace; }
+.courseLink { margin-left: auto; }
+.description { margin: 24px 0 28px; color: var(--muted); font-size: .9rem; line-height: 1.95; }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0 0 28px; list-style: none; }
+.features li { display: flex; align-items: center; gap: 9px; color: #52685f; font-size: .83rem; line-height: 1.6; }
+.features svg { flex: none; width: 19px; height: 19px; stroke: var(--brand); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.overviewFooter { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding-top: 21px; border-top: 1px solid #e8eeeb; color: var(--muted); font-size: .75rem; }
+.credit { display: flex; align-items: center; gap: 12px; }
+.signaturePlaceholder { width: 84px; height: 12px; border-radius: 4px; background: #e8eeeb; }
+.dot { padding: 0 5px; color: #acbbb3; }
+.contact { margin-top: 36px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); }
+.contactHeader { display: flex; align-items: center; gap: 10px; padding: 21px 26px; border-bottom: 1px solid #e8eeeb; background: #f9fbfa; }
+.contactHeader > svg { flex: none; width: 23px; height: 23px; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.contactHeader h2 { font-size: 1.1rem; }
+.contactHeader h2 > span { margin-left: 3px; color: var(--muted); font-size: 1rem; font-weight: 500; }
+.contactRow { display: flex; align-items: center; gap: 19px; padding: 28px 30px; }
+.mailIcon { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 50%; background: #edf4ff; color: #4776ca; }
+.mailIcon svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.contactCopy { min-width: 0; }
+.contactCopy h3 { margin: 0; font-size: 1rem; font-weight: 550; }
+.contactCopy p { margin: 7px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.7; }
+.emailLink { flex: none; margin-left: auto; padding: 9px 13px; border: 1px solid #d8e5de; border-radius: 6px; background: #f4faf7; color: var(--brand-dark); font-size: .78rem; overflow-wrap: anywhere; }
+.emailLink:hover { border-color: var(--brand); background: var(--brand-soft); }
+
+@media (max-width: 720px) {
+  .page { padding-top: 30px; }
+  .intro { margin-bottom: 24px; }
+  .intro h1 { font-size: 1.8rem; }
+  .overview { padding: 23px; border-radius: 14px; }
+  .overviewHeader { flex-wrap: wrap; gap: 13px; }
+  .logo { width: 50px; height: 50px; border-radius: 12px; }
+  .identity h2 { font-size: 1.15rem; }
+  .courseLink { font-size: .75rem; }
+  .description { margin: 22px 0; font-size: .84rem; }
+  .features { grid-template-columns: 1fr; gap: 14px; padding-bottom: 24px; }
+  .overviewFooter { gap: 15px; font-size: .72rem; }
+  .contact { margin-top: 30px; border-radius: 13px; }
+  .contactHeader { padding: 18px 20px; }
+  .contactHeader h2 { font-size: 1rem; }
+  .contactHeader h2 > span { font-size: .88rem; }
+  .contactRow { flex-wrap: wrap; gap: 13px; padding: 23px 20px; }
+  .mailIcon { width: 44px; height: 44px; }
+  .contactCopy h3 { font-size: .9rem; }
+  .emailLink { margin-left: 57px; }
+}
+
+@media (max-width: 480px) {
+  .overview { padding: 20px; }
+  .courseLink { flex-basis: 100%; margin-top: 2px; margin-left: 63px; }
+  .overviewFooter { align-items: flex-start; flex-direction: column; }
+  .emailLink { flex-basis: calc(100% - 57px); }
+}
+
