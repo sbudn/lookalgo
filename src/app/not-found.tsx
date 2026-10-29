@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SiteHeader } from '@/components/site-header';
+import { SiteFooter } from '@/components/site-footer';
 
 export default function NotFound() {
   return (
@@ -12,6 +13,7 @@ export default function NotFound() {
           <Link className="button" href="/zh-CN/learn">← 返回学习路线</Link>
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

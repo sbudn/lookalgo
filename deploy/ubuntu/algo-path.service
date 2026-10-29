@@ -1,6 +1,6 @@
 # Managed by algo-path deployment
 [Unit]
-Description=algo-path website (local preview)
+Description=algo-path Next.js website
 After=network.target
 
 [Service]
@@ -11,6 +11,8 @@ WorkingDirectory=/opt/algo-path/current
 Environment=NODE_ENV=production
 Environment=NEXT_TELEMETRY_DISABLED=1
 Environment=PATH=/opt/algo-path/runtime/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=/opt/algo-path/shared/.env.production
+ExecStartPre=/opt/algo-path/runtime/bin/bun --no-env-file scripts/env.mjs --check --production
 ExecStart=/opt/algo-path/runtime/bin/bun run start
 Restart=on-failure
 RestartSec=5

@@ -2,9 +2,9 @@ import Link from 'next/link';
 import { SiteHeader } from '@/components/site-header';
 import { curriculum, lessons } from '@/generated/content';
 import { chapterReviews, integratedProjects } from '@/lib/course-review';
-import { siteName } from '@/lib/site';
+import { SiteFooter } from '@/components/site-footer';
 
-export const metadata = { title: '章末复习与综合练习' };
+export const metadata = { title: '章末复习与综合练习', alternates: { canonical: '/zh-CN/review' } };
 
 export default function ReviewPage() {
   return <>
@@ -30,6 +30,6 @@ export default function ReviewPage() {
         </article>)}
       </section>
     </main>
-    <footer className="site-footer"><span>{siteName}</span><span>会选择，也会解释为什么。</span></footer>
+    <SiteFooter tagline="会选择，也会解释为什么。" />
   </>;
 }

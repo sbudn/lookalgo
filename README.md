@@ -18,6 +18,7 @@
 
 ```powershell
 bun install --frozen-lockfile
+bun run env:init
 bun run dev
 ```
 
@@ -32,10 +33,17 @@ bun run start
 
 生产服务同样监听 [http://127.0.0.1:3010/zh-CN](http://127.0.0.1:3010/zh-CN)。
 
+环境配置定义在 `config/site-env.mjs`，通过 `bun run env:example` 生成可提交的 `.env.example`。本机使用 `.env.local`，服务器使用独立的 `/opt/algo-path/shared/.env.production`；生产构建要求填写 `SITE_URL`。反馈地址可空（回退到联系邮箱），备案号在实际获批前保持为空。修改公开配置后需重新构建。具体操作见 [环境配置与生产启动](docs/环境配置与生产启动.md)。
+
+当前是 Next.js + Bun 网站，Python 文件用于课程教学。生产命令 `bun run start` 执行 `next start`，由 systemd 常驻运行；没有 FastAPI 后端，启动不需要 `fastapi run`。
+
 ## 常用命令
 
 | 命令 | 用途 |
 | --- | --- |
+| `bun run env:example` | 从配置定义生成 `.env.example` |
+| `bun run env:init` | 创建本机环境文件，已有文件保持原样 |
+| `bun run env:check` | 检查当前站点环境配置 |
 | `bun run content:check` | 校验课程目录、路线、前置关系、状态和示例引用 |
 | `bun run content:generate` | 生成页面使用的轻量课程数据 |
 | `bun run examples:check` | 运行全部 Python 示例 |
@@ -88,7 +96,7 @@ tests/                             # 单元测试与浏览器流程测试
 
 ## 技术栈与实现说明
 
-> 更新日期：2026-09-22。依据当前源码核对，验证数字来自本地实跑。公开部署未配置。
+> 技术说明含早期历史记录；环境配置于 2026-10-29 补齐。服务器部署及域名入口状态分别见部署文档，不能依据旧验证记录判断当前线上状态。
 
 ### 技术组成
 
@@ -103,7 +111,7 @@ tests/                             # 单元测试与浏览器流程测试
 
 直接依赖共 23 个，版本即上表实际安装值：框架 `next`、`react`、`react-dom`、`server-only`；内容 `@next/mdx`、`@mdx-js/loader`、`@mdx-js/react`、`remark-gfm`、`remark-math`、`rehype-katex`、`rehype-slug`、`katex`；样式 `tailwindcss` 4.3.3、`@tailwindcss/postcss` 4.3.3、`postcss` 8.5.28；类型与质量 `typescript` 6.0.3、`@types/mdx` 2.0.14、`@types/node` 24.13.5、`@types/react`/`@types/react-dom` 19.3.0、`eslint`、`eslint-config-next`、`vitest`、`@playwright/test`。
 
-两点补充：Tailwind 目前只提供 `@import "tailwindcss"` 的基础重置，JSX 中无工具类，也没有 `@apply` 或 `@theme`；`server-only` 已声明但未被引用。
+两点补充：Tailwind 目前只提供 `@import "tailwindcss"` 的基础重置，JSX 中无工具类，也没有 `@apply` 或 `@theme`；`server-only` 用于站点环境配置的服务端边界。
 
 **未使用的技术**：未使用 axios，也未使用任何 HTTP 客户端——`src/` 中没有 `fetch`、XHR 或 WebSocket，课程数据在构建时从本地 `content/` 读取。同样没有 UI 组件库、CSS-in-JS、表单与动画库、数据请求库（SWR、React Query）、图表库、日期库、ORM 或数据库、Jest/Testing Library/Cypress，以及 CI、容器与托管配置。
 
@@ -148,7 +156,7 @@ bun run test:e2e
 
 ### 范围边界
 
-不含后端、数据库、账号、支付、统计、在线执行 Python 或部署配置：`src/` 内没有 `process.env` 读取，也没有 sitemap、robots、canonical 或 `metadataBase`；根目录 `.env.local` 留有 `SITE_URL`、`FEEDBACK_URL`、`ICP_NUMBER`、`ICP_URL` 占位但未被代码使用（`.env*` 已忽略，`.env.example` 尚未创建）。`types.ts` 的旧 `headings` 字段无引用；宽屏正文目录由渲染后的标题锚点生成。
+当前没有独立 Python 后端、数据库、账号、支付、统计或在线执行 Python。Ubuntu 安装脚本、systemd 和 Nginx 配置已在 `deploy/ubuntu/` 中提供；站点环境变量通过 `src/lib/site-config.ts` 读取，实际用于元信息地址、各页 canonical、联系反馈和页脚备案链接。`.env.example` 从配置定义生成并提交，真实环境文件不提交。尚未提供 sitemap 或 robots 路由。`types.ts` 的旧 `headings` 字段无引用；宽屏正文目录由渲染后的标题锚点生成。
 
 ### 后续方向
 
@@ -156,6 +164,7 @@ bun run test:e2e
 
 ## 文档
 
+- [环境配置与生产启动](docs/环境配置与生产启动.md)：配置定义、示例生成、服务器持久化配置及 Next.js 生产启动。
 - [GitHub 拉取部署](docs/GitHub拉取部署.md)：从 VS Code 发布仓库，通过 SSH 在服务器拉取并部署。
 - [目录细化方案v3.md](./目录细化方案v3.md)：历史目录方案（13 模块 73 课）；现行课表见网页内容与 curriculum.json。
 - [重构目录方案.md](./重构目录方案.md)：上一轮方案（v2.2），保留作历史参考。

@@ -5,6 +5,7 @@ import { CourseSidebar } from '@/components/course-sidebar';
 import { LessonToc } from '@/components/lesson-toc';
 import { LessonScrollReset } from '@/components/lesson-scroll-reset';
 import { SiteHeader } from '@/components/site-header';
+import { SiteFooter } from '@/components/site-footer';
 import { curriculum, curriculumById, lessons, lessonsById } from '@/generated/content';
 import Link from 'next/link';
 
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LessonPageProps): Promise<Metadata> {
   const { lessonId } = await params;
   const lesson = lessonsById[lessonId];
-  return lesson ? { title: lesson.title, description: lesson.summary } : {};
+  return lesson ? { title: lesson.title, description: lesson.summary, alternates: { canonical: `/zh-CN/lessons/${lesson.lessonId}` } } : {};
 }
 
 export default async function LessonPage({ params }: LessonPageProps) {
@@ -80,6 +81,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
           <LessonToc key={`toc-${lesson.lessonId}`} />
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

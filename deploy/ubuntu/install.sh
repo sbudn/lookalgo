@@ -13,6 +13,8 @@ app_user=algo-path
 bun_bin="$app_base/runtime/bin/bun"
 service_path=/etc/systemd/system/algo-path.service
 current_link="$app_base/current"
+shared_dir="$app_base/shared"
+shared_env="$shared_dir/.env.production"
 previous_release=''
 
 . /etc/os-release
@@ -20,7 +22,7 @@ if [[ ${ID} != ubuntu ]]; then
   printf 'This installer targets Ubuntu 22.04/24.04.\n' >&2
   exit 1
 fi
-if [[ ! -f "$source_dir/package.json" || ! -f "$source_dir/bun.lock" ]]; then
+if [[ ! -f "$source_dir/package.json" || ! -f "$source_dir/bun.lock" || ! -f "$source_dir/.env.example" ]]; then
   printf 'Source archive is incomplete.\n' >&2
   exit 1
 fi
@@ -43,6 +45,19 @@ install -d -m 0755 "$app_base" "$app_base/releases"
 if ! id "$app_user" >/dev/null 2>&1; then
   useradd --system --user-group --home-dir "$app_base" --shell /usr/sbin/nologin "$app_user"
 fi
+install -d -o root -g "$app_user" -m 0750 "$shared_dir"
+if [[ ! -e "$shared_env" && ! -L "$shared_env" ]]; then
+  install -o root -g "$app_user" -m 0640 "$source_dir/.env.example" "$shared_env"
+  printf 'Created %s from .env.example.\n' "$shared_env"
+  printf 'Set SITE_URL for this deployment, review contact/ICP settings, then rerun this installer.\n' >&2
+  exit 1
+fi
+if [[ -L "$shared_env" || ! -f "$shared_env" ]]; then
+  printf 'Expected a regular environment file: %s\n' "$shared_env" >&2
+  exit 1
+fi
+chown "root:$app_user" "$shared_env"
+chmod 0640 "$shared_env"
 install -d -o "$app_user" -g "$app_user" -m 0755 "$app_base/runtime" "$app_base/runtime/bin"
 
 if [[ ! -x "$bun_bin" ]] || [[ "$("$bun_bin" --version)" != 1.4.0 ]]; then
@@ -103,6 +118,7 @@ fi
 release_dir="$(mktemp -d "$app_base/releases/$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")"
 cp -a "$source_dir/." "$release_dir/"
 chown -R "$app_user:$app_user" "$release_dir"
+ln -s -- "$shared_env" "$release_dir/.env.production.local"
 (
   cd -- "$release_dir"
   runuser -u "$app_user" -- env PATH="$app_base/runtime/bin:$PATH" \
@@ -110,7 +126,7 @@ chown -R "$app_user:$app_user" "$release_dir"
     "$bun_bin" install --frozen-lockfile
   runuser -u "$app_user" -- env PATH="$app_base/runtime/bin:$PATH" \
     BUN_INSTALL_CACHE_DIR="$app_base/runtime/install/cache" \
-    NEXT_TELEMETRY_DISABLED=1 "$bun_bin" run build
+    NEXT_TELEMETRY_DISABLED=1 "$bun_bin" --env-file="$shared_env" run build
 )
 
 install -o root -g root -m 0644 "$source_dir/deploy/ubuntu/algo-path.service" "$service_path"

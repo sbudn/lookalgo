@@ -3,13 +3,15 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { SiteHeader } from '@/components/site-header';
 import { courseStats, curriculum } from '@/generated/content';
-import { contactEmail } from '@/lib/support';
+import { feedbackLabel, feedbackUrl } from '@/lib/support';
+import { SiteFooter } from '@/components/site-footer';
 import { siteName } from '@/lib/site';
 import packageInfo from '../../../../package.json';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: '关于网站',
+  alternates: { canonical: '/zh-CN/about' },
   description: `了解${siteName}：以图解、交互演示和 Python / C 代码，陪你逐步建立数据结构与算法直觉。`,
 };
 
@@ -66,10 +68,10 @@ export default function AboutPage() {
             <h3>Bug 反馈 &amp; 建议</h3>
             <p>欢迎反馈问题、提出建议。</p>
           </div>
-          <a className={styles.emailLink} href={`mailto:${contactEmail}`}>{contactEmail}<span aria-hidden="true"> ↗</span></a>
+          <a className={styles.emailLink} href={feedbackUrl}>{feedbackLabel}<span aria-hidden="true"> ↗</span></a>
         </div>
       </section>
     </main>
-    <footer className="site-footer"><span>{siteName}</span><span>让抽象的知识，变得清晰。</span></footer>
+    <SiteFooter />
   </>;
 }

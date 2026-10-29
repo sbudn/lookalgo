@@ -11,15 +11,15 @@ const archivePath = resolve(artifactDir, `algo-path-source-${stamp}.tar.gz`);
 const manifestPath = `${archivePath}.files`;
 const entries = [
   'package.json', 'bun.lock', 'next.config.mjs', 'postcss.config.mjs',
-  'tsconfig.json', 'next-env.d.ts', 'mdx-components.tsx',
-  'src', 'content', 'examples', 'public', 'deploy',
-  'scripts/content.mjs', 'scripts/validate-lesson.mjs',
+  'tsconfig.json', 'next-env.d.ts', 'mdx-components.tsx', '.env.example',
+  'src', 'content', 'examples', 'public', 'deploy', 'config',
+  'scripts/content.mjs', 'scripts/validate-lesson.mjs', 'scripts/env.mjs',
 ];
 const files = [];
 
 function collect(relativePath) {
   const name = relativePath.split('/').at(-1);
-  if (relativePath === 'src/generated' || name.startsWith('.env') || /\.(pem|key|p12|pfx)$/i.test(name)) return;
+  if (relativePath === 'src/generated' || (name.startsWith('.env') && relativePath !== '.env.example') || /\.(pem|key|p12|pfx)$/i.test(name)) return;
   if (/[\r\n]/.test(relativePath)) throw new Error(`Unsupported file name: ${relativePath}`);
   const absolutePath = resolve(projectRoot, relativePath);
   const stat = lstatSync(absolutePath);

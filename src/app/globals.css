@@ -79,7 +79,7 @@ h2 { margin: 0; font-size: 1.5rem; line-height: 1.5; font-weight: 600; }
 .reading-note h2 { font-size: .96rem; }
 .reading-note p { margin: 8px 0 0; font-size: .8rem; color: var(--muted); line-height: 1.8; }
 .reading-note .text-link { margin-left: auto; }
-.site-footer { display: flex; justify-content: space-between; gap: 20px; width: min(1080px, calc(100% - 64px)); margin: 0 auto; padding: 25px 0 32px; border-top: 1px solid var(--line); color: #8b9990; font-size: .72rem; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; width: min(1080px, calc(100% - 64px)); margin: 0 auto; padding: 25px 0 32px; border-top: 1px solid var(--line); color: #8b9990; font-size: .72rem; }
 .back-link { display: inline-flex; gap: 8px; align-items: center; margin-bottom: 38px; color: var(--brand); font-size: .8rem; }
 .route-page { max-width: 920px; }
 .course-review { line-height: 1.9; }

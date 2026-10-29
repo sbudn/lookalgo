@@ -8,10 +8,13 @@
     "bun": ">=1.4.0 <1.5.0"
   },
   "scripts": {
-    "dev": "bun scripts/content.mjs --generate --preview && bun --bun ./node_modules/next/dist/bin/next dev --webpack --hostname 127.0.0.1 --port 3010",
-    "build": "bun scripts/content.mjs --generate && bun --bun ./node_modules/next/dist/bin/next build --webpack",
+    "dev": "bun scripts/env.mjs --check && bun scripts/content.mjs --generate --preview && bun --bun ./node_modules/next/dist/bin/next dev --webpack --hostname 127.0.0.1 --port 3010",
+    "build": "bun scripts/env.mjs --check --production && bun scripts/content.mjs --generate && bun --bun ./node_modules/next/dist/bin/next build --webpack",
     "start": "bun --bun ./node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3010",
     "deploy:package": "bun scripts/package-deploy.mjs",
+    "env:example": "bun scripts/env.mjs --example",
+    "env:init": "bun scripts/env.mjs --init",
+    "env:check": "bun scripts/env.mjs --check",
     "lint": "bun --bun ./node_modules/eslint/bin/eslint.js .",
     "typecheck": "bun scripts/content.mjs --generate && bun --bun ./node_modules/next/dist/bin/next typegen && bun --bun ./node_modules/typescript/bin/tsc --noEmit",
     "content:check": "bun scripts/content.mjs",
