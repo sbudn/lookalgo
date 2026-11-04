@@ -11,11 +11,13 @@ describe('站点环境配置', () => {
     expect(readSiteConfig({ SITE_URL: ' https://lookalgo.top/ ' }).siteUrl).toBe('https://lookalgo.top');
   });
 
-  it('本机默认值、联系邮箱回退和空备案号可正常使用', () => {
+  it('本机默认值、联系邮箱回退和本站备案号可正常使用', () => {
     const config = readSiteConfig({ CONTACT_EMAIL: 'owner@example.com' });
     expect(config.siteUrl).toBe('http://127.0.0.1:3010');
     expect(config.feedbackUrl).toBe('mailto:owner@example.com');
-    expect(config.icpNumber).toBe('');
+    expect(config.icpNumber).toBe('湘ICP备2026051425号');
+    expect(readSiteConfig({ ICP_NUMBER: '   ' }).icpNumber).toBe('湘ICP备2026051425号');
+    expect(readSiteConfig({ ICP_NUMBER: ' 测试备案号 ' }).icpNumber).toBe('测试备案号');
     expect(config.icpUrl).toBe('https://beian.miit.gov.cn/');
     expect(readSiteConfig({ FEEDBACK_URL: 'https://example.com/feedback', ICP_NUMBER: '测试备案号' }).feedbackUrl).toBe('https://example.com/feedback');
   });
@@ -30,6 +32,7 @@ describe('站点环境配置', () => {
   it('已提交的示例与配置定义一致，不读取本机配置值', () => {
     expect(readFileSync(new URL('../../.env.example', import.meta.url), 'utf8')).toBe(renderEnvExample());
     expect(renderEnvExample()).toContain('SITE_URL=https://lookalgo.top');
+    expect(renderEnvExample()).toContain('ICP_NUMBER=湘ICP备2026051425号');
     expect(renderEnvExample({ local: true })).toContain('SITE_URL=http://127.0.0.1:3010');
   });
 });

@@ -47,10 +47,6 @@ export default function AboutPage() {
           </li>)}
         </ul>
         <div className={styles.overviewFooter}>
-          <div className={styles.credit}>
-            <span>设计与开发</span>
-            <span className={styles.signaturePlaceholder} role="img" aria-label="开发者署名占位，待补充" />
-          </div>
           <span>{curriculum.length} 个章节 <span className={styles.dot}>·</span> {courseStats.publishedLessons} 节课程</span>
         </div>
       </section>

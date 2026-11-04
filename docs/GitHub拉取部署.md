@@ -4,6 +4,8 @@
 
 项目已有本地 Git 仓库和 `main` 分支，现已配置并发布到 `https://github.com/sbudn/lookalgo.git`。本机 `origin` 指向该地址。
 
+2026-11-04 的回顶修复、备案展示及关于页调整见 [本次发布记录](发布记录-2026-11-04.md)。生产环境已有运行账号、Bun、systemd 和 Nginx；本次更新只构建应用并切换发布目录，保留现有 HTTPS 与独立环境文件。下文 `from-git.sh` 仍可用于包含基础环境检查的完整安装流程。
+
 ## 1. 在 VS Code 发布到 GitHub
 
 1. 打开 `F:\自建网站`，保存修改。
@@ -118,9 +120,7 @@ curl -I http://127.0.0.1:3010/zh-CN
 ssh -i "C:\Users\13024\.ssh\lookalgo_8_133_189_246" -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3013:127.0.0.1:3010 root@8.133.189.246
 ```
 
-预览目前通过 SSH 隧道提供；公网 80/443 入口及正式域名 HTTPS 尚未配置。
-
-域名 `lookalgo.top` 的备案尚未完成；公网入口的待办和已准备的 Nginx 配置见 [lookalgo 域名上线](lookalgo域名上线.md)。
+上述为 2026-10-25 的隧道预览记录。2026-11-04 已确认备案通过，正式入口为 `https://lookalgo.top/zh-CN`，HTTP 自动跳转至 HTTPS，证书测试续期通过。当前 Nginx 配置、验收及恢复步骤见 [lookalgo 域名上线](lookalgo域名上线.md)。
 
 ## 参考
 

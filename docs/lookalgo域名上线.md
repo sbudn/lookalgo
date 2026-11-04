@@ -1,31 +1,59 @@
 # lookalgo.top 域名上线
 
-## 当前状态（2026-10-25）
+## 当前状态（2026-11-04）
 
-- 用户确认 `lookalgo.top` 备案尚未完成。
-- 当前部署服务器是 `8.133.189.246`，网站服务运行正常，服务器内访问 `/zh-CN` 返回 HTTP 200。
-- Next.js 仅监听服务器 `127.0.0.1:3010`；服务器尚未安装 Nginx，也没有监听 80/443。
-- 本机 `http://127.0.0.1:3013/zh-CN` 使用 SSH 隧道预览云服务器上的网站，只能在建立隧道的这台电脑访问。
+- 用户确认 ICP 备案已经通过，提供的备案号为 `湘ICP备2026051425号`。
+- 公网入口：`https://lookalgo.top/zh-CN`；DNS A 记录指向 `8.133.189.246`，未查到 AAAA 记录。
+- Nginx 提供公网 80/443 入口，HTTPS 将请求转发至 `127.0.0.1:3010`，应用由 `algo-path.service` 管理。
+- HTTP 返回 308，跳转到同一路径和查询参数的 HTTPS 地址；未知 HTTP Host 返回 404。
+- 服务器已有 Let’s Encrypt 证书，本次沿用该证书。SAN 为 `lookalgo.top`，到期时间为 **2027-02-02 18:43:14（北京时间）**。
+- `certbot.timer` 已启用；证书使用 Nginx 插件验证和安装，2026-11-04 测试续期通过。
+- 生产环境文件中的 `SITE_URL` 已是 `https://lookalgo.top`；HTTPS 配置阶段未改应用页面。后续备案展示、关于页及滚动修复需要应用重新构建，记录见 [2026-11-04 发布记录](发布记录-2026-11-04.md)。
 
-因此，目前部署完成的是服务器运行与本机预览。域名公网入口尚未接通。
+## 配置与续期
 
-阿里云说明：未备案域名指向其中国内地服务器时，网站访问会被阻断。先完成备案，再启用域名入口。参见[阿里云官方说明](https://help.aliyun.com/zh/icp-filing/not-for-the-record-dns-can-access-to-different-areas)。
+仓库配置为 `deploy/ubuntu/lookalgo.nginx.conf`，服务器配置为 `/etc/nginx/sites-available/lookalgo`，通过 `/etc/nginx/sites-enabled/lookalgo` 链接启用。两者 SHA-256 一致：
 
-## 已准备的配置
+```text
+89817ebe00749aac9c165caf551846046edc13ec9602a42f041bd200edaf3302
+```
 
-`deploy/ubuntu/lookalgo.nginx.conf` 将 `lookalgo.top` 的 HTTP 请求转发至 `127.0.0.1:3010`，其他 Host 返回 404。应用继续使用现有 systemd 服务。
+该配置引用现有 `/etc/letsencrypt/live/lookalgo.top/fullchain.pem`、`privkey.pem` 及 Certbot 生成的 TLS 选项。新服务器必须先签发证书并生成这些文件，再启用此配置。
 
-该配置尚未正式启用，未开放服务器公网监听，也未修改 DNS 或安全组。
+HTTP 跳转放在 `location /` 内，便于 Certbot 的 Nginx 插件在验证时临时插入 HTTP-01 挑战路径。测试续期成功后，配置已恢复且哈希保持一致。
 
-2026-10-25 已在服务器临时回环端口完成预检查：Nginx 配置检查、5 个页面、3 个图标资源、10 个 Next.js 静态资源、根路径 307 跳转、缺失课程 404 和未知 Host 404 均通过。临时进程已停止；Nginx 未安装为系统服务。报告保存在本机 `artifacts/deploy/cloud-domain-preflight.json`。
+只读检查：
 
-## 备案完成后的启用顺序
+```bash
+systemctl status certbot.timer --no-pager
+systemctl list-timers certbot.timer --no-pager
+openssl x509 -in /etc/letsencrypt/live/lookalgo.top/fullchain.pem -noout -dates -ext subjectAltName
+```
 
-1. 核对实例当前公网 IP；如仍为 `8.133.189.246`，在域名 DNS 中将主机记录 `@` 的 A 记录指向该 IP，清理冲突记录。没有可用 IPv6 时不添加 AAAA 记录。
-2. 在实例对应的阿里云安全组中放行公网 TCP 80 和 443。3010 保持仅供服务器本机使用。
-3. 将配置文件上传到服务器，安装 Nginx，停用发行版的默认站点，再将此文件安装到 `/etc/nginx/sites-available/lookalgo` 并链接至 `/etc/nginx/sites-enabled/lookalgo`。启用前运行 `nginx -t`；检查通过后启动或重载 Nginx。
-4. 先在服务器执行 `curl -I -H 'Host: lookalgo.top' http://127.0.0.1/zh-CN`，再从服务器外访问 `http://lookalgo.top/zh-CN`，分别核对 HTTP 200、页面、课程及静态资源。
-5. 为 `lookalgo.top` 签发并安装受信任的 TLS 证书，配置 443 和 HTTP 到 HTTPS 的跳转，验证自动续期；证书未部署前，当前配置只支持 HTTP。
-6. 按实际获批的备案号及备案要求更新网站展示信息，最终检查 `https://lookalgo.top/zh-CN`。
+本次已执行的测试续期命令会连接测试 CA，并可能临时修改配置、重载 Nginx；以后在维护窗口按需执行：
 
-参考：[Next.js 自托管与反向代理](https://nextjs.org/docs/app/guides/self-hosting)、[Nginx proxy_pass](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass)。
+```bash
+certbot renew --cert-name lookalgo.top --dry-run --no-random-sleep-on-renew
+```
+
+## 验收与恢复
+
+本次修改前的配置备份在服务器：
+
+```text
+/root/lookalgo-https-backups/20261104T123307Z-41331/lookalgo.conf
+```
+
+如需撤销此次 HTTP 跳转配置，在服务器执行以下命令。该备份保留原有 HTTPS，HTTP 会恢复直接提供页面：
+
+```bash
+cp -p /root/lookalgo-https-backups/20261104T123307Z-41331/lookalgo.conf /etc/nginx/sites-available/lookalgo &&
+nginx -t &&
+systemctl reload nginx
+```
+
+本机部署日志和公网验收报告保存在 `artifacts/deploy/https-20261104/`。25 项公网检查通过，使用系统信任链验证证书，覆盖主要页面、课程、图标、10 个 Next.js 静态资源、跳转及 404；同时检查页面 canonical 使用正式 HTTPS 地址。
+
+2026-10-25 的隧道预览与临时 HTTP 预检查是历史记录，报告保留在 `artifacts/deploy/cloud-domain-preflight.json`；当前已可通过正式域名公开访问。
+
+参考：[Certbot 续期文档](https://eff-certbot.readthedocs.io/en/stable/using.html#renewing-certificates)、[Nginx HTTPS 配置](https://nginx.org/en/docs/http/configuring_https_servers.html)。

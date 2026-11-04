@@ -3,8 +3,8 @@ export const siteEnv = [
   { name: 'SITE_URL', example: 'https://lookalgo.top', local: 'http://127.0.0.1:3010', description: '网站完整源地址（协议 + 域名），不包含路径。正式上线前核对域名和 HTTPS。' },
   { name: 'CONTACT_EMAIL', example: '1302430558@qq.com', description: '公开的联系邮箱。' },
   { name: 'FEEDBACK_URL', example: '', description: '可选：https://… 或 mailto:…；留空时使用上面的联系邮箱。' },
-  { name: 'ICP_NUMBER', example: '', description: '仅填写实际获批的备案号；未取得时留空，页面不显示备案链接。' },
-  { name: 'ICP_URL', example: 'https://beian.miit.gov.cn/', description: '备案查询链接；只有填写 ICP_NUMBER 后才显示。' },
+  { name: 'ICP_NUMBER', example: '湘ICP备2026051425号', description: '本站已获批的备案号；未配置或留空时使用此默认值。' },
+  { name: 'ICP_URL', example: 'https://beian.miit.gov.cn/', description: '备案查询链接，默认指向工信部备案管理系统。' },
 ];
 
 export function renderEnvExample({ local = false } = {}) {
@@ -33,7 +33,7 @@ export function readSiteConfig(env = process.env, { production = env.NODE_ENV ==
     siteUrl: siteUrl.origin,
     contactEmail,
     feedbackUrl: feedbackUrl.href,
-    icpNumber: value('ICP_NUMBER'),
+    icpNumber: value('ICP_NUMBER') || siteEnv[3].example,
     icpUrl: icpUrl.href,
   };
 }

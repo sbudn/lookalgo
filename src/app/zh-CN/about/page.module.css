@@ -14,8 +14,6 @@
 .features li { display: flex; align-items: center; gap: 9px; color: #52685f; font-size: .83rem; line-height: 1.6; }
 .features svg { flex: none; width: 19px; height: 19px; stroke: var(--brand); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .overviewFooter { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding-top: 21px; border-top: 1px solid #e8eeeb; color: var(--muted); font-size: .75rem; }
-.credit { display: flex; align-items: center; gap: 12px; }
-.signaturePlaceholder { width: 84px; height: 12px; border-radius: 4px; background: #e8eeeb; }
 .dot { padding: 0 5px; color: #acbbb3; }
 .contact { margin-top: 36px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); }
 .contactHeader { display: flex; align-items: center; gap: 10px; padding: 21px 26px; border-bottom: 1px solid #e8eeeb; background: #f9fbfa; }
